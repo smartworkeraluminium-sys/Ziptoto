@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-app-role="passenger">
-  <!-- Top Sticky Header (Customer App Only — No Driver/Admin Tabs) -->
+  <!-- Top Sticky Header (Customer App Only — Zero Driver/Admin Tabs) -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
@@ -76,6 +76,7 @@
                 <span class="verified-chip" data-i18n="verifiedDriver">Admin Verified</span>
               </div>
               <div id="pDriverVehicle" class="driver-meta">—</div>
+              <div id="pDriverLiveTrackHint" class="live-track-hint" data-i18n="liveArrowTrackingHint">Live vehicle arrow active on map below</div>
             </div>
           </div>
           <a id="pCallDriverBtn" href="tel:" class="btn btn-emerald btn-sm" data-i18n="callDriver">Call Driver</a>
@@ -106,7 +107,7 @@
         </div>
       </div>
 
-      <!-- Map & Location Booking Flow -->
+      <!-- Map & Location Booking Flow (100% Free Leaflet + Esri Satellite — Zero Google API Cost) -->
       <div id="passengerBookingFlow">
         <div class="card map-card">
           <div class="map-toolbar">
@@ -140,7 +141,7 @@
           </div>
         </div>
 
-        <!-- Address, Hyper-Local Village Search & Landmark Inputs -->
+        <!-- Address, 3-Layer Hyper-Local Village Search & Landmark Inputs -->
         <div class="card">
           <h2 class="card-title" data-i18n="whereToTitle">Pickup &amp; Drop Location</h2>
 
@@ -173,7 +174,7 @@
             <div id="dropSuggestions" class="suggestions-list hidden"></div>
           </div>
 
-          <!-- Quick-Tap Local Villages & Stands Chips -->
+          <!-- Quick-Tap Local Villages, Shops & Stands Chips -->
           <div id="quickLocalStopsWrap" class="quick-stops-wrap">
             <div class="quick-stops-label" data-i18n="quickLocalStopsTitle">Popular Local Villages &amp; Stands (Tap for Drop)</div>
             <div id="quickLocalStopsChips" class="quick-stops-chips"></div>
@@ -191,11 +192,11 @@
           </div>
         </div>
 
-        <!-- Vehicle Selection -->
+        <!-- Vehicle Selection & Nearby Drivers Indicator -->
         <div class="card">
           <div class="card-header-row">
-            <h2 class="card-title" data-i18n="chooseVehicleTitle">Choose Vehicle</h2>
-            <span id="onlineDriversCountBadge" class="muted-pill">0 Online</span>
+            <h2 class="card-title mb-0" data-i18n="chooseVehicleTitle">Choose Vehicle</h2>
+            <span id="onlineDriversCountBadge" class="nearby-drivers-pill">0 Drivers within 3 km</span>
           </div>
 
           <div id="vehicleGrid" class="vehicle-grid">

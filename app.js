@@ -1,19 +1,10 @@
-/* ZipToto v1.1 — Shared App Controller for 3 Separate Apps (index.html, driver.html, admin.html)
- * Features:
- * - Role-isolated boot via <body data-app-role="passenger|driver|admin"> (zero console errors)
- * - 3-Layer Hyper-Local Village & Town Search (Local Stops -> GPS-Biased Photon -> Viewbox Nominatim)
- * - Upgraded zoom=18 reverseGeocode for village/hamlet/para/road precision + auto GPS center on load
- * - Free Esri World Imagery Satellite <-> OpenStreetMap Map toggle
- * - Admin Local Villages & Toto Stands Directory with embedded Leaflet mini-map pin picker
- * - 100% of v1 features preserved (3-language EN/BN/HI with 0-9 digits, exact fare + empty pickup + night engine,
- *   30-day free trial + 0% commission pass/wallet + UTR, OTP + SOS 112 + WhatsApp GPS, QR Sticker -> index.html,
- *   Firebase Firestore + LocalStorage cross-page sync).
+/* ZipToto v1.1 — 3 Separate Role Apps + Hyper-Local Village Search + Nearby Smart Dispatch + Driver-Only Live Navigation
+ * Shared cleanly across index.html (passenger), driver.html (driver), and admin.html (admin).
  */
 (function () {
   "use strict";
 
-  // Optional: Owner may paste their Firebase Web Config object here to hardcode sync across all devices
-  // (or simply paste it in admin.html -> Firebase Sync for same-domain shared localStorage sync).
+  // Optional: Paste Firebase Web Config object here to hardcode across all devices, or configure in admin.html
   const EMBEDDED_FIREBASE_CONFIG = null;
 
   // ===================== 1. 3-LANGUAGE DICTIONARY (ALL DIGITS 0-9) =====================
@@ -29,6 +20,7 @@
       dropLabel: "Drop Location",
       verifiedDriver: "Admin Verified",
       callDriver: "Call Driver",
+      liveArrowTrackingHint: "Live vehicle arrow active on map below",
       waitingDriverMsg: "Waiting for a nearby verified driver to accept your ride...",
       safetyTitle: "Passenger Safety & SOS",
       sosCall112: "SOS Call 112",
@@ -91,6 +83,8 @@
       vehicleTypeLabel: "Vehicle Type",
       vehicleNoLabel: "Vehicle Number",
       submitDriverRegBtn: "Register & Start 30-Day Free Trial",
+      wakeLockOn: "Screen Awake ON",
+      wakeLockOff: "Screen Normal",
       passZeroCommission: "0% Commission • Keep 100% of Every Fare",
       driverEarningsLabel: "Total Earnings",
       driverRidesCountLabel: "Completed",
@@ -98,6 +92,9 @@
       updateDriverGps: "Update My GPS",
       downloadQrStickerBtn: "Download Toto QR Sticker (PNG)",
       driverCurrentRideTitle: "Current Active Ride",
+      navPhasePickup: "Phase 1: Navigate to Pickup",
+      navPhaseDrop: "Phase 2: Navigate to Drop",
+      calculatingRouteMsg: "Calculating fastest route...",
       callPassenger: "Call Passenger",
       openMapsPickup: "Open Pickup in Google Maps",
       openMapsDrop: "Open Drop in Google Maps",
@@ -105,6 +102,7 @@
       startRideBtn: "Verify & Start Ride",
       completeRideBtn: "Complete Ride & Collect Fare",
       incomingRequestsTitle: "Incoming Ride Requests",
+      dispatchRadiusHint: "Showing nearby {vehicle} rides within {km} km",
       rechargePassTitle: "Recharge Daily / Weekly Pass or Wallet",
       rechargeSubtitle: "Pay Admin UPI ID and submit your 12-digit UTR / Transaction ID for 1-tap approval.",
       adminUpiLabel: "Admin UPI ID",
@@ -115,7 +113,7 @@
       utrPlaceholder: "e.g. 434219876543",
       submitUtrBtn: "Submit UTR for Approval",
       adminLockTitle: "Admin Panel Locked",
-      adminLockHint: "Enter Admin PIN to manage fares, drivers, UTR recharges, local stops, and Firebase sync (Default: 1234).",
+      adminLockHint: "Enter Admin PIN to manage fares, dispatch radius, drivers, UTRs, local stops, Google Maps key, and Firebase sync (Default: 1234).",
       unlockBtn: "Unlock",
       adminDashboardTitle: "ZipToto Admin Control",
       adminDashboardSub: "Manage fares, drivers, UTR approvals & cloud sync",
@@ -128,22 +126,25 @@
       adminTabDrivers: "Drivers",
       adminTabRecharges: "UTR Approvals",
       adminTabStops: "Local Stops",
-      adminTabFares: "Fares & Pass",
-      adminTabFirebase: "Firebase Sync",
+      adminTabFares: "Fares & Dispatch",
+      adminTabFirebase: "Cloud & Maps",
       allRidesTitle: "All Rides",
       manageDriversTitle: "Manage Drivers",
       manageRechargesTitle: "UPI Pass & Wallet UTR Recharges",
-      localStopsDirTitle: "Local Villages & Toto Stands Directory",
-      localStopsDirHint: "Add local villages, bazaars, schools, hospitals, and Toto stands. They appear at the top of passenger search and as 1-tap quick chips.",
+      localStopsDirTitle: "Local Villages, Shops & Stands Directory",
+      localStopsDirHint: "Add local villages, bazaars, shops, schools, hospitals, and Toto stands. They appear at the top of passenger search and as 1-tap quick chips.",
       tapMiniMapHint: "Tap map to pick exact village/stand pin",
-      stopNameLabel: "Village / Bazaar / Stand Name",
+      stopNameLabel: "Village / Bazaar / Shop / Stand Name",
       stopNamePlaceholder: "e.g. Amta Bus Stand / আমতা বাস স্ট্যান্ড",
       stopTagLabel: "Area / Subtitle (Optional)",
       stopTagPlaceholder: "e.g. Amta, Howrah",
       addLocalStopBtn: "+ Add Local Village / Stand",
       deleteBtn: "Delete",
       noStopsYet: "No local stops saved yet.",
-      fareSettingsTitle: "Door-to-Door Fare & Pickup Charge Engine",
+      fareSettingsTitle: "Door-to-Door Fare, Dispatch & Pickup Charge Engine",
+      smartDispatchHeading: "Nearby-Only Smart Ride Dispatch",
+      dispatchRadiusLabel: "Nearby Dispatch Radius (km)",
+      dispatchExpandLabel: "Auto-Expand 2x After 30s",
       otherVehiclesHeading: "Bike, Auto & Car Fares",
       pickupAndNightHeading: "Empty Pickup Charge & Night Surcharge",
       pickupFreeKmLabel: "Free Pickup Radius (km)",
@@ -160,7 +161,10 @@
       dailyPassPriceLabel: "Daily Pass (₹)",
       weeklyPassPriceLabel: "Weekly Pass (₹)",
       adminPinLabel: "Admin PIN",
-      saveSettingsBtn: "Save Fare & Pass Settings",
+      saveSettingsBtn: "Save Fare & Dispatch Settings",
+      driverGoogleMapsTitle: "Driver-Only Google Maps API Key (Optional)",
+      driverGoogleMapsHint: "Loaded ONLY in driver.html AFTER a driver accepts a ride (never on index.html) to save quota. Leave blank to use free Leaflet + OSRM turn-by-turn navigation.",
+      saveKeyBtn: "Save Key",
       firebaseSetupTitle: "Firebase Real-Time Cloud Sync",
       firebaseSetupHint: "Paste your Firebase Web Config JSON below to sync ziptoto_rides, ziptoto_drivers, ziptoto_recharges, and ziptoto_local_stops across all 3 pages (index.html, driver.html, admin.html).",
       connectFirebaseBtn: "Save & Connect Firebase",
@@ -168,7 +172,8 @@
       resetDemoBtn: "Reset Demo Data",
       qrModalTitle: "Printable Toto QR Sticker",
       saveStickerPngBtn: "Download PNG Sticker",
-      onlineCount: "{n} Online",
+      nearbyDriversCount: "{n} {vehicle} Drivers within {km} km",
+      distancePickupBadge: "📍 {km} km away • Pickup Charge: ₹{charge}",
       goOnline: "Go Online",
       goOffline: "Online (Tap to Pause)",
       statusPending: "Searching Driver",
@@ -190,8 +195,8 @@
       approveBtn: "Approve",
       rejectBtn: "Reject",
       noRidesYet: "No rides found yet.",
-      noRequestsOnline: "No incoming ride requests right now.",
-      goOnlineToSee: "Go Online to view and accept incoming ride requests.",
+      noRequestsOnline: "No nearby ride requests within {km} km right now.",
+      goOnlineToSee: "Go Online to start live GPS and receive nearby ride requests.",
       noRechargesYet: "No UTR recharge requests yet.",
       noPlacesFound: "No places found. Try tapping on the map or switch to Satellite view.",
       equationTemplate: "Ride Fare: ₹{ride} + Home Pickup Charge: ₹{pickup}{night} = Total: ₹{total}",
@@ -200,12 +205,13 @@
       qrStickerSub: "No App Download • Door-to-Door Pickup • Fair Price",
       qrStickerFooter: "Scan with Phone Camera / Google Lens / Paytm / GPay",
       toastRideBooked: "Ride booked! Share OTP {otp} with your driver at pickup.",
-      toastRideAccepted: "Ride accepted! Navigate to pickup and verify OTP.",
+      toastRideAccepted: "Ride accepted! Live navigation started to Pickup.",
       toastOtpWrong: "Incorrect OTP. Ask the passenger for the 4-digit Start OTP.",
-      toastRideStarted: "OTP verified! Ride started.",
+      toastRideStarted: "OTP verified! Navigating to Drop location.",
       toastRideCompleted: "Ride completed! Collect ₹{fare} ({pay}).",
       toastRideCancelled: "Ride cancelled.",
-      toastSettingsSaved: "Fare & pass settings saved!",
+      toastSettingsSaved: "Fare & dispatch settings saved!",
+      toastMapsKeySaved: "Driver-only Google Maps API key saved!",
       toastStopAdded: "Local village / stand added to directory!",
       toastStopDeleted: "Local stop removed.",
       toastDriverRegistered: "Driver registered with 30-Day Free Trial! Approve in Admin Office.",
@@ -238,6 +244,7 @@
       dropLabel: "ড্রপ লোকেশন",
       verifiedDriver: "অ্যাডমিন ভেরিফাইড",
       callDriver: "ড্রাইভারকে কল করুন",
+      liveArrowTrackingHint: "নিচের ম্যাপে ড্রাইভারের লাইভ অ্যারো চলছে",
       waitingDriverMsg: "কাছাকাছি ভেরিফাইড ড্রাইভার আপনার রাইড অ্যাক্সেপ্ট করার অপেক্ষায়...",
       safetyTitle: "যাত্রী সুরক্ষা ও SOS",
       sosCall112: "SOS কল 112",
@@ -300,6 +307,8 @@
       vehicleTypeLabel: "গাড়ির ধরন",
       vehicleNoLabel: "গাড়ির নম্বর",
       submitDriverRegBtn: "রেজিস্টার করুন ও 30 দিন ফ্রি ট্রায়াল শুরু করুন",
+      wakeLockOn: "স্ক্রিন চালু আছে",
+      wakeLockOff: "স্ক্রিন সাধারণ",
       passZeroCommission: "0% কমিশন • প্রতিটি ভাড়ার 100% আপনার",
       driverEarningsLabel: "মোট আয়",
       driverRidesCountLabel: "সম্পন্ন রাইড",
@@ -307,6 +316,9 @@
       updateDriverGps: "আমার GPS আপডেট",
       downloadQrStickerBtn: "টোটো QR স্টিকার ডাউনলোড (PNG)",
       driverCurrentRideTitle: "বর্তমান অ্যাক্টিভ রাইড",
+      navPhasePickup: "ধাপ 1: পিকআপে যান",
+      navPhaseDrop: "ধাপ 2: ড্রপ লোকেশনে যান",
+      calculatingRouteMsg: "সবচেয়ে দ্রুত রাস্তা খোঁজা হচ্ছে...",
       callPassenger: "যাত্রীকে কল করুন",
       openMapsPickup: "পিকআপ Google Maps-এ খুলুন",
       openMapsDrop: "ড্রপ Google Maps-এ খুলুন",
@@ -314,6 +326,7 @@
       startRideBtn: "OTP যাচাই ও রাইড শুরু",
       completeRideBtn: "রাইড সম্পূর্ণ করুন ও ভাড়া নিন",
       incomingRequestsTitle: "নতুন রাইড রিকোয়েস্ট",
+      dispatchRadiusHint: "{km} km-এর মধ্যে কাছাকাছি {vehicle} রাইড দেখানো হচ্ছে",
       rechargePassTitle: "ডেইলি / সাপ্তাহিক পাস বা ওয়ালেট রিচার্জ",
       rechargeSubtitle: "অ্যাডমিন UPI-তে পেমেন্ট করে আপনার 12-সংখ্যার UTR নম্বর জমা দিন।",
       adminUpiLabel: "অ্যাডমিন UPI ID",
@@ -324,7 +337,7 @@
       utrPlaceholder: "যেমন: 434219876543",
       submitUtrBtn: "অ্যাপ্রুভালের জন্য UTR জমা দিন",
       adminLockTitle: "অ্যাডমিন প্যানেল লক করা আছে",
-      adminLockHint: "ভাড়া, ড্রাইভার, UTR, লোকাল স্টপ এবং Firebase পরিচালনা করতে PIN দিন (ডিফল্ট: 1234)।",
+      adminLockHint: "ভাড়া, ডিসপ্যাচ রেডিয়াস, ড্রাইভার, UTR, লোকাল স্টপ এবং Firebase পরিচালনা করতে PIN দিন (ডিফল্ট: 1234)।",
       unlockBtn: "আনলক করুন",
       adminDashboardTitle: "ZipToto অ্যাডমিন কন্ট্রোল",
       adminDashboardSub: "ভাড়া, ড্রাইভার, UTR অ্যাপ্রুভাল ও ক্লাউড সিঙ্ক",
@@ -337,22 +350,25 @@
       adminTabDrivers: "ড্রাইভার",
       adminTabRecharges: "UTR অ্যাপ্রুভাল",
       adminTabStops: "লোকাল স্টপ",
-      adminTabFares: "ভাড়া ও পাস",
-      adminTabFirebase: "Firebase সিঙ্ক",
+      adminTabFares: "ভাড়া ও ডিসপ্যাচ",
+      adminTabFirebase: "ক্লাউড ও ম্যাপ",
       allRidesTitle: "সকল রাইড",
       manageDriversTitle: "ড্রাইভার পরিচালনা",
       manageRechargesTitle: "UPI পাস ও ওয়ালেট UTR রিচার্জ",
-      localStopsDirTitle: "লোকাল গ্রাম ও টোটো স্ট্যান্ড ডিরেক্টরি",
-      localStopsDirHint: "লোকাল গ্রাম, বাজার, স্কুল, হাসপাতাল ও টোটো স্ট্যান্ড যোগ করুন। এগুলো যাত্রীদের সার্চের একদম উপরে এবং কুইক চিপ হিসেবে দেখাবে।",
+      localStopsDirTitle: "লোকাল গ্রাম, দোকান ও টোটো স্ট্যান্ড ডিরেক্টরি",
+      localStopsDirHint: "লোকাল গ্রাম, বাজার, দোকান, স্কুল, হাসপাতাল ও টোটো স্ট্যান্ড যোগ করুন। এগুলো যাত্রীদের সার্চের উপরে দেখাবে।",
       tapMiniMapHint: "সঠিক গ্রাম বা স্ট্যান্ড বাছতে ম্যাপে ট্যাপ করুন",
-      stopNameLabel: "গ্রাম / বাজার / স্ট্যান্ডের নাম",
+      stopNameLabel: "গ্রাম / বাজার / দোকান / স্ট্যান্ডের নাম",
       stopNamePlaceholder: "যেমন: আমতা বাস স্ট্যান্ড / Amta Bus Stand",
       stopTagLabel: "এলাকা / বিবরণ (ঐচ্ছিক)",
       stopTagPlaceholder: "যেমন: আমতা, হাওড়া",
       addLocalStopBtn: "+ লোকাল গ্রাম / স্ট্যান্ড যোগ করুন",
       deleteBtn: "মুছুন",
       noStopsYet: "এখনো কোনো লোকাল স্টপ সেভ করা হয়নি।",
-      fareSettingsTitle: "ডোর-টু-ডোর ভাড়া ও পিকআপ চার্জ সেটিংস",
+      fareSettingsTitle: "ডোর-টু-ডোর ভাড়া, ডিসপ্যাচ ও পিকআপ চার্জ সেটিংস",
+      smartDispatchHeading: "কাছাকাছি ড্রাইভার স্মার্ট ডিসপ্যাচ",
+      dispatchRadiusLabel: "কাছাকাছি ডিসপ্যাচ রেডিয়াস (km)",
+      dispatchExpandLabel: "30 সেকেন্ড পর 2x রেডিয়াস বাড়বে",
       otherVehiclesHeading: "বাইক, অটো ও গাড়ির ভাড়া",
       pickupAndNightHeading: "খালি পিকআপ চার্জ ও নাইট চার্জ",
       pickupFreeKmLabel: "ফ্রি পিকআপ দূরত্ব (km)",
@@ -369,7 +385,10 @@
       dailyPassPriceLabel: "ডেইলি পাস (₹)",
       weeklyPassPriceLabel: "সাপ্তাহিক পাস (₹)",
       adminPinLabel: "অ্যাডমিন PIN",
-      saveSettingsBtn: "ভাড়া ও পাস সেটিংস সেভ করুন",
+      saveSettingsBtn: "ভাড়া ও ডিসপ্যাচ সেটিংস সেভ করুন",
+      driverGoogleMapsTitle: "ড্রাইভার-অনলি Google Maps API Key (ঐচ্ছিক)",
+      driverGoogleMapsHint: "কোটা বাঁচাতে শুধুমাত্র driver.html-এ রাইড অ্যাক্সেপ্ট করার পর লোড হবে (index.html-এ নয়)। খালি রাখলে ফ্রি Leaflet + OSRM চলবে।",
+      saveKeyBtn: "Key সেভ করুন",
       firebaseSetupTitle: "Firebase রিয়েল-টাইম ক্লাউড সিঙ্ক",
       firebaseSetupHint: "সব 3টি পেজে (index.html, driver.html, admin.html) ziptoto_rides, ziptoto_drivers, ziptoto_recharges এবং ziptoto_local_stops লাইভ সিঙ্ক করতে Firebase Web Config JSON পেস্ট করুন।",
       connectFirebaseBtn: "সেভ ও Firebase কানেক্ট",
@@ -377,7 +396,8 @@
       resetDemoBtn: "ডেমো ডেটা রিসেট",
       qrModalTitle: "প্রিন্টেবল টোটো QR স্টিকার",
       saveStickerPngBtn: "PNG স্টিকার ডাউনলোড করুন",
-      onlineCount: "{n} জন অনলাইন",
+      nearbyDriversCount: "{km} km-এর মধ্যে {n} জন {vehicle} ড্রাইভার",
+      distancePickupBadge: "📍 {km} km দূরে • পিকআপ চার্জ: ₹{charge}",
       goOnline: "অনলাইন হোন",
       goOffline: "অনলাইন (বিরতি দিতে ট্যাপ)",
       statusPending: "ড্রাইভার খোঁজা হচ্ছে",
@@ -399,8 +419,8 @@
       approveBtn: "অ্যাপ্রুভ",
       rejectBtn: "রিজেক্ট",
       noRidesYet: "এখনো কোনো রাইড নেই।",
-      noRequestsOnline: "এই মুহূর্তে কোনো নতুন রাইড রিকোয়েস্ট নেই।",
-      goOnlineToSee: "নতুন রাইড রিকোয়েস্ট দেখতে অনলাইন হোন।",
+      noRequestsOnline: "{km} km-এর মধ্যে এই মুহূর্তে কোনো রাইড রিকোয়েস্ট নেই।",
+      goOnlineToSee: "লাইভ GPS চালু করতে এবং কাছের রাইড পেতে অনলাইন হোন।",
       noRechargesYet: "এখনো কোনো UTR রিচার্জ নেই।",
       noPlacesFound: "কোনো জায়গা পাওয়া যায়নি। ম্যাপে ট্যাপ করুন বা স্যাটেলাইট ভিউ দেখুন।",
       equationTemplate: "রাইড ভাড়া: ₹{ride} + বাড়ি পিকআপ চার্জ: ₹{pickup}{night} = মোট: ₹{total}",
@@ -409,12 +429,13 @@
       qrStickerSub: "অ্যাপ ডাউনলোড ছাড়াই • বাড়ি থেকে পিকআপ • সঠিক ভাড়া",
       qrStickerFooter: "ফোন ক্যামেরা / Google Lens / Paytm / GPay দিয়ে স্ক্যান করুন",
       toastRideBooked: "রাইড বুক হয়েছে! পিকআপে ড্রাইভারকে OTP {otp} বলুন।",
-      toastRideAccepted: "রাইড অ্যাক্সেপ্ট হয়েছে! পিকআপে গিয়ে OTP যাচাই করুন।",
+      toastRideAccepted: "রাইড অ্যাক্সেপ্ট হয়েছে! পিকআপের লাইভ নেভিগেশন শুরু হয়েছে।",
       toastOtpWrong: "ভুল OTP! যাত্রীর কাছ থেকে 4-সংখ্যার OTP জেনে নিন।",
-      toastRideStarted: "OTP যাচাই সফল! রাইড শুরু হয়েছে।",
+      toastRideStarted: "OTP যাচাই সফল! ড্রপের রাস্তা দেখানো হচ্ছে।",
       toastRideCompleted: "রাইড সম্পন্ন! ₹{fare} ({pay}) সংগ্রহ করুন।",
       toastRideCancelled: "রাইড বাতিল করা হয়েছে।",
-      toastSettingsSaved: "ভাড়া ও পাস সেটিংস সেভ হয়েছে!",
+      toastSettingsSaved: "ভাড়া ও ডিসপ্যাচ সেটিংস সেভ হয়েছে!",
+      toastMapsKeySaved: "ড্রাইভার Google Maps API Key সেভ হয়েছে!",
       toastStopAdded: "লোকাল গ্রাম / স্ট্যান্ড ডিরেক্টরিতে যোগ হয়েছে!",
       toastStopDeleted: "লোকাল স্টপ মুছে ফেলা হয়েছে।",
       toastDriverRegistered: "30 দিনের ফ্রি ট্রায়ালসহ রেজিস্ট্রেশন সম্পন্ন! অ্যাডমিন অফিস থেকে অ্যাপ্রুভ করুন।",
@@ -447,6 +468,7 @@
       dropLabel: "ड्रॉप लोकेशन",
       verifiedDriver: "एडमिन वेरिफाइड",
       callDriver: "ड्राइवर को कॉल करें",
+      liveArrowTrackingHint: "नीचे मैप पर लाइव वाहन ऐरो चल रहा है",
       waitingDriverMsg: "नज़दीकी वेरिफाइड ड्राइवर के राइड स्वीकार करने का इंतज़ार...",
       safetyTitle: "यात्री सुरक्षा और SOS",
       sosCall112: "SOS कॉल 112",
@@ -509,6 +531,8 @@
       vehicleTypeLabel: "वाहन का प्रकार",
       vehicleNoLabel: "वाहन नंबर",
       submitDriverRegBtn: "रजिस्टर करें और 30 दिन फ्री ट्रायल शुरू करें",
+      wakeLockOn: "स्क्रीन ऑन लॉक",
+      wakeLockOff: "स्क्रीन सामान्य",
       passZeroCommission: "0% कमीशन • हर किराये का 100% आपका",
       driverEarningsLabel: "कुल कमाई",
       driverRidesCountLabel: "पूर्ण राइड्स",
@@ -516,6 +540,9 @@
       updateDriverGps: "मेरा GPS अपडेट करें",
       downloadQrStickerBtn: "टोटो QR स्टिकर डाउनलोड (PNG)",
       driverCurrentRideTitle: "वर्तमान एक्टिव राइड",
+      navPhasePickup: "चरण 1: पिकअप पर जाएं",
+      navPhaseDrop: "चरण 2: ड्रॉप पर जाएं",
+      calculatingRouteMsg: "सबसे तेज़ रास्ता खोजा जा रहा है...",
       callPassenger: "यात्री को कॉल करें",
       openMapsPickup: "पिकअप Google Maps में खोलें",
       openMapsDrop: "ड्रॉप Google Maps में खोलें",
@@ -523,6 +550,7 @@
       startRideBtn: "OTP सत्यापित करें और राइड शुरू करें",
       completeRideBtn: "राइड पूरी करें और किराया लें",
       incomingRequestsTitle: "नई राइड रिक्वेस्ट",
+      dispatchRadiusHint: "{km} km के भीतर नज़दीकी {vehicle} राइड्स दिख रही हैं",
       rechargePassTitle: "डेली / वीकली पास या वॉलेट रिचार्ज",
       rechargeSubtitle: "एडमिन UPI ID पर भुगतान करें और 12-अंक का UTR नंबर सबमिट करें।",
       adminUpiLabel: "एडमिन UPI ID",
@@ -533,7 +561,7 @@
       utrPlaceholder: "जैसे: 434219876543",
       submitUtrBtn: "अप्रूवल के लिए UTR सबमिट करें",
       adminLockTitle: "एडमिन पैनल लॉक है",
-      adminLockHint: "किराया, ड्राइवर, UTR, लोकल स्टॉप और Firebase मैनेज करने के लिए PIN दर्ज करें (डिफ़ॉल्ट: 1234)।",
+      adminLockHint: "किराया, डिस्पैच रेडियस, ड्राइवर, UTR, लोकल स्टॉप और Firebase मैनेज करने के लिए PIN दर्ज करें (डिफ़ॉल्ट: 1234)।",
       unlockBtn: "अनलॉक करें",
       adminDashboardTitle: "ZipToto एडमिन कंट्रोल",
       adminDashboardSub: "किराया, ड्राइवर, UTR अप्रूवल और क्लाउड सिंक",
@@ -546,22 +574,25 @@
       adminTabDrivers: "ड्राइवर",
       adminTabRecharges: "UTR अप्रूवल",
       adminTabStops: "लोकल स्टॉप",
-      adminTabFares: "किराया और पास",
-      adminTabFirebase: "Firebase सिंक",
+      adminTabFares: "किराया व डिस्पैच",
+      adminTabFirebase: "क्लाउड व मैप",
       allRidesTitle: "सभी राइड्स",
       manageDriversTitle: "ड्राइवर प्रबंधन",
       manageRechargesTitle: "UPI पास और वॉलेट UTR रिचार्ज",
-      localStopsDirTitle: "लोकल गांव और टोटो स्टैंड डायरेक्टरी",
-      localStopsDirHint: "लोकल गांव, बाज़ार, स्कूल, अस्पताल और टोटो स्टैंड जोड़ें। ये यात्री सर्च में सबसे ऊपर और 1-टैप चिप्स के रूप में दिखेंगे।",
+      localStopsDirTitle: "लोकल गांव, दुकान और टोटो स्टैंड डायरेक्टरी",
+      localStopsDirHint: "लोकल गांव, बाज़ार, दुकान, स्कूल, अस्पताल और टोटो स्टैंड जोड़ें। ये यात्री सर्च में सबसे ऊपर दिखेंगे।",
       tapMiniMapHint: "सटीक गांव/स्टैंड चुनने के लिए मैप पर टैप करें",
-      stopNameLabel: "गांव / बाज़ार / स्टैंड का नाम",
+      stopNameLabel: "गांव / बाज़ार / दुकान / स्टैंड का नाम",
       stopNamePlaceholder: "जैसे: अमटा बस स्टैंड / Amta Bus Stand",
       stopTagLabel: "क्षेत्र / उपशीर्षक (वैकल्पिक)",
       stopTagPlaceholder: "जैसे: अमटा, हावड़ा",
       addLocalStopBtn: "+ लोकल गांव / स्टैंड जोड़ें",
       deleteBtn: "हटाएं",
       noStopsYet: "अभी तक कोई लोकल स्टॉप सेव नहीं है।",
-      fareSettingsTitle: "डोर-टू-डोर किराया और पिकअप चार्ज इंजन",
+      fareSettingsTitle: "डोर-टू-डोर किराया, डिस्पैच और पिकअप चार्ज इंजन",
+      smartDispatchHeading: "नज़दीकी ड्राइवर स्मार्ट डिस्पैच",
+      dispatchRadiusLabel: "नज़दीकी डिस्पैच रेडियस (km)",
+      dispatchExpandLabel: "30 सेकंड बाद 2x ऑटो-विस्तार",
       otherVehiclesHeading: "बाइक, ऑटो और कार किराया",
       pickupAndNightHeading: "खाली पिकअप चार्ज और नाइट चार्ज",
       pickupFreeKmLabel: "फ्री पिकअप दूरी (km)",
@@ -578,7 +609,10 @@
       dailyPassPriceLabel: "डेली पास (₹)",
       weeklyPassPriceLabel: "वीकली पास (₹)",
       adminPinLabel: "एडमिन PIN",
-      saveSettingsBtn: "किराया और पास सेटिंग्स सेव करें",
+      saveSettingsBtn: "किराया व डिस्पैच सेटिंग्स सेव करें",
+      driverGoogleMapsTitle: "ड्राइवर-ओनली Google Maps API Key (वैकल्पिक)",
+      driverGoogleMapsHint: "कोटा बचाने के लिए केवल driver.html में राइड स्वीकार होने पर लोड होता है (index.html पर नहीं)। खाली छोड़ने पर फ्री Leaflet + OSRM चलेगा।",
+      saveKeyBtn: "Key सेव करें",
       firebaseSetupTitle: "Firebase रीयल-टाइम क्लाउड सिंक",
       firebaseSetupHint: "सभी 3 पेजों (index.html, driver.html, admin.html) पर ziptoto_rides, ziptoto_drivers, ziptoto_recharges और ziptoto_local_stops लाइव सिंक करने के लिए Firebase Web Config JSON पेस्ट करें।",
       connectFirebaseBtn: "सेव और Firebase कनेक्ट",
@@ -586,7 +620,8 @@
       resetDemoBtn: "डेमो डेटा रीसेट",
       qrModalTitle: "प्रिंटेबल टोटो QR स्टिकर",
       saveStickerPngBtn: "PNG स्टिकर डाउनलोड करें",
-      onlineCount: "{n} ऑनलाइन",
+      nearbyDriversCount: "{km} km के भीतर {n} {vehicle} ड्राइवर",
+      distancePickupBadge: "📍 {km} km दूर • पिकअप चार्ज: ₹{charge}",
       goOnline: "ऑनलाइन हों",
       goOffline: "ऑनलाइन (रोकने हेतु टैप)",
       statusPending: "ड्राइवर खोज रहे हैं",
@@ -608,8 +643,8 @@
       approveBtn: "अप्रूव",
       rejectBtn: "रिजेक्ट",
       noRidesYet: "अभी तक कोई राइड नहीं मिली।",
-      noRequestsOnline: "अभी कोई नई राइड रिक्वेस्ट नहीं है।",
-      goOnlineToSee: "नई राइड रिक्वेस्ट देखने के लिए ऑनलाइन हों।",
+      noRequestsOnline: "{km} km के भीतर अभी कोई नई राइड रिक्वेस्ट नहीं है।",
+      goOnlineToSee: "लाइव GPS शुरू करने और नज़दीकी राइड पाने हेतु ऑनलाइन हों।",
       noRechargesYet: "अभी तक कोई UTR रिचार्ज नहीं है।",
       noPlacesFound: "कोई स्थान नहीं मिला। मैप पर टैप करें या सैटेलाइट व्यू देखें।",
       equationTemplate: "राइड किराया: ₹{ride} + होम पिकअप चार्ज: ₹{pickup}{night} = कुल: ₹{total}",
@@ -618,12 +653,13 @@
       qrStickerSub: "बिना ऐप डाउनलोड • घर से पिकअप • पारदर्शी किराया",
       qrStickerFooter: "फ़ोन कैमरा / Google Lens / Paytm / GPay से स्कैन करें",
       toastRideBooked: "राइड बुक हो गई! पिकअप पर ड्राइवर को OTP {otp} बताएं।",
-      toastRideAccepted: "राइड स्वीकार हुई! पिकअप पर जाएं और OTP सत्यापित करें।",
+      toastRideAccepted: "राइड स्वीकार हुई! पिकअप के लिए लाइव नेविगेशन शुरू।",
       toastOtpWrong: "गलत OTP! यात्री से 4-अंक का स्टार्ट OTP पूछें।",
-      toastRideStarted: "OTP सत्यापित! राइड शुरू हो गई।",
+      toastRideStarted: "OTP सत्यापित! ड्रॉप लोकेशन के लिए नेविगेशन शुरू।",
       toastRideCompleted: "राइड पूरी हुई! ₹{fare} ({pay}) प्राप्त करें।",
       toastRideCancelled: "राइड रद्द कर दी गई।",
-      toastSettingsSaved: "किराया और पास सेटिंग्स सेव हो गईं!",
+      toastSettingsSaved: "किराया व डिस्पैच सेटिंग्स सेव हो गईं!",
+      toastMapsKeySaved: "ड्राइवर Google Maps API Key सेव हो गई!",
       toastStopAdded: "लोकल गांव / स्टैंड डायरेक्टरी में जुड़ गया!",
       toastStopDeleted: "लोकल स्टॉप हटाया गया।",
       toastDriverRegistered: "30-दिन फ्री ट्रायल के साथ रजिस्ट्रेशन पूरा! एडमिन ऑफिस में अप्रूव करें।",
@@ -675,6 +711,9 @@
       pickupPerKm: 5,
       nightChargeEnabled: true,
       nightChargeAmount: 10,
+      dispatchRadiusKm: 3,
+      dispatchAutoExpand: true,
+      googleMapsApiKey: "",
       billingMode: "pass",
       walletPerRideFee: 3,
       dailyPassPrice: 10,
@@ -700,6 +739,7 @@
         online: true,
         lat: 22.5785,
         lng: 88.0148,
+        heading: 45,
         trialEndAt: daysFromNowMs(28),
         passExpiryAt: 0,
         walletBalance: 50,
@@ -717,6 +757,7 @@
         online: false,
         lat: 22.5712,
         lng: 88.0065,
+        heading: 180,
         trialEndAt: Date.now() - 86400000,
         passExpiryAt: 0,
         walletBalance: 0,
@@ -729,34 +770,10 @@
 
   function getSeedLocalStops() {
     return [
-      {
-        id: "stop_1",
-        name: "Amta Bus Stand / আমতা বাস স্ট্যান্ড",
-        tag: "Amta, Howrah",
-        lat: 22.5762,
-        lng: 88.0127
-      },
-      {
-        id: "stop_2",
-        name: "Amta Railway Station / আমতা স্টেশন",
-        tag: "Amta, Howrah",
-        lat: 22.5818,
-        lng: 88.0109
-      },
-      {
-        id: "stop_3",
-        name: "Amta Rural Hospital / আমতা হাসপাতাল",
-        tag: "Amta, Howrah",
-        lat: 22.5734,
-        lng: 88.0165
-      },
-      {
-        id: "stop_4",
-        name: "Amta Main Bazaar / আমতা বাজার",
-        tag: "Amta, Howrah",
-        lat: 22.5750,
-        lng: 88.0112
-      }
+      { id: "stop_1", name: "Amta Bus Stand / আমতা বাস স্ট্যান্ড", tag: "Amta, Howrah", lat: 22.5762, lng: 88.0127 },
+      { id: "stop_2", name: "Amta Railway Station / আমতা স্টেশন", tag: "Amta, Howrah", lat: 22.5818, lng: 88.0109 },
+      { id: "stop_3", name: "Amta Rural Hospital / আমতা হাসপাতাল", tag: "Amta, Howrah", lat: 22.5734, lng: 88.0165 },
+      { id: "stop_4", name: "Amta Main Bazaar / আমতা বাজার", tag: "Amta, Howrah", lat: 22.5750, lng: 88.0112 }
     ];
   }
 
@@ -768,7 +785,7 @@
     lang: localStorage.getItem(STORAGE_KEYS.LANG) || "en",
     adminUnlocked: false,
     adminTab: "rides",
-    config: loadJSON(STORAGE_KEYS.CONFIG, getDefaultConfig()),
+    config: Object.assign(getDefaultConfig(), loadJSON(STORAGE_KEYS.CONFIG, {})),
     drivers: loadJSON(STORAGE_KEYS.DRIVERS, null) || getSeedDrivers(),
     rides: loadJSON(STORAGE_KEYS.RIDES, []),
     recharges: loadJSON(STORAGE_KEYS.RECHARGES, []),
@@ -788,19 +805,42 @@
       manualPickupKm: false
     },
     mapMode: "pickup",
-    mapLayerMode: "osm", // "osm" | "satellite"
+    mapLayerMode: "osm",
     map: null,
     osmLayer: null,
     satLayer: null,
     pickupMarker: null,
     dropMarker: null,
     routeLayer: null,
-    // Admin mini-map state
+    passengerDriverArrowMarker: null,
+    // Admin mini-map
     adminMap: null,
     adminOsmLayer: null,
     adminSatLayer: null,
     adminMapLayerMode: "osm",
     adminStopMarker: null,
+    // Driver Live Navigation & Continuous GPS + Wake Lock
+    driverNav: {
+      engine: null, // "google" | "leaflet"
+      activeRideKey: null,
+      gmap: null,
+      gDirectionsService: null,
+      gDirectionsRenderer: null,
+      gArrowMarker: null,
+      lmap: null,
+      lMainRoute: null,
+      lAltRoute: null,
+      lDestMarker: null,
+      lArrowMarker: null,
+      lastRouteFetchAt: 0
+    },
+    gpsTracker: {
+      watchId: null,
+      startedAt: 0,
+      lastSyncAt: 0,
+      timerInterval: null,
+      wakeLock: null
+    },
     firebase: {
       connected: false,
       db: null,
@@ -877,6 +917,17 @@
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
+  function computeBearingDeg(lat1, lng1, lat2, lng2) {
+    const toRad = function (deg) { return (deg * Math.PI) / 180; };
+    const toDeg = function (rad) { return (rad * 180) / Math.PI; };
+    const dLng = toRad(lng2 - lng1);
+    const y = Math.sin(dLng) * Math.cos(toRad(lat2));
+    const x =
+      Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) -
+      Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLng);
+    return (toDeg(Math.atan2(y, x)) + 360) % 360;
+  }
+
   function isNightTimeNow() {
     const hour = new Date().getHours();
     return hour >= 21 || hour < 5;
@@ -890,6 +941,11 @@
     return prefix + "_" + Date.now() + "_" + Math.floor(100 + Math.random() * 900);
   }
 
+  function rideVehicleToDriverCategory(rideVehicle) {
+    if (rideVehicle === "toto_reserve" || rideVehicle === "toto_shared") return "toto";
+    return rideVehicle;
+  }
+
   function getVehicleLabel(vKey) {
     const map = {
       toto_reserve: "vTotoReserve",
@@ -900,6 +956,14 @@
       toto: "vtToto"
     };
     return t(map[vKey] || "vTotoReserve");
+  }
+
+  function getShortVehicleGroupLabel(vKey) {
+    const cat = rideVehicleToDriverCategory(vKey);
+    if (cat === "toto") return "Toto";
+    if (cat === "bike") return "Bike";
+    if (cat === "auto") return "Auto";
+    return "Car";
   }
 
   function getStatusLabel(status) {
@@ -923,7 +987,32 @@
     }
   }
 
-  // ===================== 5. EXACT FARE & EMPTY PICKUP ENGINE =====================
+  function createSvgArrowDivIcon(headingDeg) {
+    const rot = Math.round(Number(headingDeg) || 0);
+    return window.L.divIcon({
+      className: "zt-arrow-pin",
+      html:
+        '<div style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;transform:rotate(' +
+        rot +
+        'deg);transition:transform 0.35s linear;">' +
+        '<svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<circle cx="16" cy="16" r="14" fill="#FFFFFF" stroke="#059669" stroke-width="2.5"/>' +
+        '<path d="M16 5L23 23L16 19.2L9 23L16 5Z" fill="#059669"/>' +
+        "</svg></div>",
+      iconSize: [34, 34],
+      iconAnchor: [17, 17]
+    });
+  }
+
+  function formatDurationHMS(ms) {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const hrs = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+    const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+    const secs = String(totalSec % 60).padStart(2, "0");
+    return hrs + ":" + mins + ":" + secs;
+  }
+
+  // ===================== 5. EXACT FARE, EMPTY PICKUP & NEARBY DISPATCH ENGINE =====================
   function computeVehicleRideFare(vehicleKey, distanceKm, seats) {
     const f = state.config.fares;
     const d = Math.max(0, Number(distanceKm) || 0);
@@ -971,18 +1060,73 @@
     };
   }
 
+  function getNearbyOnlineDriversForVehicle(pickupLat, pickupLng, rideVehicle) {
+    const radiusKm = Math.max(0.5, Number(state.config.dispatchRadiusKm) || 3);
+    const targetCat = rideVehicleToDriverCategory(rideVehicle);
+    return state.drivers.filter(function (d) {
+      if (!d.approved || !d.online) return false;
+      if (d.vehicleType !== targetCat) return false;
+      if (typeof d.lat !== "number" || typeof d.lng !== "number") return false;
+      const dist = haversineKm(d.lat, d.lng, pickupLat, pickupLng);
+      return dist <= radiusKm;
+    });
+  }
+
   function estimateNearestOnlineDriverKm() {
     const p = state.booking.pickup;
-    const onlineDrivers = state.drivers.filter(function (d) {
-      return d.approved && d.online && typeof d.lat === "number" && typeof d.lng === "number";
+    const targetCat = rideVehicleToDriverCategory(state.booking.vehicle);
+    const matchingOnline = state.drivers.filter(function (d) {
+      return d.approved && d.online && d.vehicleType === targetCat && typeof d.lat === "number";
     });
-    if (!onlineDrivers.length) return 1.5;
+    const pool = matchingOnline.length
+      ? matchingOnline
+      : state.drivers.filter(function (d) {
+          return d.approved && d.online && typeof d.lat === "number";
+        });
+    if (!pool.length) return 1.5;
     let minKm = Infinity;
-    onlineDrivers.forEach(function (d) {
-      const km = haversineKm(d.lat, d.lng, p.lat, p.lng) * 1.2;
+    pool.forEach(function (d) {
+      const km = haversineKm(d.lat, d.lng, p.lat, p.lng);
       if (km < minKm) minKm = km;
     });
     return Math.min(8, Math.max(0, Math.round(minKm * 10) / 10));
+  }
+
+  function getActiveDispatchRadiusForRide(ride) {
+    const baseRadius = Math.max(0.5, Number(state.config.dispatchRadiusKm) || 3);
+    if (!state.config.dispatchAutoExpand) return { radiusKm: baseRadius, expanded: false };
+    const ageMs = Date.now() - (ride.createdAt || Date.now());
+    if (ageMs >= 30000) {
+      return { radiusKm: baseRadius * 2, expanded: true };
+    }
+    return { radiusKm: baseRadius, expanded: false };
+  }
+
+  function getFilteredNearbyRequestsForDriver(drv) {
+    if (!drv || !drv.online) return [];
+    const dLat = typeof drv.lat === "number" ? drv.lat : DEFAULT_CENTER.lat;
+    const dLng = typeof drv.lng === "number" ? drv.lng : DEFAULT_CENTER.lng;
+
+    const matched = [];
+    state.rides.forEach(function (r) {
+      if (r.status !== "pending") return;
+      if (rideVehicleToDriverCategory(r.vehicle) !== drv.vehicleType) return;
+      const distKm = Math.round(haversineKm(dLat, dLng, r.pickup.lat, r.pickup.lng) * 10) / 10;
+      const disp = getActiveDispatchRadiusForRide(r);
+      if (distKm <= disp.radiusKm) {
+        matched.push({
+          ride: r,
+          distKm: distKm,
+          pickupCharge: computeEmptyPickupCharge(distKm),
+          expanded: disp.expanded
+        });
+      }
+    });
+
+    matched.sort(function (a, b) {
+      return a.distKm - b.distKm;
+    });
+    return matched;
   }
 
   // ===================== 6. DRIVER TRIAL / PASS / WALLET LOGIC =====================
@@ -1103,12 +1247,10 @@
       await loadScriptOnce("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js");
       if (!window.firebase) throw new Error("Firebase SDK unavailable");
 
-      let app;
-      if (window.firebase.apps && window.firebase.apps.length) {
-        app = window.firebase.apps[0];
-      } else {
-        app = window.firebase.initializeApp(cfgObj);
-      }
+      const app =
+        window.firebase.apps && window.firebase.apps.length
+          ? window.firebase.apps[0]
+          : window.firebase.initializeApp(cfgObj);
 
       const db = app.firestore();
       state.firebase.db = db;
@@ -1117,12 +1259,8 @@
 
       const uRides = db.collection("ziptoto_rides").onSnapshot(function (snap) {
         const list = [];
-        snap.forEach(function (doc) {
-          list.push(doc.data());
-        });
-        list.sort(function (a, b) {
-          return (b.createdAt || 0) - (a.createdAt || 0);
-        });
+        snap.forEach(function (doc) { list.push(doc.data()); });
+        list.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
         state.rides = list;
         saveJSON(STORAGE_KEYS.RIDES, state.rides);
         renderCurrentRole();
@@ -1130,15 +1268,11 @@
 
       const uDrivers = db.collection("ziptoto_drivers").onSnapshot(function (snap) {
         if (snap.empty) {
-          state.drivers.forEach(function (d) {
-            syncDocToCloud("ziptoto_drivers", d.id, d);
-          });
+          state.drivers.forEach(function (d) { syncDocToCloud("ziptoto_drivers", d.id, d); });
           return;
         }
         const list = [];
-        snap.forEach(function (doc) {
-          list.push(doc.data());
-        });
+        snap.forEach(function (doc) { list.push(doc.data()); });
         state.drivers = list;
         saveJSON(STORAGE_KEYS.DRIVERS, state.drivers);
         renderCurrentRole();
@@ -1146,12 +1280,8 @@
 
       const uRecharges = db.collection("ziptoto_recharges").onSnapshot(function (snap) {
         const list = [];
-        snap.forEach(function (doc) {
-          list.push(doc.data());
-        });
-        list.sort(function (a, b) {
-          return (b.createdAt || 0) - (a.createdAt || 0);
-        });
+        snap.forEach(function (doc) { list.push(doc.data()); });
+        list.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
         state.recharges = list;
         saveJSON(STORAGE_KEYS.RECHARGES, state.recharges);
         renderCurrentRole();
@@ -1159,15 +1289,11 @@
 
       const uStops = db.collection("ziptoto_local_stops").onSnapshot(function (snap) {
         if (snap.empty) {
-          state.localStops.forEach(function (st) {
-            syncDocToCloud("ziptoto_local_stops", st.id, st);
-          });
+          state.localStops.forEach(function (st) { syncDocToCloud("ziptoto_local_stops", st.id, st); });
           return;
         }
         const list = [];
-        snap.forEach(function (doc) {
-          list.push(doc.data());
-        });
+        snap.forEach(function (doc) { list.push(doc.data()); });
         state.localStops = list;
         saveJSON(STORAGE_KEYS.LOCAL_STOPS, state.localStops);
         renderCurrentRole();
@@ -1209,7 +1335,6 @@
     }
   }
 
-  // Real-time cross-page sync across index.html, driver.html, admin.html via localStorage events
   window.addEventListener("storage", function (e) {
     if (e.key === STORAGE_KEYS.FIREBASE_CFG) {
       const cfg = loadJSON(STORAGE_KEYS.FIREBASE_CFG, null);
@@ -1231,12 +1356,12 @@
       state.localStops = loadJSON(STORAGE_KEYS.LOCAL_STOPS, getSeedLocalStops());
       renderCurrentRole();
     } else if (e.key === STORAGE_KEYS.CONFIG) {
-      state.config = loadJSON(STORAGE_KEYS.CONFIG, getDefaultConfig());
+      state.config = Object.assign(getDefaultConfig(), loadJSON(STORAGE_KEYS.CONFIG, {}));
       renderCurrentRole();
     }
   });
 
-  // ===================== 8. PASSENGER LEAFLET MAP + SATELLITE + 3-LAYER VILLAGE SEARCH =====================
+  // ===================== 8. PASSENGER LEAFLET MAP + SATELLITE + LIVE DRIVER ARROW + 3-LAYER SEARCH =====================
   function createTileLayers() {
     const osm = window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
@@ -1244,10 +1369,7 @@
     });
     const sat = window.L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      {
-        maxZoom: 19,
-        attribution: "&copy; Esri World Imagery"
-      }
+      { maxZoom: 19, attribution: "&copy; Esri World Imagery" }
     );
     return { osm: osm, sat: sat };
   }
@@ -1313,8 +1435,8 @@
     });
 
     calculateRoadRoute();
+    syncPassengerMovingDriverArrow();
 
-    // Gently auto-center map on user's live GPS on load (silent if denied)
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         function (pos) {
@@ -1324,11 +1446,38 @@
           if (state.map) state.map.setView([lat, lng], 15);
           reverseGeocode(lat, lng, "pickup");
         },
-        function () {
-          // Stay silently at default town center
-        },
+        function () {},
         { enableHighAccuracy: false, timeout: 5000 }
       );
+    }
+  }
+
+  function syncPassengerMovingDriverArrow() {
+    if (state.role !== "passenger" || !state.map || typeof window.L === "undefined") return;
+    const activeRide = state.rides.find(function (r) {
+      return (r.status === "accepted" || r.status === "in_progress") && r.driverId;
+    });
+    const drv = activeRide
+      ? state.drivers.find(function (d) { return d.id === activeRide.driverId; })
+      : null;
+
+    if (!drv || typeof drv.lat !== "number" || typeof drv.lng !== "number") {
+      if (state.passengerDriverArrowMarker) {
+        state.map.removeLayer(state.passengerDriverArrowMarker);
+        state.passengerDriverArrowMarker = null;
+      }
+      return;
+    }
+
+    const icon = createSvgArrowDivIcon(drv.heading || 0);
+    if (!state.passengerDriverArrowMarker) {
+      state.passengerDriverArrowMarker = window.L.marker([drv.lat, drv.lng], {
+        icon: icon,
+        zIndexOffset: 900
+      }).addTo(state.map);
+    } else {
+      state.passengerDriverArrowMarker.setLatLng([drv.lat, drv.lng]);
+      state.passengerDriverArrowMarker.setIcon(icon);
     }
   }
 
@@ -1369,7 +1518,6 @@
     calculateRoadRoute();
   }
 
-  // Upgraded Hyper-Local Reverse Geocode (zoom=18 & addressdetails=1 for village/hamlet/para/road)
   async function reverseGeocode(lat, lng, type) {
     try {
       const url =
@@ -1391,20 +1539,11 @@
           addr.town ||
           addr.city ||
           "";
-        const secondary =
-          addr.town ||
-          addr.city ||
-          addr.county ||
-          addr.state_district ||
-          "";
+        const secondary = addr.town || addr.city || addr.county || addr.state_district || "";
         let label = "";
-        if (primary && secondary && primary !== secondary) {
-          label = primary + ", " + secondary;
-        } else if (primary) {
-          label = primary;
-        } else if (data.display_name) {
-          label = data.display_name.split(",").slice(0, 3).join(", ");
-        }
+        if (primary && secondary && primary !== secondary) label = primary + ", " + secondary;
+        else if (primary) label = primary;
+        else if (data.display_name) label = data.display_name.split(",").slice(0, 3).join(", ");
         if (label) {
           state.booking[type].label = label;
           if (type === "pickup" && $("pickupInput")) $("pickupInput").value = label;
@@ -1414,7 +1553,6 @@
     } catch (_) {}
   }
 
-  // 3-Layer Hyper-Local Autocomplete Engine (Local Stops -> GPS-Biased Photon -> Viewbox Nominatim)
   function getActiveSearchCenter() {
     if (state.map) {
       const c = state.map.getCenter();
@@ -1454,26 +1592,20 @@
         encodeURIComponent(center.lng.toFixed(4)) +
         "&limit=8";
       const controller = new AbortController();
-      const tid = setTimeout(function () {
-        controller.abort();
-      }, 4000);
+      const tid = setTimeout(function () { controller.abort(); }, 4000);
       const res = await fetch(url, { signal: controller.signal });
       clearTimeout(tid);
       if (!res.ok) return [];
       const data = await res.json();
       if (!data || !Array.isArray(data.features)) return [];
       return data.features
-        .filter(function (f) {
-          return f && f.geometry && Array.isArray(f.geometry.coordinates);
-        })
+        .filter(function (f) { return f && f.geometry && Array.isArray(f.geometry.coordinates); })
         .map(function (f) {
           const p = f.properties || {};
           const name = p.name || p.street || p.locality || p.city || "";
           const placeParts = [p.locality, p.city || p.town || p.village, p.district || p.county, p.state]
             .filter(Boolean)
-            .filter(function (v, idx, arr) {
-              return v !== name && arr.indexOf(v) === idx;
-            });
+            .filter(function (v, idx, arr) { return v !== name && arr.indexOf(v) === idx; });
           return {
             title: name || placeParts[0] || query,
             subtitle: placeParts.slice(0, 3).join(", "),
@@ -1495,16 +1627,8 @@
       const maxLat = (center.lat + 0.5).toFixed(4);
       const url =
         "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&countrycodes=in&limit=8" +
-        "&viewbox=" +
-        minLng +
-        "," +
-        maxLat +
-        "," +
-        maxLng +
-        "," +
-        minLat +
-        "&q=" +
-        encodeURIComponent(query);
+        "&viewbox=" + minLng + "," + maxLat + "," + maxLng + "," + minLat +
+        "&q=" + encodeURIComponent(query);
       const res = await fetch(url, { headers: { Accept: "application/json" } });
       if (!res.ok) return [];
       const items = await res.json();
@@ -1524,9 +1648,7 @@
           addr.state
         ]
           .filter(Boolean)
-          .filter(function (v, idx, arr) {
-            return v !== title && arr.indexOf(v) === idx;
-          });
+          .filter(function (v, idx, arr) { return v !== title && arr.indexOf(v) === idx; });
         return {
           title: title,
           subtitle: parts.slice(0, 3).join(", ") || item.display_name,
@@ -1555,26 +1677,20 @@
     const token = ++searchTokens[type];
     const center = getActiveSearchCenter();
 
-    // Layer 1: Instant Local Stops Match
     const localMatches = matchLocalStops(q);
-    if (localMatches.length) {
-      renderSuggestionsDropdown(listEl, localMatches, type);
-    }
+    if (localMatches.length) renderSuggestionsDropdown(listEl, localMatches, type);
 
-    // Layer 2: GPS-Biased Photon API
     const photonMatches = await queryPhotonApi(q, center);
     if (token !== searchTokens[type]) return;
 
     let combined = localMatches.concat(photonMatches);
 
-    // Layer 3: Viewbox-Biased Nominatim Fallback if Photon < 3 results
     if (photonMatches.length < 3) {
       const nomMatches = await queryViewboxNominatim(q, center);
       if (token !== searchTokens[type]) return;
       combined = combined.concat(nomMatches);
     }
 
-    // Deduplicate nearby identical titles
     const seen = new Set();
     const deduped = combined.filter(function (item) {
       const key = (item.title || "").toLowerCase() + "|" + item.lat.toFixed(3) + "|" + item.lng.toFixed(3);
@@ -1602,9 +1718,7 @@
       btn.className = "suggestion-item";
       btn.innerHTML =
         '<span class="suggestion-main">' +
-        '<span class="suggestion-title">' +
-        escapeHtml(item.title) +
-        "</span>" +
+        '<span class="suggestion-title">' + escapeHtml(item.title) + "</span>" +
         (item.subtitle ? '<span class="suggestion-sub">' + escapeHtml(item.subtitle) + "</span>" : "") +
         "</span>" +
         (item.isLocalStop ? '<span class="local-stop-badge">' + escapeHtml(t("localStopBadge")) + "</span>" : "");
@@ -1633,27 +1747,16 @@
     const straightKm = haversineKm(p.lat, p.lng, d.lat, d.lng);
     let distKm = Math.max(0.5, Math.round(straightKm * 1.25 * 10) / 10);
     let etaMin = Math.max(3, Math.round((distKm / 18) * 60));
-    let routeCoords = [
-      [p.lat, p.lng],
-      [d.lat, d.lng]
-    ];
+    let routeCoords = [[p.lat, p.lng], [d.lat, d.lng]];
     let source = "Haversine";
 
     try {
       const url =
         "https://router.project-osrm.org/route/v1/driving/" +
-        p.lng +
-        "," +
-        p.lat +
-        ";" +
-        d.lng +
-        "," +
-        d.lat +
+        p.lng + "," + p.lat + ";" + d.lng + "," + d.lat +
         "?overview=full&geometries=geojson";
       const controller = new AbortController();
-      const timeoutId = setTimeout(function () {
-        controller.abort();
-      }, 4500);
+      const timeoutId = setTimeout(function () { controller.abort(); }, 4500);
       const res = await fetch(url, { signal: controller.signal });
       clearTimeout(timeoutId);
       if (res.ok) {
@@ -1662,9 +1765,7 @@
           const r = data.routes[0];
           distKm = Math.max(0.2, Math.round((r.distance / 1000) * 10) / 10);
           etaMin = Math.max(2, Math.round(r.duration / 60));
-          routeCoords = r.geometry.coordinates.map(function (c) {
-            return [c[1], c[0]];
-          });
+          routeCoords = r.geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
           source = "OSRM";
         }
       }
@@ -1713,7 +1814,380 @@
     );
   }
 
-  // ===================== 9. ADMIN MINI-MAP PIN PICKER =====================
+  // ===================== 9. DRIVER CONTINUOUS 3-4 HOUR LIVE GPS + SCREEN WAKE LOCK =====================
+  async function acquireScreenWakeLock() {
+    if (!("wakeLock" in navigator) || !navigator.wakeLock) return;
+    if (state.gpsTracker.wakeLock) return;
+    try {
+      state.gpsTracker.wakeLock = await navigator.wakeLock.request("screen");
+      state.gpsTracker.wakeLock.addEventListener("release", function () {
+        state.gpsTracker.wakeLock = null;
+        updateWakeLockUI(false);
+      });
+      updateWakeLockUI(true);
+    } catch (_) {
+      updateWakeLockUI(false);
+    }
+  }
+
+  function releaseScreenWakeLock() {
+    if (state.gpsTracker.wakeLock) {
+      try {
+        state.gpsTracker.wakeLock.release();
+      } catch (_) {}
+      state.gpsTracker.wakeLock = null;
+    }
+    updateWakeLockUI(false);
+  }
+
+  function updateWakeLockUI(active) {
+    const el = $("driverWakeLockBadge");
+    if (!el) return;
+    el.textContent = active ? t("wakeLockOn") : t("wakeLockOff");
+    el.classList.toggle("active", Boolean(active));
+  }
+
+  function shouldDriverTrackGps() {
+    if (state.role !== "driver") return false;
+    const drv = getActiveDriver();
+    if (!drv) return false;
+    const hasActiveTrip = state.rides.some(function (r) {
+      return r.driverId === drv.id && (r.status === "accepted" || r.status === "in_progress");
+    });
+    return Boolean(drv.online || hasActiveTrip);
+  }
+
+  function syncDriverLiveGpsSession() {
+    if (state.role !== "driver") return;
+    const active = shouldDriverTrackGps();
+    const bar = $("driverLiveGpsBar");
+
+    if (!active) {
+      if (state.gpsTracker.watchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(state.gpsTracker.watchId);
+        state.gpsTracker.watchId = null;
+      }
+      if (state.gpsTracker.timerInterval) {
+        clearInterval(state.gpsTracker.timerInterval);
+        state.gpsTracker.timerInterval = null;
+      }
+      state.gpsTracker.startedAt = 0;
+      releaseScreenWakeLock();
+      if (bar) bar.classList.add("hidden");
+      return;
+    }
+
+    if (bar) bar.classList.remove("hidden");
+    acquireScreenWakeLock();
+
+    if (!state.gpsTracker.startedAt) {
+      state.gpsTracker.startedAt = Date.now();
+    }
+
+    if (!state.gpsTracker.timerInterval) {
+      state.gpsTracker.timerInterval = setInterval(function () {
+        const timerEl = $("driverGpsTimerText");
+        if (timerEl && state.gpsTracker.startedAt) {
+          timerEl.textContent = "Live GPS: " + formatDurationHMS(Date.now() - state.gpsTracker.startedAt);
+        }
+      }, 1000);
+    }
+
+    if (state.gpsTracker.watchId === null && navigator.geolocation) {
+      state.gpsTracker.watchId = navigator.geolocation.watchPosition(
+        function (pos) {
+          const drv = getActiveDriver();
+          if (!drv) return;
+          const newLat = Number(pos.coords.latitude.toFixed(5));
+          const newLng = Number(pos.coords.longitude.toFixed(5));
+          let heading = pos.coords.heading;
+          if (typeof heading !== "number" || isNaN(heading)) {
+            if (typeof drv.lat === "number" && (drv.lat !== newLat || drv.lng !== newLng)) {
+              heading = computeBearingDeg(drv.lat, drv.lng, newLat, newLng);
+            } else {
+              heading = drv.heading || 0;
+            }
+          }
+          drv.lat = newLat;
+          drv.lng = newLng;
+          drv.heading = Math.round(heading);
+
+          // Update local navigation arrow immediately
+          updateDriverNavArrowPosition(drv);
+
+          // Throttle Firestore / localStorage sync to every 5 seconds for 3-4+ hour shifts
+          const now = Date.now();
+          if (now - state.gpsTracker.lastSyncAt >= 5000) {
+            state.gpsTracker.lastSyncAt = now;
+            persistAllLocal();
+            syncDocToCloud("ziptoto_drivers", drv.id, drv);
+          }
+        },
+        function () {},
+        { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 }
+      );
+    }
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && shouldDriverTrackGps()) {
+      acquireScreenWakeLock();
+    }
+  });
+
+  // ===================== 10. DRIVER-ONLY LIVE NAVIGATION (GOOGLE MAPS IF KEY SET, ELSE FREE LEAFLET + OSRM) =====================
+  function formatStepTurn(step) {
+    if (!step || !step.maneuver) return { icon: "↑", text: "Continue on fastest route" };
+    const mod = (step.maneuver.modifier || "").toLowerCase();
+    const type = (step.maneuver.type || "").toLowerCase();
+    const dist = Math.round(step.distance || 0);
+    const distStr = dist >= 1000 ? (dist / 1000).toFixed(1) + " km" : dist + " m";
+    const road = step.name ? " onto " + step.name : "";
+
+    let icon = "↑";
+    let action = "Continue straight";
+    if (type === "arrive") {
+      icon = "🏁";
+      action = "Arrive at destination";
+    } else if (mod.indexOf("right") !== -1) {
+      icon = "↱";
+      action = "Turn Right";
+    } else if (mod.indexOf("left") !== -1) {
+      icon = "↰";
+      action = "Turn Left";
+    } else if (mod.indexOf("uturn") !== -1) {
+      icon = "↺";
+      action = "Make U-Turn";
+    }
+    return { icon: icon, text: action + road + " in " + distStr };
+  }
+
+  function destroyDriverNavMap() {
+    if (state.driverNav.lmap) {
+      try { state.driverNav.lmap.remove(); } catch (_) {}
+    }
+    state.driverNav.lmap = null;
+    state.driverNav.lMainRoute = null;
+    state.driverNav.lAltRoute = null;
+    state.driverNav.lDestMarker = null;
+    state.driverNav.lArrowMarker = null;
+    state.driverNav.gmap = null;
+    state.driverNav.gDirectionsService = null;
+    state.driverNav.gDirectionsRenderer = null;
+    state.driverNav.gArrowMarker = null;
+    state.driverNav.engine = null;
+    state.driverNav.activeRideKey = null;
+  }
+
+  function updateDriverNavArrowPosition(drv) {
+    if (!drv || typeof drv.lat !== "number") return;
+    if (state.driverNav.engine === "leaflet" && state.driverNav.lmap && typeof window.L !== "undefined") {
+      const icon = createSvgArrowDivIcon(drv.heading || 0);
+      if (!state.driverNav.lArrowMarker) {
+        state.driverNav.lArrowMarker = window.L.marker([drv.lat, drv.lng], {
+          icon: icon,
+          zIndexOffset: 900
+        }).addTo(state.driverNav.lmap);
+      } else {
+        state.driverNav.lArrowMarker.setLatLng([drv.lat, drv.lng]);
+        state.driverNav.lArrowMarker.setIcon(icon);
+      }
+    } else if (
+      state.driverNav.engine === "google" &&
+      state.driverNav.gmap &&
+      window.google &&
+      window.google.maps
+    ) {
+      const pos = { lat: drv.lat, lng: drv.lng };
+      const arrowIcon = {
+        path: window.google.maps.SymbolPath.FORWARD_CLOSED_ARROW,
+        scale: 6,
+        fillColor: "#059669",
+        fillOpacity: 1,
+        strokeColor: "#FFFFFF",
+        strokeWeight: 2,
+        rotation: drv.heading || 0
+      };
+      if (!state.driverNav.gArrowMarker) {
+        state.driverNav.gArrowMarker = new window.google.maps.Marker({
+          position: pos,
+          map: state.driverNav.gmap,
+          icon: arrowIcon,
+          title: drv.name
+        });
+      } else {
+        state.driverNav.gArrowMarker.setPosition(pos);
+        state.driverNav.gArrowMarker.setIcon(arrowIcon);
+      }
+    }
+  }
+
+  async function renderDriverLiveNavigation(activeRide, drv) {
+    const mapEl = $("driverNavMap");
+    if (!mapEl || !activeRide || !drv) return;
+
+    const isPhase2 = activeRide.status === "in_progress";
+    const dest = isPhase2 ? activeRide.drop : activeRide.pickup;
+    const originLat = typeof drv.lat === "number" ? drv.lat : activeRide.pickup.lat;
+    const originLng = typeof drv.lng === "number" ? drv.lng : activeRide.pickup.lng;
+
+    if ($("driverNavPhaseBadge")) {
+      $("driverNavPhaseBadge").textContent = isPhase2 ? t("navPhaseDrop") : t("navPhasePickup");
+    }
+
+    const rideKey = activeRide.id + "_" + activeRide.status;
+    const apiKey = (state.config.googleMapsApiKey || "").trim();
+
+    // Avoid excessive re-routing on every UI render unless ride/phase changed or >15s elapsed
+    if (
+      state.driverNav.activeRideKey === rideKey &&
+      Date.now() - state.driverNav.lastRouteFetchAt < 15000
+    ) {
+      updateDriverNavArrowPosition(drv);
+      return;
+    }
+    state.driverNav.activeRideKey = rideKey;
+    state.driverNav.lastRouteFetchAt = Date.now();
+
+    // PATH A: Driver-Only Google Maps API (Loaded ONLY after accepting a ride when API key is configured)
+    if (apiKey) {
+      try {
+        if (!window.google || !window.google.maps) {
+          await loadScriptOnce(
+            "https://maps.googleapis.com/maps/api/js?key=" + encodeURIComponent(apiKey) + "&libraries=places"
+          );
+        }
+        if (window.google && window.google.maps) {
+          if (state.driverNav.engine !== "google") {
+            destroyDriverNavMap();
+            state.driverNav.activeRideKey = rideKey;
+            state.driverNav.engine = "google";
+            state.driverNav.gmap = new window.google.maps.Map(mapEl, {
+              center: { lat: originLat, lng: originLng },
+              zoom: 15,
+              mapTypeControl: true,
+              streetViewControl: false
+            });
+            state.driverNav.gDirectionsService = new window.google.maps.DirectionsService();
+            state.driverNav.gDirectionsRenderer = new window.google.maps.DirectionsRenderer({
+              map: state.driverNav.gmap,
+              suppressMarkers: false,
+              polylineOptions: { strokeColor: "#059669", strokeWeight: 5 }
+            });
+          }
+          if ($("driverNavEngineBadge")) $("driverNavEngineBadge").textContent = "Google Maps Live";
+
+          state.driverNav.gDirectionsService.route(
+            {
+              origin: { lat: originLat, lng: originLng },
+              destination: { lat: dest.lat, lng: dest.lng },
+              travelMode: window.google.maps.TravelMode.DRIVING,
+              provideRouteAlternatives: true
+            },
+            function (result, status) {
+              if (status === "OK" && result) {
+                state.driverNav.gDirectionsRenderer.setDirections(result);
+                const leg = result.routes[0] && result.routes[0].legs[0];
+                if (leg && leg.steps && leg.steps[0]) {
+                  const rawInst = (leg.steps[0].instructions || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+                  const distTxt = leg.steps[0].distance ? leg.steps[0].distance.text : "";
+                  if ($("driverNextTurnIcon")) $("driverNextTurnIcon").textContent = "↱";
+                  if ($("driverNextTurnText")) $("driverNextTurnText").textContent = rawInst + (distTxt ? " (" + distTxt + ")" : "");
+                }
+              }
+            }
+          );
+          updateDriverNavArrowPosition(drv);
+          return;
+        }
+      } catch (_) {
+        // Fall through cleanly to Free Leaflet + OSRM
+      }
+    }
+
+    // PATH B: Free Leaflet + OSRM Fastest & Alternative Shortcut Route + Next-Turn Banner
+    if (typeof window.L === "undefined") return;
+    if (state.driverNav.engine !== "leaflet") {
+      destroyDriverNavMap();
+      state.driverNav.activeRideKey = rideKey;
+      state.driverNav.engine = "leaflet";
+      state.driverNav.lmap = window.L.map(mapEl, {
+        center: [originLat, originLng],
+        zoom: 15,
+        zoomControl: true
+      });
+      window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap"
+      }).addTo(state.driverNav.lmap);
+    }
+    if ($("driverNavEngineBadge")) $("driverNavEngineBadge").textContent = "OSRM Free Nav";
+
+    const destIcon = window.L.divIcon({
+      className: "zt-pin",
+      html: '<div style="width:16px;height:16px;border-radius:4px;background:#18181B;border:3px solid #FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,0.4);"></div>',
+      iconSize: [16, 16],
+      iconAnchor: [8, 8]
+    });
+    if (state.driverNav.lDestMarker) state.driverNav.lmap.removeLayer(state.driverNav.lDestMarker);
+    state.driverNav.lDestMarker = window.L.marker([dest.lat, dest.lng], { icon: destIcon }).addTo(state.driverNav.lmap);
+
+    updateDriverNavArrowPosition(drv);
+
+    try {
+      const url =
+        "https://router.project-osrm.org/route/v1/driving/" +
+        originLng + "," + originLat + ";" + dest.lng + "," + dest.lat +
+        "?overview=full&geometries=geojson&alternatives=true&steps=true";
+      const res = await fetch(url);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.routes && data.routes.length) {
+          if (state.driverNav.lMainRoute) state.driverNav.lmap.removeLayer(state.driverNav.lMainRoute);
+          if (state.driverNav.lAltRoute) state.driverNav.lmap.removeLayer(state.driverNav.lAltRoute);
+
+          // Alternative shortcut route (dashed charcoal)
+          if (data.routes[1] && data.routes[1].geometry) {
+            const altCoords = data.routes[1].geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
+            state.driverNav.lAltRoute = window.L.polyline(altCoords, {
+              color: "#3F3F46",
+              weight: 3.5,
+              opacity: 0.75,
+              dashArray: "8, 8"
+            }).addTo(state.driverNav.lmap);
+          }
+
+          // Fastest route (solid Deep Emerald)
+          const mainCoords = data.routes[0].geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
+          state.driverNav.lMainRoute = window.L.polyline(mainCoords, {
+            color: "#059669",
+            weight: 5,
+            opacity: 0.95
+          }).addTo(state.driverNav.lmap);
+
+          try {
+            state.driverNav.lmap.fitBounds(state.driverNav.lMainRoute.getBounds(), { padding: [26, 26] });
+          } catch (_) {}
+
+          // Next-Turn Banner from OSRM steps
+          const steps = data.routes[0].legs && data.routes[0].legs[0] && data.routes[0].legs[0].steps;
+          const nextStep = steps && steps.length > 1 ? steps[1] : steps && steps[0];
+          const turn = formatStepTurn(nextStep);
+          if ($("driverNextTurnIcon")) $("driverNextTurnIcon").textContent = turn.icon;
+          if ($("driverNextTurnText")) $("driverNextTurnText").textContent = turn.text;
+        }
+      }
+    } catch (_) {
+      if ($("driverNextTurnIcon")) $("driverNextTurnIcon").textContent = "↑";
+      if ($("driverNextTurnText")) $("driverNextTurnText").textContent = "Head directly toward " + dest.label;
+    }
+
+    setTimeout(function () {
+      if (state.driverNav.lmap) state.driverNav.lmap.invalidateSize();
+    }, 150);
+  }
+
+  // ===================== 11. ADMIN MINI-MAP PIN PICKER =====================
   function ensureAdminStopMap() {
     const mapEl = $("adminStopMap");
     if (!mapEl || typeof window.L === "undefined") return;
@@ -1778,7 +2252,7 @@
     }
   }
 
-  // ===================== 10. RENDERING FUNCTIONS (ROLE-SAFE) =====================
+  // ===================== 12. RENDERING FUNCTIONS (ROLE-SAFE) =====================
   function applyTranslations() {
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       const key = el.getAttribute("data-i18n");
@@ -1805,10 +2279,8 @@
   function updateRechargePlanLabels() {
     const sel = $("rechargePlanSelect");
     if (!sel) return;
-    const dp = state.config.dailyPassPrice;
-    const wp = state.config.weeklyPassPrice;
-    sel.options[0].textContent = "Daily Pass (₹" + dp + " / 1 Day)";
-    sel.options[1].textContent = "Weekly Pass (₹" + wp + " / 7 Days)";
+    sel.options[0].textContent = "Daily Pass (₹" + state.config.dailyPassPrice + " / 1 Day)";
+    sel.options[1].textContent = "Weekly Pass (₹" + state.config.weeklyPassPrice + " / 7 Days)";
     sel.options[2].textContent = "Wallet Top-up (₹50)";
     sel.options[3].textContent = "Wallet Top-up (₹100)";
   }
@@ -1877,17 +2349,26 @@
       });
     }
 
-    const onlineCount = state.drivers.filter(function (drv) {
-      return drv.approved && drv.online;
-    }).length;
+    // Nearby-only online drivers count within dispatchRadiusKm
+    const radiusKm = Number(state.config.dispatchRadiusKm) || 3;
+    const nearby = getNearbyOnlineDriversForVehicle(
+      state.booking.pickup.lat,
+      state.booking.pickup.lng,
+      state.booking.vehicle
+    );
     if ($("onlineDriversCountBadge")) {
-      $("onlineDriversCountBadge").textContent = t("onlineCount", { n: onlineCount });
+      $("onlineDriversCountBadge").textContent = t("nearbyDriversCount", {
+        n: nearby.length,
+        vehicle: getShortVehicleGroupLabel(state.booking.vehicle),
+        km: radiusKm
+      });
     }
   }
 
   function renderPassengerView() {
     renderFareEngine();
     renderQuickLocalStopsChips();
+    syncPassengerMovingDriverArrow();
 
     const activeRide = state.rides.find(function (r) {
       return r.status === "pending" || r.status === "accepted" || r.status === "in_progress";
@@ -1920,9 +2401,7 @@
         if ($("pRideFareText")) $("pRideFareText").textContent = "₹" + activeRide.fare.totalFare;
 
         if (activeRide.driverId) {
-          const drv = state.drivers.find(function (x) {
-            return x.id === activeRide.driverId;
-          });
+          const drv = state.drivers.find(function (x) { return x.id === activeRide.driverId; });
           if (drv) {
             if ($("pAssignedDriverBox")) $("pAssignedDriverBox").classList.remove("hidden");
             if ($("pWaitingDriverNotice")) $("pWaitingDriverNotice").classList.add("hidden");
@@ -1957,26 +2436,12 @@
               '<div class="list-item">' +
               '<div class="list-item-top">' +
               '<div><div class="list-item-title">' +
-              escapeHtml(getVehicleLabel(r.vehicle)) +
-              " • ₹" +
-              r.fare.totalFare +
-              " (" +
-              r.distanceKm +
-              " km)</div>" +
-              '<div class="list-item-sub">' +
-              escapeHtml(r.pickup.label) +
-              " → " +
-              escapeHtml(r.drop.label) +
-              "</div>" +
+              escapeHtml(getVehicleLabel(r.vehicle)) + " • ₹" + r.fare.totalFare + " (" + r.distanceKm + " km)</div>" +
+              '<div class="list-item-sub">' + escapeHtml(r.pickup.label) + " → " + escapeHtml(r.drop.label) + "</div>" +
               (r.landmark ? '<div class="route-landmark">' + escapeHtml(r.landmark) + "</div>" : "") +
               "</div>" +
-              '<span class="status-pill ' +
-              r.status +
-              '">' +
-              escapeHtml(getStatusLabel(r.status)) +
-              "</span>" +
-              "</div>" +
-              "</div>"
+              '<span class="status-pill ' + r.status + '">' + escapeHtml(getStatusLabel(r.status)) + "</span>" +
+              "</div></div>"
             );
           })
           .join("");
@@ -1985,9 +2450,7 @@
   }
 
   function getActiveDriver() {
-    let drv = state.drivers.find(function (d) {
-      return d.id === state.activeDriverId;
-    });
+    let drv = state.drivers.find(function (d) { return d.id === state.activeDriverId; });
     if (!drv && state.drivers.length) {
       drv = state.drivers[0];
       state.activeDriverId = drv.id;
@@ -2001,15 +2464,8 @@
     sel.innerHTML = state.drivers
       .map(function (d) {
         return (
-          '<option value="' +
-          escapeHtml(d.id) +
-          '"' +
-          (d.id === state.activeDriverId ? " selected" : "") +
-          ">" +
-          escapeHtml(d.name) +
-          " (" +
-          escapeHtml(d.vehicleNo) +
-          ")</option>"
+          '<option value="' + escapeHtml(d.id) + '"' + (d.id === state.activeDriverId ? " selected" : "") + ">" +
+          escapeHtml(d.name) + " (" + escapeHtml(d.vehicleNo) + ")</option>"
         );
       })
       .join("");
@@ -2019,8 +2475,7 @@
 
     if ($("dProfileName")) $("dProfileName").textContent = drv.name;
     if ($("dProfileMeta")) {
-      $("dProfileMeta").textContent =
-        getVehicleLabel(drv.vehicleType) + " • " + drv.vehicleNo + " • " + drv.phone;
+      $("dProfileMeta").textContent = getVehicleLabel(drv.vehicleType) + " • " + drv.vehicleNo + " • " + drv.phone;
     }
 
     const appBadge = $("dApprovalBadge");
@@ -2045,10 +2500,13 @@
     if ($("dEarningsVal")) $("dEarningsVal").textContent = "₹" + (drv.earnings || 0);
     if ($("dCompletedCountVal")) $("dCompletedCountVal").textContent = String(drv.completedRides || 0);
     if ($("dWalletVal")) $("dWalletVal").textContent = "₹" + (drv.walletBalance || 0);
-
     if ($("driverAdminUpiText")) $("driverAdminUpiText").textContent = state.config.adminUpiId;
     updateUpiPayLink();
 
+    // Sync Continuous Live GPS & Wake Lock
+    syncDriverLiveGpsSession();
+
+    // Active Accepted Ride + Driver-Only Live Navigation Map
     const activeRide = state.rides.find(function (r) {
       return r.driverId === drv.id && (r.status === "accepted" || r.status === "in_progress");
     });
@@ -2073,98 +2531,77 @@
         if ($("dRideFareMeta")) {
           $("dRideFareMeta").textContent =
             getVehicleLabel(activeRide.vehicle) +
-            " • " +
-            activeRide.distanceKm +
-            " km • Total ₹" +
-            activeRide.fare.totalFare +
-            " (Ride ₹" +
-            activeRide.fare.rideFare +
-            " + Pickup ₹" +
-            activeRide.fare.pickupCharge +
-            ") • " +
-            activeRide.paymentMethod.toUpperCase();
+            " • " + activeRide.distanceKm + " km • Total ₹" + activeRide.fare.totalFare +
+            " (Ride ₹" + activeRide.fare.rideFare + " + Pickup ₹" + activeRide.fare.pickupCharge + ")" +
+            " • " + activeRide.paymentMethod.toUpperCase();
         }
         if ($("dCallPassengerBtn")) $("dCallPassengerBtn").href = "tel:" + activeRide.passengerPhone;
         if ($("dNavPickupBtn")) {
           $("dNavPickupBtn").href =
-            "https://www.google.com/maps/dir/?api=1&destination=" +
-            activeRide.pickup.lat +
-            "," +
-            activeRide.pickup.lng;
+            "https://www.google.com/maps/dir/?api=1&destination=" + activeRide.pickup.lat + "," + activeRide.pickup.lng;
         }
         if ($("dNavDropBtn")) {
           $("dNavDropBtn").href =
-            "https://www.google.com/maps/dir/?api=1&destination=" +
-            activeRide.drop.lat +
-            "," +
-            activeRide.drop.lng;
+            "https://www.google.com/maps/dir/?api=1&destination=" + activeRide.drop.lat + "," + activeRide.drop.lng;
         }
         if ($("dOtpVerifyBox")) $("dOtpVerifyBox").classList.toggle("hidden", activeRide.status !== "accepted");
         if ($("dCompleteRideBox")) $("dCompleteRideBox").classList.toggle("hidden", activeRide.status !== "in_progress");
+
+        // Activate Live Navigation ONLY when ride is accepted / in_progress
+        renderDriverLiveNavigation(activeRide, drv);
       } else {
         activeCard.classList.add("hidden");
+        destroyDriverNavMap();
       }
     }
 
-    const pendingRides = state.rides.filter(function (r) {
-      return r.status === "pending";
-    });
-    if ($("incomingCountBadge")) $("incomingCountBadge").textContent = String(pendingRides.length);
+    // Nearby-Only Smart Ride Dispatch Requests (Filtered by Radius + Matching Vehicle, Sorted Closest-First)
+    const radiusKm = Number(state.config.dispatchRadiusKm) || 3;
+    if ($("driverDispatchRadiusHint")) {
+      $("driverDispatchRadiusHint").textContent = t("dispatchRadiusHint", {
+        vehicle: getShortVehicleGroupLabel(drv.vehicleType),
+        km: radiusKm
+      });
+    }
+
+    const nearbyRequests = getFilteredNearbyRequestsForDriver(drv);
+    if ($("incomingCountBadge")) $("incomingCountBadge").textContent = String(nearbyRequests.length);
 
     const reqList = $("driverRequestsList");
     if (reqList) {
       if (!drv.online) {
         reqList.innerHTML = '<div class="empty-state">' + escapeHtml(t("goOnlineToSee")) + "</div>";
-      } else if (!pendingRides.length) {
-        reqList.innerHTML = '<div class="empty-state">' + escapeHtml(t("noRequestsOnline")) + "</div>";
+      } else if (!nearbyRequests.length) {
+        reqList.innerHTML =
+          '<div class="empty-state">' + escapeHtml(t("noRequestsOnline", { km: radiusKm })) + "</div>";
       } else {
-        reqList.innerHTML = pendingRides
-          .map(function (r) {
-            const emptyDist =
-              typeof drv.lat === "number"
-                ? Math.round(haversineKm(drv.lat, drv.lng, r.pickup.lat, r.pickup.lng) * 1.2 * 10) / 10
-                : r.emptyPickupKm;
+        reqList.innerHTML = nearbyRequests
+          .map(function (entry) {
+            const r = entry.ride;
+            const totalWithActualPickup =
+              r.fare.rideFare + entry.pickupCharge + (r.fare.nightCharge || 0);
             return (
               '<div class="list-item">' +
               '<div class="list-item-top">' +
               '<div><div class="list-item-title">' +
-              escapeHtml(getVehicleLabel(r.vehicle)) +
-              " • ₹" +
-              r.fare.totalFare +
-              " (" +
-              r.distanceKm +
-              " km)</div>" +
-              '<div class="list-item-sub"><strong>Pickup:</strong> ' +
-              escapeHtml(r.pickup.label) +
-              " (~" +
-              emptyDist +
-              " km away)</div>" +
-              (r.landmark ? '<div class="route-landmark">Landmark: ' + escapeHtml(r.landmark) + "</div>" : "") +
-              '<div class="list-item-sub"><strong>Drop:</strong> ' +
-              escapeHtml(r.drop.label) +
+              escapeHtml(getVehicleLabel(r.vehicle)) + " • ₹" + totalWithActualPickup + " (" + r.distanceKm + " km)</div>" +
+              '<div class="distance-badge">' +
+              escapeHtml(t("distancePickupBadge", { km: entry.distKm.toFixed(1), charge: entry.pickupCharge })) +
+              (entry.expanded ? " • 2x" : "") +
               "</div>" +
-              '<div class="list-item-sub">Ride ₹' +
-              r.fare.rideFare +
-              " + Pickup ₹" +
-              r.fare.pickupCharge +
+              '<div class="list-item-sub mt-4"><strong>Pickup:</strong> ' + escapeHtml(r.pickup.label) + "</div>" +
+              (r.landmark ? '<div class="route-landmark">Landmark: ' + escapeHtml(r.landmark) + "</div>" : "") +
+              '<div class="list-item-sub"><strong>Drop:</strong> ' + escapeHtml(r.drop.label) + "</div>" +
+              '<div class="list-item-sub">Ride ₹' + r.fare.rideFare + " + Pickup ₹" + entry.pickupCharge +
               (r.fare.nightCharge ? " + Night ₹" + r.fare.nightCharge : "") +
-              " • " +
-              r.paymentMethod.toUpperCase() +
-              "</div></div>" +
+              " • " + r.paymentMethod.toUpperCase() + "</div></div>" +
               "</div>" +
               '<div class="list-item-actions">' +
               '<button type="button" class="btn btn-emerald btn-sm" data-action="accept-ride" data-id="' +
-              escapeHtml(r.id) +
-              '">' +
-              escapeHtml(t("acceptRideBtn")) +
-              "</button>" +
+              escapeHtml(r.id) + '">' + escapeHtml(t("acceptRideBtn")) + "</button>" +
               '<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' +
-              r.pickup.lat +
-              "," +
-              r.pickup.lng +
-              '">Google Maps</a>' +
-              "</div>" +
-              "</div>"
+              r.pickup.lat + "," + r.pickup.lng + '">Google Maps</a>' +
+              "</div></div>"
             );
           })
           .join("");
@@ -2173,9 +2610,7 @@
 
     const rcEl = $("driverRechargeHistory");
     if (rcEl) {
-      const drvRecharges = state.recharges.filter(function (rc) {
-        return rc.driverId === drv.id;
-      });
+      const drvRecharges = state.recharges.filter(function (rc) { return rc.driverId === drv.id; });
       if (!drvRecharges.length) {
         rcEl.innerHTML = "";
       } else {
@@ -2185,21 +2620,10 @@
             return (
               '<div class="list-item">' +
               '<div class="list-item-top">' +
-              '<div><div class="list-item-title">' +
-              escapeHtml(rc.planLabel) +
-              " • ₹" +
-              rc.amount +
-              "</div>" +
-              '<div class="list-item-sub">UTR: ' +
-              escapeHtml(rc.utr) +
-              "</div></div>" +
-              '<span class="status-pill ' +
-              rc.status +
-              '">' +
-              escapeHtml(getStatusLabel(rc.status)) +
-              "</span>" +
-              "</div>" +
-              "</div>"
+              '<div><div class="list-item-title">' + escapeHtml(rc.planLabel) + " • ₹" + rc.amount + "</div>" +
+              '<div class="list-item-sub">UTR: ' + escapeHtml(rc.utr) + "</div></div>" +
+              '<span class="status-pill ' + rc.status + '">' + escapeHtml(getStatusLabel(rc.status)) + "</span>" +
+              "</div></div>"
             );
           })
           .join("");
@@ -2238,9 +2662,7 @@
     const activeCount = state.rides.filter(function (r) {
       return r.status === "pending" || r.status === "accepted" || r.status === "in_progress";
     }).length;
-    const pendingUtr = state.recharges.filter(function (rc) {
-      return rc.status === "pending";
-    }).length;
+    const pendingUtr = state.recharges.filter(function (rc) { return rc.status === "pending"; }).length;
 
     if ($("adminKpiRides")) $("adminKpiRides").textContent = String(state.rides.length);
     if ($("adminKpiActive")) $("adminKpiActive").textContent = String(activeCount);
@@ -2264,11 +2686,8 @@
       if (el) el.classList.toggle("hidden", state.adminTab !== k);
     });
 
-    if (state.adminTab === "stops") {
-      ensureAdminStopMap();
-    }
+    if (state.adminTab === "stops") ensureAdminStopMap();
 
-    // 1. Rides
     const ridesEl = $("adminRidesList");
     if (ridesEl) {
       if (!state.rides.length) {
@@ -2279,43 +2698,19 @@
             return (
               '<div class="list-item">' +
               '<div class="list-item-top">' +
-              '<div><div class="list-item-title">' +
-              escapeHtml(r.passengerName) +
-              " (" +
-              escapeHtml(r.passengerPhone) +
-              ") • ₹" +
-              r.fare.totalFare +
-              "</div>" +
-              '<div class="list-item-sub">' +
-              escapeHtml(getVehicleLabel(r.vehicle)) +
-              " • " +
-              r.distanceKm +
-              " km • OTP: <strong>" +
-              escapeHtml(r.otp) +
-              "</strong> • " +
-              r.paymentMethod.toUpperCase() +
-              "</div>" +
-              '<div class="list-item-sub">' +
-              escapeHtml(r.pickup.label) +
-              " → " +
-              escapeHtml(r.drop.label) +
-              "</div>" +
+              '<div><div class="list-item-title">' + escapeHtml(r.passengerName) + " (" + escapeHtml(r.passengerPhone) + ") • ₹" + r.fare.totalFare + "</div>" +
+              '<div class="list-item-sub">' + escapeHtml(getVehicleLabel(r.vehicle)) + " • " + r.distanceKm + " km • OTP: <strong>" + escapeHtml(r.otp) + "</strong> • " + r.paymentMethod.toUpperCase() + "</div>" +
+              '<div class="list-item-sub">' + escapeHtml(r.pickup.label) + " → " + escapeHtml(r.drop.label) + "</div>" +
               (r.landmark ? '<div class="route-landmark">Landmark: ' + escapeHtml(r.landmark) + "</div>" : "") +
               "</div>" +
-              '<span class="status-pill ' +
-              r.status +
-              '">' +
-              escapeHtml(getStatusLabel(r.status)) +
-              "</span>" +
-              "</div>" +
-              "</div>"
+              '<span class="status-pill ' + r.status + '">' + escapeHtml(getStatusLabel(r.status)) + "</span>" +
+              "</div></div>"
             );
           })
           .join("");
       }
     }
 
-    // 2. Drivers
     const drvEl = $("adminDriversList");
     if (drvEl) {
       drvEl.innerHTML = state.drivers
@@ -2324,52 +2719,23 @@
           return (
             '<div class="list-item">' +
             '<div class="list-item-top">' +
-            '<div><div class="list-item-title">' +
-            escapeHtml(d.name) +
-            " (" +
-            escapeHtml(d.vehicleNo) +
-            ")</div>" +
-            '<div class="list-item-sub">' +
-            escapeHtml(getVehicleLabel(d.vehicleType)) +
-            " • " +
-            escapeHtml(d.phone) +
-            " • " +
-            escapeHtml(access.headline) +
-            "</div>" +
-            '<div class="list-item-sub">Earnings: ₹' +
-            (d.earnings || 0) +
-            " • Rides: " +
-            (d.completedRides || 0) +
-            " • Wallet: ₹" +
-            (d.walletBalance || 0) +
-            "</div></div>" +
-            '<span class="status-pill ' +
-            (d.approved ? "approved" : "pending") +
-            '">' +
-            escapeHtml(d.approved ? t("statusApproved") : t("statusPendingApproval")) +
-            "</span>" +
+            '<div><div class="list-item-title">' + escapeHtml(d.name) + " (" + escapeHtml(d.vehicleNo) + ")</div>" +
+            '<div class="list-item-sub">' + escapeHtml(getVehicleLabel(d.vehicleType)) + " • " + escapeHtml(d.phone) + " • " + escapeHtml(access.headline) + "</div>" +
+            '<div class="list-item-sub">Earnings: ₹' + (d.earnings || 0) + " • Rides: " + (d.completedRides || 0) + " • Wallet: ₹" + (d.walletBalance || 0) + "</div></div>" +
+            '<span class="status-pill ' + (d.approved ? "approved" : "pending") + '">' +
+            escapeHtml(d.approved ? t("statusApproved") : t("statusPendingApproval")) + "</span>" +
             "</div>" +
             '<div class="list-item-actions">' +
             (!d.approved
-              ? '<button type="button" class="btn btn-emerald btn-xs" data-action="approve-driver" data-id="' +
-                escapeHtml(d.id) +
-                '">' +
-                escapeHtml(t("approveBtn")) +
-                "</button>"
-              : '<button type="button" class="btn btn-outline btn-xs" data-action="suspend-driver" data-id="' +
-                escapeHtml(d.id) +
-                '">Suspend</button>') +
-            '<button type="button" class="btn btn-outline btn-xs" data-action="grant-day-pass" data-id="' +
-            escapeHtml(d.id) +
-            '">+1 Day Pass</button>' +
-            "</div>" +
-            "</div>"
+              ? '<button type="button" class="btn btn-emerald btn-xs" data-action="approve-driver" data-id="' + escapeHtml(d.id) + '">' + escapeHtml(t("approveBtn")) + "</button>"
+              : '<button type="button" class="btn btn-outline btn-xs" data-action="suspend-driver" data-id="' + escapeHtml(d.id) + '">Suspend</button>') +
+            '<button type="button" class="btn btn-outline btn-xs" data-action="grant-day-pass" data-id="' + escapeHtml(d.id) + '">+1 Day Pass</button>' +
+            "</div></div>"
           );
         })
         .join("");
     }
 
-    // 3. Recharges
     const rcEl = $("adminRechargesList");
     if (rcEl) {
       if (!state.recharges.length) {
@@ -2380,34 +2746,14 @@
             return (
               '<div class="list-item">' +
               '<div class="list-item-top">' +
-              '<div><div class="list-item-title">' +
-              escapeHtml(rc.driverName) +
-              " • " +
-              escapeHtml(rc.planLabel) +
-              " (₹" +
-              rc.amount +
-              ")</div>" +
-              '<div class="list-item-sub">UTR: <strong>' +
-              escapeHtml(rc.utr) +
-              "</strong></div></div>" +
-              '<span class="status-pill ' +
-              rc.status +
-              '">' +
-              escapeHtml(getStatusLabel(rc.status)) +
-              "</span>" +
+              '<div><div class="list-item-title">' + escapeHtml(rc.driverName) + " • " + escapeHtml(rc.planLabel) + " (₹" + rc.amount + ")</div>" +
+              '<div class="list-item-sub">UTR: <strong>' + escapeHtml(rc.utr) + "</strong></div></div>" +
+              '<span class="status-pill ' + rc.status + '">' + escapeHtml(getStatusLabel(rc.status)) + "</span>" +
               "</div>" +
               (rc.status === "pending"
                 ? '<div class="list-item-actions">' +
-                  '<button type="button" class="btn btn-emerald btn-xs" data-action="approve-utr" data-id="' +
-                  escapeHtml(rc.id) +
-                  '">' +
-                  escapeHtml(t("approveBtn")) +
-                  "</button>" +
-                  '<button type="button" class="btn btn-outline-danger btn-xs" data-action="reject-utr" data-id="' +
-                  escapeHtml(rc.id) +
-                  '">' +
-                  escapeHtml(t("rejectBtn")) +
-                  "</button>" +
+                  '<button type="button" class="btn btn-emerald btn-xs" data-action="approve-utr" data-id="' + escapeHtml(rc.id) + '">' + escapeHtml(t("approveBtn")) + "</button>" +
+                  '<button type="button" class="btn btn-outline-danger btn-xs" data-action="reject-utr" data-id="' + escapeHtml(rc.id) + '">' + escapeHtml(t("rejectBtn")) + "</button>" +
                   "</div>"
                 : "") +
               "</div>"
@@ -2417,7 +2763,6 @@
       }
     }
 
-    // 4. Local Stops Directory
     if ($("adminStopsCountBadge")) $("adminStopsCountBadge").textContent = String(state.localStops.length);
     const stopsEl = $("adminLocalStopsList");
     if (stopsEl) {
@@ -2429,22 +2774,11 @@
             return (
               '<div class="list-item">' +
               '<div class="list-item-top">' +
-              '<div><div class="list-item-title">📍 ' +
-              escapeHtml(st.name) +
-              "</div>" +
-              '<div class="list-item-sub">' +
-              (st.tag ? escapeHtml(st.tag) + " • " : "") +
-              Number(st.lat).toFixed(5) +
-              ", " +
-              Number(st.lng).toFixed(5) +
-              "</div></div>" +
-              '<button type="button" class="btn btn-outline-danger btn-xs" data-action="delete-stop" data-id="' +
-              escapeHtml(st.id) +
-              '">' +
-              escapeHtml(t("deleteBtn")) +
-              "</button>" +
-              "</div>" +
-              "</div>"
+              '<div><div class="list-item-title">📍 ' + escapeHtml(st.name) + "</div>" +
+              '<div class="list-item-sub">' + (st.tag ? escapeHtml(st.tag) + " • " : "") +
+              Number(st.lat).toFixed(5) + ", " + Number(st.lng).toFixed(5) + "</div></div>" +
+              '<button type="button" class="btn btn-outline-danger btn-xs" data-action="delete-stop" data-id="' + escapeHtml(st.id) + '">' + escapeHtml(t("deleteBtn")) + "</button>" +
+              "</div></div>"
             );
           })
           .join("");
@@ -2455,8 +2789,11 @@
   }
 
   function populateAdminFareForm() {
+    if ($("cfgGoogleMapsKey")) $("cfgGoogleMapsKey").value = state.config.googleMapsApiKey || "";
     if (!$("cfgTotoResBase")) return;
     const f = state.config.fares;
+    if ($("cfgDispatchRadiusKm")) $("cfgDispatchRadiusKm").value = state.config.dispatchRadiusKm || 3;
+    if ($("cfgDispatchAutoExpand")) $("cfgDispatchAutoExpand").value = String(Boolean(state.config.dispatchAutoExpand));
     $("cfgTotoResBase").value = f.toto_reserve.base;
     $("cfgTotoResMid").value = f.toto_reserve.mid;
     $("cfgTotoResPerKm").value = f.toto_reserve.perKm;
@@ -2489,7 +2826,7 @@
     updateSyncStatusUI();
   }
 
-  // ===================== 11. PRINTABLE TOTO QR STICKER (POINTS TO ./index.html) =====================
+  // ===================== 13. PRINTABLE TOTO QR STICKER (POINTS TO ./index.html) =====================
   function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
     const words = text.split(" ");
     let line = "";
@@ -2520,19 +2857,16 @@
 
     ctx.fillStyle = "#FFFFFF";
     ctx.fillRect(0, 0, W, H);
-
     ctx.strokeStyle = "#18181B";
     ctx.lineWidth = 10;
     ctx.strokeRect(20, 20, W - 40, H - 40);
 
     ctx.fillStyle = "#059669";
     ctx.fillRect(25, 25, W - 50, 155);
-
     ctx.fillStyle = "#FFFFFF";
     ctx.textAlign = "center";
     ctx.font = '700 66px Inter, "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif';
     ctx.fillText("ZipToto", W / 2, 108);
-
     ctx.font = '600 25px Inter, "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif';
     ctx.fillStyle = "#ECFDF5";
     ctx.fillText(t("brandSubtitle"), W / 2, 152);
@@ -2561,12 +2895,7 @@
         for (let r = 0; r < count; r++) {
           for (let c = 0; c < count; c++) {
             if (qr.isDark(r, c)) {
-              ctx.fillRect(
-                Math.floor(qrX + c * cell),
-                Math.floor(qrY + r * cell),
-                Math.ceil(cell),
-                Math.ceil(cell)
-              );
+              ctx.fillRect(Math.floor(qrX + c * cell), Math.floor(qrY + r * cell), Math.ceil(cell), Math.ceil(cell));
             }
           }
         }
@@ -2605,7 +2934,7 @@
     ctx.fillText(url.slice(0, 42), x + size / 2, y + size / 2 + 22);
   }
 
-  // ===================== 12. ROLE-ISOLATED ACTION HANDLERS & EVENT BINDING =====================
+  // ===================== 14. ACTION HANDLERS & ROLE-SAFE EVENT BINDING =====================
   function handleBookRide() {
     const pName = ($("passengerNameInput").value || "").trim();
     const pPhone = ($("passengerPhoneInput").value || "").trim();
@@ -2664,9 +2993,7 @@
     });
     const drv =
       activeRide && activeRide.driverId
-        ? state.drivers.find(function (d) {
-            return d.id === activeRide.driverId;
-          })
+        ? state.drivers.find(function (d) { return d.id === activeRide.driverId; })
         : null;
 
     function openWa(lat, lng) {
@@ -2683,9 +3010,7 @@
 
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
-        function (pos) {
-          openWa(pos.coords.latitude.toFixed(5), pos.coords.longitude.toFixed(5));
-        },
+        function (pos) { openWa(pos.coords.latitude.toFixed(5), pos.coords.longitude.toFixed(5)); },
         function () {
           const fallback = activeRide ? activeRide.pickup : state.booking.pickup;
           openWa(fallback.lat, fallback.lng);
@@ -2721,8 +3046,7 @@
     ride.acceptedAt = Date.now();
 
     if (typeof drv.lat === "number" && typeof drv.lng === "number") {
-      const actualEmptyKm =
-        Math.round(haversineKm(drv.lat, drv.lng, ride.pickup.lat, ride.pickup.lng) * 1.2 * 10) / 10;
+      const actualEmptyKm = Math.round(haversineKm(drv.lat, drv.lng, ride.pickup.lat, ride.pickup.lng) * 10) / 10;
       ride.emptyPickupKm = actualEmptyKm;
       ride.fare = computeFullFareBreakdown(ride.vehicle, ride.distanceKm, ride.seats, actualEmptyKm);
     }
@@ -2750,6 +3074,7 @@
     ride.status = "in_progress";
     ride.startedAt = Date.now();
     $("dOtpInput").value = "";
+    state.driverNav.lastRouteFetchAt = 0; // Force Phase 2 route refresh immediately
     persistAllLocal();
     syncDocToCloud("ziptoto_rides", ride.id, ride);
     renderCurrentRole();
@@ -2793,9 +3118,7 @@
     });
 
     if ($("closeQrModalBtn")) {
-      $("closeQrModalBtn").addEventListener("click", function () {
-        $("qrModal").classList.add("hidden");
-      });
+      $("closeQrModalBtn").addEventListener("click", function () { $("qrModal").classList.add("hidden"); });
     }
     if ($("qrModal")) {
       $("qrModal").addEventListener("click", function (e) {
@@ -2829,9 +3152,7 @@
         $("mapModePickupBtn").classList.remove("active");
       });
     }
-    if ($("mapLayerToggleBtn")) {
-      $("mapLayerToggleBtn").addEventListener("click", togglePassengerMapLayer);
-    }
+    if ($("mapLayerToggleBtn")) $("mapLayerToggleBtn").addEventListener("click", togglePassengerMapLayer);
     if ($("detectGpsBtn")) {
       $("detectGpsBtn").addEventListener("click", function () {
         detectUserGps(function (lat, lng) {
@@ -2842,11 +3163,8 @@
       });
     }
 
-    // 3-Layer Debounced Autocomplete + Search Button
     if ($("pickupInput")) {
-      $("pickupInput").addEventListener("input", function (e) {
-        scheduleSearch(e.target.value, "pickup");
-      });
+      $("pickupInput").addEventListener("input", function (e) { scheduleSearch(e.target.value, "pickup"); });
       $("pickupInput").addEventListener("keydown", function (e) {
         if (e.key === "Enter") {
           e.preventDefault();
@@ -2855,9 +3173,7 @@
       });
     }
     if ($("dropInput")) {
-      $("dropInput").addEventListener("input", function (e) {
-        scheduleSearch(e.target.value, "drop");
-      });
+      $("dropInput").addEventListener("input", function (e) { scheduleSearch(e.target.value, "drop"); });
       $("dropInput").addEventListener("keydown", function (e) {
         if (e.key === "Enter") {
           e.preventDefault();
@@ -2866,14 +3182,10 @@
       });
     }
     if ($("searchPickupBtn")) {
-      $("searchPickupBtn").addEventListener("click", function () {
-        runHyperLocalSearch($("pickupInput").value, "pickup");
-      });
+      $("searchPickupBtn").addEventListener("click", function () { runHyperLocalSearch($("pickupInput").value, "pickup"); });
     }
     if ($("searchDropBtn")) {
-      $("searchDropBtn").addEventListener("click", function () {
-        runHyperLocalSearch($("dropInput").value, "drop");
-      });
+      $("searchDropBtn").addEventListener("click", function () { runHyperLocalSearch($("dropInput").value, "drop"); });
     }
 
     document.addEventListener("click", function (e) {
@@ -2889,6 +3201,10 @@
         document.querySelectorAll(".vehicle-card").forEach(function (c) {
           c.classList.toggle("active", c === card);
         });
+        if (!state.booking.manualPickupKm) {
+          state.booking.emptyPickupKm = estimateNearestOnlineDriverKm();
+          if ($("emptyPickupSlider")) $("emptyPickupSlider").value = state.booking.emptyPickupKm;
+        }
         renderFareEngine();
       });
     });
@@ -2958,6 +3274,7 @@
     if ($("driverSelect")) {
       $("driverSelect").addEventListener("change", function (e) {
         state.activeDriverId = e.target.value;
+        destroyDriverNavMap();
         persistAllLocal();
         renderDriverView();
       });
@@ -2982,6 +3299,7 @@
           online: false,
           lat: DEFAULT_CENTER.lat,
           lng: DEFAULT_CENTER.lng,
+          heading: 0,
           trialEndAt: daysFromNowMs(30),
           passExpiryAt: 0,
           walletBalance: 0,
@@ -3050,9 +3368,7 @@
       $("copyUpiBtn").addEventListener("click", function () {
         const upi = state.config.adminUpiId || "ziptoto@upi";
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(upi).then(function () {
-            showToast(t("toastCopied"));
-          });
+          navigator.clipboard.writeText(upi).then(function () { showToast(t("toastCopied")); });
         } else {
           showToast(upi);
         }
@@ -3091,6 +3407,12 @@
         showToast(t("toastUtrSubmitted"));
       });
     }
+
+    // Periodic 5s refresh so auto-expand radius after 30s triggers smoothly without reload
+    setInterval(function () {
+      const hasPending = state.rides.some(function (r) { return r.status === "pending"; });
+      if (hasPending) renderDriverView();
+    }, 5000);
   }
 
   function bindAdminEvents() {
@@ -3116,9 +3438,7 @@
     }
 
     if ($("adminQrStickerBtn")) {
-      $("adminQrStickerBtn").addEventListener("click", function () {
-        openQrStickerModal("", "");
-      });
+      $("adminQrStickerBtn").addEventListener("click", function () { openQrStickerModal("", ""); });
     }
 
     document.querySelectorAll(".sub-tab").forEach(function (btn) {
@@ -3132,9 +3452,7 @@
       $("adminDriversList").addEventListener("click", function (e) {
         const btn = e.target.closest("[data-action]");
         if (!btn) return;
-        const drv = state.drivers.find(function (d) {
-          return d.id === btn.dataset.id;
-        });
+        const drv = state.drivers.find(function (d) { return d.id === btn.dataset.id; });
         if (!drv) return;
         if (btn.dataset.action === "approve-driver") {
           drv.approved = true;
@@ -3157,16 +3475,12 @@
       $("adminRechargesList").addEventListener("click", function (e) {
         const btn = e.target.closest("[data-action]");
         if (!btn) return;
-        const rec = state.recharges.find(function (r) {
-          return r.id === btn.dataset.id;
-        });
+        const rec = state.recharges.find(function (r) { return r.id === btn.dataset.id; });
         if (!rec || rec.status !== "pending") return;
 
         if (btn.dataset.action === "approve-utr") {
           rec.status = "approved";
-          const drv = state.drivers.find(function (d) {
-            return d.id === rec.driverId;
-          });
+          const drv = state.drivers.find(function (d) { return d.id === rec.driverId; });
           if (drv) {
             if (rec.days > 0) {
               const baseTime = Math.max(Date.now(), drv.passExpiryAt || 0);
@@ -3187,10 +3501,7 @@
       });
     }
 
-    // Local Villages & Stands Directory Controls
-    if ($("adminMapLayerToggleBtn")) {
-      $("adminMapLayerToggleBtn").addEventListener("click", toggleAdminMapLayer);
-    }
+    if ($("adminMapLayerToggleBtn")) $("adminMapLayerToggleBtn").addEventListener("click", toggleAdminMapLayer);
     if ($("adminStopGpsBtn")) {
       $("adminStopGpsBtn").addEventListener("click", function () {
         detectUserGps(function (lat, lng) {
@@ -3230,9 +3541,7 @@
         const btn = e.target.closest('[data-action="delete-stop"]');
         if (!btn) return;
         const stopId = btn.dataset.id;
-        state.localStops = state.localStops.filter(function (s) {
-          return s.id !== stopId;
-        });
+        state.localStops = state.localStops.filter(function (s) { return s.id !== stopId; });
         persistAllLocal();
         deleteDocFromCloud("ziptoto_local_stops", stopId);
         renderAdminView();
@@ -3244,6 +3553,9 @@
       $("adminFareForm").addEventListener("submit", function (e) {
         e.preventDefault();
         const f = state.config.fares;
+        state.config.dispatchRadiusKm = Math.max(0.5, Number($("cfgDispatchRadiusKm").value) || 3);
+        state.config.dispatchAutoExpand = $("cfgDispatchAutoExpand").value === "true";
+
         f.toto_reserve.base = Number($("cfgTotoResBase").value) || 0;
         f.toto_reserve.mid = Number($("cfgTotoResMid").value) || 0;
         f.toto_reserve.perKm = Number($("cfgTotoResPerKm").value) || 0;
@@ -3272,6 +3584,15 @@
         syncDocToCloud("ziptoto_config", "main", state.config);
         renderCurrentRole();
         showToast(t("toastSettingsSaved"));
+      });
+    }
+
+    if ($("saveGoogleMapsKeyBtn")) {
+      $("saveGoogleMapsKeyBtn").addEventListener("click", function () {
+        state.config.googleMapsApiKey = ($("cfgGoogleMapsKey").value || "").trim();
+        persistAllLocal();
+        syncDocToCloud("ziptoto_config", "main", state.config);
+        showToast(t("toastMapsKeySaved"));
       });
     }
 
@@ -3316,7 +3637,7 @@
     }
   }
 
-  // ===================== 13. ROLE-AWARE BOOTSTRAP =====================
+  // ===================== 15. ROLE-AWARE BOOTSTRAP =====================
   function boot() {
     bindCommonEvents();
 
@@ -3338,7 +3659,6 @@
       renderCurrentRole();
     }
 
-    // Auto-connect shared Firebase config across all 3 pages
     const savedFb = loadJSON(STORAGE_KEYS.FIREBASE_CFG, null) || EMBEDDED_FIREBASE_CONFIG;
     if (savedFb) {
       if ($("firebaseConfigInput")) {

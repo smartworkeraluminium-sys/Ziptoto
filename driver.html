@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ZipToto Captain — Driver App</title>
+  <title>ZipToto Captain — Driver Live Navigation App</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-app-role="driver">
@@ -78,7 +79,7 @@
         </form>
       </div>
 
-      <!-- Active Driver Status, Trial / Pass / Wallet Card -->
+      <!-- Active Driver Status, Continuous Live GPS Timer, Wake Lock & Pass Card -->
       <div class="card" id="driverDashboardCard">
         <div class="driver-status-header">
           <div>
@@ -89,6 +90,15 @@
             <div id="dProfileMeta" class="driver-meta mt-4">—</div>
           </div>
           <button type="button" id="driverOnlineToggleBtn" class="btn btn-charcoal btn-sm">Go Online</button>
+        </div>
+
+        <!-- 3-4 Hour Continuous Live GPS + Screen Wake Lock Telemetry Bar -->
+        <div id="driverLiveGpsBar" class="gps-telemetry-bar hidden">
+          <div class="gps-telemetry-left">
+            <span class="live-dot"></span>
+            <span id="driverGpsTimerText">Live GPS: 00:00:00</span>
+          </div>
+          <span id="driverWakeLockBadge" class="wakelock-pill" data-i18n="wakeLockOff">Screen Normal</span>
         </div>
 
         <!-- 30-Day Free Trial / 0% Commission Pass / Wallet Status -->
@@ -121,11 +131,24 @@
         </div>
       </div>
 
-      <!-- Driver Active Accepted Ride Card -->
+      <!-- Driver Active Accepted Ride Card + Driver-Only Live Navigation Map (Activates ONLY on Accepted Ride!) -->
       <div id="driverActiveRideCard" class="card active-ride-card hidden">
         <div class="card-header-row">
           <h2 class="card-title mb-0" data-i18n="driverCurrentRideTitle">Current Active Ride</h2>
           <span id="dRideStatusBadge" class="status-pill accepted">Accepted</span>
+        </div>
+
+        <!-- Driver Live Navigation Map (Google Maps if Key Set, else Free Leaflet + OSRM Alternatives) -->
+        <div id="driverNavMapWrap" class="driver-nav-wrap mt-10">
+          <div class="driver-nav-header">
+            <span id="driverNavPhaseBadge" class="status-pill accepted">Phase 1: To Pickup</span>
+            <span id="driverNavEngineBadge" class="muted-pill">OSRM Free Nav</span>
+          </div>
+          <div id="driverNextTurnBanner" class="next-turn-banner">
+            <span id="driverNextTurnIcon" class="turn-icon">↑</span>
+            <span id="driverNextTurnText" data-i18n="calculatingRouteMsg">Calculating fastest route...</span>
+          </div>
+          <div id="driverNavMap" class="driver-nav-map" aria-label="Driver Live Navigation Map"></div>
         </div>
 
         <div class="ride-route-summary mt-10">
@@ -154,7 +177,7 @@
           <a id="dCallPassengerBtn" href="tel:" class="btn btn-outline btn-sm" data-i18n="callPassenger">Call Passenger</a>
         </div>
 
-        <!-- 1-Tap Free Google Maps Navigation -->
+        <!-- 1-Tap Free Google Maps Voice Navigation Links -->
         <div class="row-2col mt-10">
           <a id="dNavPickupBtn" href="#" target="_blank" rel="noopener" class="btn btn-charcoal btn-sm" data-i18n="openMapsPickup">Open Pickup in Google Maps</a>
           <a id="dNavDropBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-i18n="openMapsDrop">Open Drop in Google Maps</a>
@@ -175,10 +198,13 @@
         </div>
       </div>
 
-      <!-- Incoming Ride Requests -->
+      <!-- Nearby-Only Incoming Ride Requests -->
       <div class="card">
         <div class="card-header-row">
-          <h2 class="card-title mb-0" data-i18n="incomingRequestsTitle">Incoming Ride Requests</h2>
+          <div>
+            <h2 class="card-title mb-0" data-i18n="incomingRequestsTitle">Incoming Ride Requests</h2>
+            <div id="driverDispatchRadiusHint" class="driver-meta mt-4">Showing nearby rides within 3 km</div>
+          </div>
           <span id="incomingCountBadge" class="muted-pill">0</span>
         </div>
         <div id="driverRequestsList" class="stack-list mt-10"></div>
@@ -243,6 +269,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <script src="app.js"></script>
 </body>
