@@ -1,10 +1,9 @@
-/* ZipToto v1.1 — 3 Separate Role Apps + Hyper-Local Village Search + Nearby Smart Dispatch + Driver-Only Live Navigation
- * Shared cleanly across index.html (passenger), driver.html (driver), and admin.html (admin).
+/* ZipToto v1.2 — Smart Passenger Count (1-6) & Vehicle Seat Capacity + No-API-Key Free Google Maps Embed
+ * Preserves 100% of v1.1 features across 3 dedicated apps: index.html, driver.html, admin.html.
  */
 (function () {
   "use strict";
 
-  // Optional: Paste Firebase Web Config object here to hardcode across all devices, or configure in admin.html
   const EMBEDDED_FIREBASE_CONFIG = null;
 
   // ===================== 1. 3-LANGUAGE DICTIONARY (ALL DIGITS 0-9) =====================
@@ -31,6 +30,8 @@
       tapSetDrop: "Tap: Drop",
       satelliteViewBtn: "Satellite",
       mapViewBtn: "Map",
+      googleEmbedFreeBtn: "Google Map (Free View)",
+      liveArrowNavBtn: "Live Arrow Nav",
       detectGps: "Use GPS",
       distanceLabel: "Distance",
       etaLabel: "Est. Time",
@@ -47,19 +48,30 @@
       passengerNamePlaceholder: "Enter your name",
       passengerPhoneLabel: "Mobile Number",
       phonePlaceholder: "10-digit number",
+      howManyPaxLabel: "How many passengers?",
+      paxSingular: "👥 {n} Passenger",
+      paxPlural: "👥 {n} Passengers",
+      paxSummaryTemplate: "👥 {pax} {paxWord} • {vehicle} ({seats} Seats)",
+      paxWordOne: "Passenger",
+      paxWordMany: "Passengers",
+      maxSeatNote: "Max {n} Seat",
+      maxSeatsNote: "Max {n} Seats",
       chooseVehicleTitle: "Choose Vehicle",
       vTotoReserve: "Toto Reserve",
-      vTotoReserveSub: "Full E-Rickshaw • 1-5 Pax",
       vTotoShared: "Toto Shared",
-      vTotoSharedSub: "Per Seat • Qty 1-4",
       vBike: "Bike",
-      vBikeSub: "Fast Solo Ride • 1 Pax",
       vAuto: "Auto",
-      vAutoSub: "3-Wheeler • 1-3 Pax",
       vCar: "Car",
-      vCarSub: "Family / Outstation • 1-4 Pax",
+      vCar6: "6-Seater Big Car / SUV",
       vtToto: "Toto / E-Rickshaw",
+      capTotoReserve: "5-Seater Full Toto (1-5 Persons)",
+      capTotoShared: "Per Seat (Book 1-4 Seats)",
+      capBike: "1 Seat (Solo — 1 Person)",
+      capAuto: "4-Seater Auto (1-4 Persons)",
+      capCar4: "4-Seater Car (1-4 Persons)",
+      capCar6: "6-Seater Big Car / SUV (5-6 Persons)",
       seatQtyLabel: "Number of Seats (1-4)",
+      seatCapacityLabel: "Seat Capacity",
       emptyPickupLabel: "Driver Empty Pickup Distance",
       emptyPickupAutoHint: "Calculated from nearest online driver (Free up to {km} km, then +₹{rate}/km)",
       fareBreakdownTitle: "Transparent Fare Breakdown",
@@ -95,6 +107,7 @@
       navPhasePickup: "Phase 1: Navigate to Pickup",
       navPhaseDrop: "Phase 2: Navigate to Drop",
       calculatingRouteMsg: "Calculating fastest route...",
+      googleEmbedBannerMsg: "Showing Original Google Maps View (₹0 Free Embed)",
       callPassenger: "Call Passenger",
       openMapsPickup: "Open Pickup in Google Maps",
       openMapsDrop: "Open Drop in Google Maps",
@@ -102,7 +115,7 @@
       startRideBtn: "Verify & Start Ride",
       completeRideBtn: "Complete Ride & Collect Fare",
       incomingRequestsTitle: "Incoming Ride Requests",
-      dispatchRadiusHint: "Showing nearby {vehicle} rides within {km} km",
+      dispatchRadiusHint: "Showing nearby {vehicle} ({seats}-Seater) rides within {km} km",
       rechargePassTitle: "Recharge Daily / Weekly Pass or Wallet",
       rechargeSubtitle: "Pay Admin UPI ID and submit your 12-digit UTR / Transaction ID for 1-tap approval.",
       adminUpiLabel: "Admin UPI ID",
@@ -145,7 +158,7 @@
       smartDispatchHeading: "Nearby-Only Smart Ride Dispatch",
       dispatchRadiusLabel: "Nearby Dispatch Radius (km)",
       dispatchExpandLabel: "Auto-Expand 2x After 30s",
-      otherVehiclesHeading: "Bike, Auto & Car Fares",
+      otherVehiclesHeading: "Bike, Auto, 4-Seater Car & 6-Seater SUV Fares",
       pickupAndNightHeading: "Empty Pickup Charge & Night Surcharge",
       pickupFreeKmLabel: "Free Pickup Radius (km)",
       pickupRateLabel: "Extra Pickup Charge (₹/km)",
@@ -163,7 +176,7 @@
       adminPinLabel: "Admin PIN",
       saveSettingsBtn: "Save Fare & Dispatch Settings",
       driverGoogleMapsTitle: "Driver-Only Google Maps API Key (Optional)",
-      driverGoogleMapsHint: "Loaded ONLY in driver.html AFTER a driver accepts a ride (never on index.html) to save quota. Leave blank to use free Leaflet + OSRM turn-by-turn navigation.",
+      driverGoogleMapsHint: "Loaded ONLY in driver.html AFTER a driver accepts a ride (never on index.html) to save quota. Leave blank to use free Leaflet + OSRM turn-by-turn navigation & Free Google Maps Embed.",
       saveKeyBtn: "Save Key",
       firebaseSetupTitle: "Firebase Real-Time Cloud Sync",
       firebaseSetupHint: "Paste your Firebase Web Config JSON below to sync ziptoto_rides, ziptoto_drivers, ziptoto_recharges, and ziptoto_local_stops across all 3 pages (index.html, driver.html, admin.html).",
@@ -230,6 +243,38 @@
       toastFirebaseError: "Invalid Firebase JSON config.",
       toastOfflineMode: "Switched to Offline LocalStorage Demo mode.",
       toastDemoReset: "Demo data reset to defaults.",
+      soundAlertsOn: "Sound & Alerts: ON",
+      soundAlertsOff: "Sound & Alerts: OFF",
+      newRideAlertTitle: "🔔 NEW RIDE REQUEST!",
+      muteStopRingBtn: "Mute / Stop Ring",
+      notifNewRideTitle: "New ZipToto Ride!",
+      toastAlertsMuted: "Ringtone muted.",
+      editBtn: "Edit",
+      saveProfileBtn: "Save Profile (One-Time)",
+      passRechargeBtn: "Pass & Recharge",
+      todayEarningsLabel: "Today's Earnings",
+      todayTripsLabel: "Today's Trips",
+      quickMsgTitle: "1-Tap Quick Message to Driver",
+      quickMsgToPassTitle: "1-Tap Quick Message to Passenger",
+      qmDrvGate: "I am at your gate",
+      qmDrv3Min: "Reaching in 3 mins",
+      qmPassComing: "Coming in 2 mins",
+      qmPassMainRoad: "Waiting near main road",
+      qmCallMe: "Please call me",
+      driverCancelNoShowBtn: "Cancel / Customer No-Show",
+      selectCancelReasonLabel: "Select cancellation reason (1-tap):",
+      reasonNoShow: "Customer No-Show",
+      reasonWrongLoc: "Wrong Location",
+      reasonVehicle: "Vehicle Issue",
+      rejectSkipBtn: "Reject / Skip",
+      statusCancelledByDriver: "Cancelled by Driver",
+      driverCancelledMsg: "Driver cancelled this ride — Reason: {reason}",
+      quickMsgFromDriver: "💬 Driver: {msg}",
+      quickMsgFromPassenger: "💬 Passenger: {msg}",
+      toastQuickMsgSent: "Quick message sent!",
+      toastRideSkipped: "Ride skipped.",
+      toastCancelledByDriver: "Ride cancelled ({reason}). You are free for new rides.",
+      toastProfileSaved: "Profile saved! You won't need to re-type next time.",
       syncLocal: "Local Demo",
       syncCloud: "Firebase Live"
     },
@@ -255,6 +300,8 @@
       tapSetDrop: "ট্যাপ: ড্রপ",
       satelliteViewBtn: "স্যাটেলাইট",
       mapViewBtn: "ম্যাপ",
+      googleEmbedFreeBtn: "Google Map (ফ্রি ভিউ)",
+      liveArrowNavBtn: "লাইভ অ্যারো ম্যাপ",
       detectGps: "GPS ব্যবহার করুন",
       distanceLabel: "দূরত্ব",
       etaLabel: "সময়",
@@ -271,19 +318,30 @@
       passengerNamePlaceholder: "আপনার নাম লিখুন",
       passengerPhoneLabel: "মোবাইল নম্বর",
       phonePlaceholder: "10 সংখ্যার নম্বর",
+      howManyPaxLabel: "কতজন যাত্রী যাবেন?",
+      paxSingular: "👥 {n} জন যাত্রী",
+      paxPlural: "👥 {n} জন যাত্রী",
+      paxSummaryTemplate: "👥 {pax} {paxWord} • {vehicle} ({seats} সিট)",
+      paxWordOne: "জন যাত্রী",
+      paxWordMany: "জন যাত্রী",
+      maxSeatNote: "সর্বোচ্চ {n} সিট",
+      maxSeatsNote: "সর্বোচ্চ {n} সিট",
       chooseVehicleTitle: "গাড়ি বেছে নিন",
       vTotoReserve: "টোটো রিজার্ভ",
-      vTotoReserveSub: "সম্পূর্ণ টোটো • 1-5 জন",
       vTotoShared: "টোটো শেয়ার সিট",
-      vTotoSharedSub: "সিট প্রতি • 1-4 সিট",
       vBike: "বাইক",
-      vBikeSub: "দ্রুত রাইড • 1 জন",
       vAuto: "অটো",
-      vAutoSub: "3-চাকা • 1-3 জন",
       vCar: "গাড়ি (কার)",
-      vCarSub: "পরিবার / বাইরে যাওয়া • 1-4 জন",
+      vCar6: "6-সিটার বড় গাড়ি / SUV",
       vtToto: "টোটো / ই-রিকশা",
+      capTotoReserve: "5-সিটার ফুল টোটো (1-5 জন)",
+      capTotoShared: "সিট প্রতি (1-4 সিট বুক করুন)",
+      capBike: "1 সিট (সোলো — 1 জন)",
+      capAuto: "4-সিটার অটো (1-4 জন)",
+      capCar4: "4-সিটার কার (1-4 জন)",
+      capCar6: "6-সিটার বড় গাড়ি / SUV (5-6 জন)",
       seatQtyLabel: "সিটের সংখ্যা (1-4)",
+      seatCapacityLabel: "সিট ক্ষমতা",
       emptyPickupLabel: "ড্রাইভারের খালি পিকআপ দূরত্ব",
       emptyPickupAutoHint: "কাছের অনলাইন ড্রাইভার থেকে হিসাব (প্রথম {km} km ফ্রি, এরপর +₹{rate}/km)",
       fareBreakdownTitle: "স্বচ্ছ ভাড়ার হিসাব",
@@ -319,6 +377,7 @@
       navPhasePickup: "ধাপ 1: পিকআপে যান",
       navPhaseDrop: "ধাপ 2: ড্রপ লোকেশনে যান",
       calculatingRouteMsg: "সবচেয়ে দ্রুত রাস্তা খোঁজা হচ্ছে...",
+      googleEmbedBannerMsg: "আসল Google Maps ভিউ চলছে (₹0 ফ্রি এমবেড)",
       callPassenger: "যাত্রীকে কল করুন",
       openMapsPickup: "পিকআপ Google Maps-এ খুলুন",
       openMapsDrop: "ড্রপ Google Maps-এ খুলুন",
@@ -326,7 +385,7 @@
       startRideBtn: "OTP যাচাই ও রাইড শুরু",
       completeRideBtn: "রাইড সম্পূর্ণ করুন ও ভাড়া নিন",
       incomingRequestsTitle: "নতুন রাইড রিকোয়েস্ট",
-      dispatchRadiusHint: "{km} km-এর মধ্যে কাছাকাছি {vehicle} রাইড দেখানো হচ্ছে",
+      dispatchRadiusHint: "{km} km-এর মধ্যে কাছাকাছি {vehicle} ({seats}-সিটার) রাইড দেখানো হচ্ছে",
       rechargePassTitle: "ডেইলি / সাপ্তাহিক পাস বা ওয়ালেট রিচার্জ",
       rechargeSubtitle: "অ্যাডমিন UPI-তে পেমেন্ট করে আপনার 12-সংখ্যার UTR নম্বর জমা দিন।",
       adminUpiLabel: "অ্যাডমিন UPI ID",
@@ -369,7 +428,7 @@
       smartDispatchHeading: "কাছাকাছি ড্রাইভার স্মার্ট ডিসপ্যাচ",
       dispatchRadiusLabel: "কাছাকাছি ডিসপ্যাচ রেডিয়াস (km)",
       dispatchExpandLabel: "30 সেকেন্ড পর 2x রেডিয়াস বাড়বে",
-      otherVehiclesHeading: "বাইক, অটো ও গাড়ির ভাড়া",
+      otherVehiclesHeading: "বাইক, অটো, 4-সিটার কার ও 6-সিটার SUV ভাড়া",
       pickupAndNightHeading: "খালি পিকআপ চার্জ ও নাইট চার্জ",
       pickupFreeKmLabel: "ফ্রি পিকআপ দূরত্ব (km)",
       pickupRateLabel: "অতিরিক্ত পিকআপ চার্জ (₹/km)",
@@ -387,7 +446,7 @@
       adminPinLabel: "অ্যাডমিন PIN",
       saveSettingsBtn: "ভাড়া ও ডিসপ্যাচ সেটিংস সেভ করুন",
       driverGoogleMapsTitle: "ড্রাইভার-অনলি Google Maps API Key (ঐচ্ছিক)",
-      driverGoogleMapsHint: "কোটা বাঁচাতে শুধুমাত্র driver.html-এ রাইড অ্যাক্সেপ্ট করার পর লোড হবে (index.html-এ নয়)। খালি রাখলে ফ্রি Leaflet + OSRM চলবে।",
+      driverGoogleMapsHint: "কোটা বাঁচাতে শুধুমাত্র driver.html-এ রাইড অ্যাক্সেপ্ট করার পর লোড হবে (index.html-এ নয়)। খালি রাখলে ফ্রি Leaflet + OSRM ও ফ্রি Google Maps এমবেড চলবে।",
       saveKeyBtn: "Key সেভ করুন",
       firebaseSetupTitle: "Firebase রিয়েল-টাইম ক্লাউড সিঙ্ক",
       firebaseSetupHint: "সব 3টি পেজে (index.html, driver.html, admin.html) ziptoto_rides, ziptoto_drivers, ziptoto_recharges এবং ziptoto_local_stops লাইভ সিঙ্ক করতে Firebase Web Config JSON পেস্ট করুন।",
@@ -454,6 +513,38 @@
       toastFirebaseError: "সঠিক Firebase JSON কনফিগ দিন।",
       toastOfflineMode: "অফলাইন LocalStorage ডেমো মোডে পরিবর্তন হয়েছে।",
       toastDemoReset: "ডেমো ডেটা রিসেট করা হয়েছে।",
+      soundAlertsOn: "সাউন্ড ও অ্যালার্ট: ON",
+      soundAlertsOff: "সাউন্ড ও অ্যালার্ট: OFF",
+      newRideAlertTitle: "🔔 নতুন রাইড রিকোয়েস্ট!",
+      muteStopRingBtn: "মিউট / রিং বন্ধ",
+      notifNewRideTitle: "নতুন ZipToto রাইড!",
+      toastAlertsMuted: "রিংটোন বন্ধ করা হয়েছে।",
+      editBtn: "এডিট",
+      saveProfileBtn: "প্রোফাইল সেভ করুন (একবারই)",
+      passRechargeBtn: "পাস ও রিচার্জ",
+      todayEarningsLabel: "আজকের আয়",
+      todayTripsLabel: "আজকের ট্রিপ",
+      quickMsgTitle: "ড্রাইভারকে 1-ট্যাপ মেসেজ পাঠান",
+      quickMsgToPassTitle: "যাত্রীকে 1-ট্যাপ মেসেজ পাঠান",
+      qmDrvGate: "আমি আপনার গেটের সামনে",
+      qmDrv3Min: "3 মিনিটে পৌঁছাচ্ছি",
+      qmPassComing: "2 মিনিটে আসছি",
+      qmPassMainRoad: "মেইন রোডের পাশে আছি",
+      qmCallMe: "আমাকে কল করুন",
+      driverCancelNoShowBtn: "বাতিল / কাস্টমার নেই",
+      selectCancelReasonLabel: "বাতিলের কারণ বেছে নিন (1-ট্যাপ):",
+      reasonNoShow: "কাস্টমার নেই (No-Show)",
+      reasonWrongLoc: "ভুল লোকেশন",
+      reasonVehicle: "গাড়ির সমস্যা",
+      rejectSkipBtn: "রিজেক্ট / স্কিপ",
+      statusCancelledByDriver: "ড্রাইভার বাতিল করেছেন",
+      driverCancelledMsg: "ড্রাইভার রাইড বাতিল করেছেন — কারণ: {reason}",
+      quickMsgFromDriver: "💬 ড্রাইভার: {msg}",
+      quickMsgFromPassenger: "💬 যাত্রী: {msg}",
+      toastQuickMsgSent: "কুইক মেসেজ পাঠানো হয়েছে!",
+      toastRideSkipped: "রাইড স্কিপ করা হয়েছে।",
+      toastCancelledByDriver: "রাইড বাতিল ({reason})। আপনি নতুন রাইডের জন্য ফ্রি।",
+      toastProfileSaved: "প্রোফাইল সেভ হয়েছে! পরের বার আর লিখতে হবে না।",
       syncLocal: "লোকাল ডেমো",
       syncCloud: "Firebase লাইভ"
     },
@@ -479,6 +570,8 @@
       tapSetDrop: "टैप: ड्रॉप",
       satelliteViewBtn: "सैटेलाइट",
       mapViewBtn: "मैप",
+      googleEmbedFreeBtn: "Google Map (फ्री व्यू)",
+      liveArrowNavBtn: "लाइव ऐरो मैप",
       detectGps: "GPS उपयोग करें",
       distanceLabel: "दूरी",
       etaLabel: "समय",
@@ -495,19 +588,30 @@
       passengerNamePlaceholder: "अपना नाम लिखें",
       passengerPhoneLabel: "मोबाइल नंबर",
       phonePlaceholder: "10 अंकों का नंबर",
+      howManyPaxLabel: "कितने यात्री जाएंगे?",
+      paxSingular: "👥 {n} यात्री",
+      paxPlural: "👥 {n} यात्री",
+      paxSummaryTemplate: "👥 {pax} {paxWord} • {vehicle} ({seats} सीट)",
+      paxWordOne: "यात्री",
+      paxWordMany: "यात्री",
+      maxSeatNote: "अधिकतम {n} सीट",
+      maxSeatsNote: "अधिकतम {n} सीट",
       chooseVehicleTitle: "वाहन चुनें",
       vTotoReserve: "टोटो रिज़र्व",
-      vTotoReserveSub: "पूरा ई-रिक्शा • 1-5 यात्री",
       vTotoShared: "टोटो शेयर सीट",
-      vTotoSharedSub: "प्रति सीट • 1-4 सीट",
       vBike: "बाइक",
-      vBikeSub: "तेज़ राइड • 1 यात्री",
       vAuto: "ऑटो",
-      vAutoSub: "3-व्हीलर • 1-3 यात्री",
       vCar: "कार",
-      vCarSub: "परिवार / बाहर जाने हेतु • 1-4 यात्री",
+      vCar6: "6-सीटर बड़ी कार / SUV",
       vtToto: "टोटो / ई-रिक्शा",
+      capTotoReserve: "5-सीटर फुल टोटो (1-5 लोग)",
+      capTotoShared: "प्रति सीट (1-4 सीट बुक करें)",
+      capBike: "1 सीट (सोलो — 1 व्यक्ति)",
+      capAuto: "4-सीटर ऑटो (1-4 लोग)",
+      capCar4: "4-सीटर कार (1-4 लोग)",
+      capCar6: "6-सीटर बड़ी कार / SUV (5-6 लोग)",
       seatQtyLabel: "सीटों की संख्या (1-4)",
+      seatCapacityLabel: "सीट क्षमता",
       emptyPickupLabel: "ड्राइवर की खाली पिकअप दूरी",
       emptyPickupAutoHint: "नज़दीकी ऑनलाइन ड्राइवर से गणना ({km} km तक फ्री, फिर +₹{rate}/km)",
       fareBreakdownTitle: "पारदर्शी किराया विवरण",
@@ -543,6 +647,7 @@
       navPhasePickup: "चरण 1: पिकअप पर जाएं",
       navPhaseDrop: "चरण 2: ड्रॉप पर जाएं",
       calculatingRouteMsg: "सबसे तेज़ रास्ता खोजा जा रहा है...",
+      googleEmbedBannerMsg: "ओरिजिनल Google Maps व्यू (₹0 फ्री एम्बेड)",
       callPassenger: "यात्री को कॉल करें",
       openMapsPickup: "पिकअप Google Maps में खोलें",
       openMapsDrop: "ड्रॉप Google Maps में खोलें",
@@ -550,7 +655,7 @@
       startRideBtn: "OTP सत्यापित करें और राइड शुरू करें",
       completeRideBtn: "राइड पूरी करें और किराया लें",
       incomingRequestsTitle: "नई राइड रिक्वेस्ट",
-      dispatchRadiusHint: "{km} km के भीतर नज़दीकी {vehicle} राइड्स दिख रही हैं",
+      dispatchRadiusHint: "{km} km के भीतर नज़दीकी {vehicle} ({seats}-सीटर) राइड्स दिख रही हैं",
       rechargePassTitle: "डेली / वीकली पास या वॉलेट रिचार्ज",
       rechargeSubtitle: "एडमिन UPI ID पर भुगतान करें और 12-अंक का UTR नंबर सबमिट करें।",
       adminUpiLabel: "एडमिन UPI ID",
@@ -593,7 +698,7 @@
       smartDispatchHeading: "नज़दीकी ड्राइवर स्मार्ट डिस्पैच",
       dispatchRadiusLabel: "नज़दीकी डिस्पैच रेडियस (km)",
       dispatchExpandLabel: "30 सेकंड बाद 2x ऑटो-विस्तार",
-      otherVehiclesHeading: "बाइक, ऑटो और कार किराया",
+      otherVehiclesHeading: "बाइक, ऑटो, 4-सीटर कार और 6-सीटर SUV किराया",
       pickupAndNightHeading: "खाली पिकअप चार्ज और नाइट चार्ज",
       pickupFreeKmLabel: "फ्री पिकअप दूरी (km)",
       pickupRateLabel: "अतिरिक्त पिकअप चार्ज (₹/km)",
@@ -611,7 +716,7 @@
       adminPinLabel: "एडमिन PIN",
       saveSettingsBtn: "किराया व डिस्पैच सेटिंग्स सेव करें",
       driverGoogleMapsTitle: "ड्राइवर-ओनली Google Maps API Key (वैकल्पिक)",
-      driverGoogleMapsHint: "कोटा बचाने के लिए केवल driver.html में राइड स्वीकार होने पर लोड होता है (index.html पर नहीं)। खाली छोड़ने पर फ्री Leaflet + OSRM चलेगा।",
+      driverGoogleMapsHint: "कोटा बचाने के लिए केवल driver.html में राइड स्वीकार होने पर लोड होता है (index.html पर नहीं)। खाली छोड़ने पर फ्री Leaflet + OSRM और फ्री Google Maps एम्बेड चलेगा।",
       saveKeyBtn: "Key सेव करें",
       firebaseSetupTitle: "Firebase रीयल-टाइम क्लाउड सिंक",
       firebaseSetupHint: "सभी 3 पेजों (index.html, driver.html, admin.html) पर ziptoto_rides, ziptoto_drivers, ziptoto_recharges और ziptoto_local_stops लाइव सिंक करने के लिए Firebase Web Config JSON पेस्ट करें।",
@@ -678,12 +783,44 @@
       toastFirebaseError: "अमान्य Firebase JSON कॉन्फ़िग।",
       toastOfflineMode: "ऑफ़लाइन LocalStorage डेमो मोड चालू हुआ।",
       toastDemoReset: "डेमो डेटा रीसेट हो गया।",
+      soundAlertsOn: "साउंड व अलर्ट: ON",
+      soundAlertsOff: "साउंड व अलर्ट: OFF",
+      newRideAlertTitle: "🔔 नई राइड रिक्वेस्ट!",
+      muteStopRingBtn: "म्यूट / रिंग बंद",
+      notifNewRideTitle: "नई ZipToto राइड!",
+      toastAlertsMuted: "रिंगटोन बंद कर दी गई।",
+      editBtn: "एडिट",
+      saveProfileBtn: "प्रोफ़ाइल सेव करें (एक बार)",
+      passRechargeBtn: "पास व रिचार्ज",
+      todayEarningsLabel: "आज की कमाई",
+      todayTripsLabel: "आज की ट्रिप्स",
+      quickMsgTitle: "ड्राइवर को 1-टैप संदेश भेजें",
+      quickMsgToPassTitle: "यात्री को 1-टैप संदेश भेजें",
+      qmDrvGate: "मैं आपके गेट पर हूं",
+      qmDrv3Min: "3 मिनट में पहुंच रहा हूं",
+      qmPassComing: "2 मिनट में आ रहा हूं",
+      qmPassMainRoad: "मेन रोड के पास इंतज़ार कर रहा हूं",
+      qmCallMe: "कृपया मुझे कॉल करें",
+      driverCancelNoShowBtn: "रद्द करें / कस्टमर नहीं मिला",
+      selectCancelReasonLabel: "रद्द करने का कारण चुनें (1-टैप):",
+      reasonNoShow: "कस्टमर नहीं मिला (No-Show)",
+      reasonWrongLoc: "गलत लोकेशन",
+      reasonVehicle: "वाहन में खराबी",
+      rejectSkipBtn: "रिजेक्ट / स्किप",
+      statusCancelledByDriver: "ड्राइवर द्वारा रद्द",
+      driverCancelledMsg: "ड्राइवर ने राइड रद्द की — कारण: {reason}",
+      quickMsgFromDriver: "💬 ड्राइवर: {msg}",
+      quickMsgFromPassenger: "💬 यात्री: {msg}",
+      toastQuickMsgSent: "क्विक मैसेज भेजा गया!",
+      toastRideSkipped: "राइड स्किप की गई।",
+      toastCancelledByDriver: "राइड रद्द ({reason})। अब आप नई राइड ले सकते हैं।",
+      toastProfileSaved: "प्रोफ़ाइल सेव हो गई! अगली बार फिर से नहीं लिखना पड़ेगा।",
       syncLocal: "लोकल डेमो",
       syncCloud: "Firebase लाइव"
     }
   };
 
-  // ===================== 2. STORAGE KEYS & SEED DATA =====================
+  // ===================== 2. STORAGE KEYS, SEAT CAPACITY RULES & SEED DATA =====================
   const STORAGE_KEYS = {
     LANG: "ziptoto_lang_v1",
     CONFIG: "ziptoto_config_v1",
@@ -693,10 +830,28 @@
     LOCAL_STOPS: "ziptoto_local_stops_v1",
     PASSENGER: "ziptoto_passenger_v1",
     ACTIVE_DRIVER: "ziptoto_active_driver_v1",
-    FIREBASE_CFG: "ziptoto_firebase_cfg_v1"
+    FIREBASE_CFG: "ziptoto_firebase_cfg_v1",
+    DRIVER_ALERTS: "ziptoto_driver_alerts_v1",
+    SKIPPED_RIDES: "ziptoto_skipped_rides_v1"
   };
 
-  const DEFAULT_CENTER = { lat: 22.5762, lng: 88.0127 }; // Amta, Howrah, West Bengal
+  const DEFAULT_CENTER = { lat: 22.5762, lng: 88.0127 };
+
+  const VEHICLE_MAX_SEATS = {
+    bike: 1,
+    toto_shared: 4,
+    auto: 4,
+    toto_reserve: 5,
+    car: 6
+  };
+
+  function getDefaultSeatsForDriverType(vType) {
+    if (vType === "bike") return 1;
+    if (vType === "auto") return 4;
+    if (vType === "toto") return 5;
+    if (vType === "car") return 4;
+    return 5;
+  }
 
   function getDefaultConfig() {
     return {
@@ -705,7 +860,8 @@
         toto_shared: { base: 15, baseKm: 3, mid: 20, midKm: 5, perKm: 4 },
         bike: { base: 15, baseKm: 3, perKm: 4 },
         auto: { base: 40, baseKm: 3, perKm: 10 },
-        car: { base: 80, baseKm: 4, perKm: 14 }
+        car: { base: 80, baseKm: 4, perKm: 14 },
+        car_6: { base: 120, baseKm: 4, perKm: 18 }
       },
       pickupFreeKm: 1,
       pickupPerKm: 5,
@@ -723,6 +879,13 @@
     };
   }
 
+  function mergeConfigDefaults(saved) {
+    const def = getDefaultConfig();
+    const merged = Object.assign({}, def, saved || {});
+    merged.fares = Object.assign({}, def.fares, (saved && saved.fares) || {});
+    return merged;
+  }
+
   function daysFromNowMs(days) {
     return Date.now() + days * 24 * 60 * 60 * 1000;
   }
@@ -734,6 +897,7 @@
         name: "Ramesh Mondal",
         phone: "9830011223",
         vehicleType: "toto",
+        seatCapacity: 5,
         vehicleNo: "WB-12-TT-2041",
         approved: true,
         online: true,
@@ -752,6 +916,7 @@
         name: "Suman Ghosh",
         phone: "9830099887",
         vehicleType: "auto",
+        seatCapacity: 4,
         vehicleNo: "WB-12-AU-8812",
         approved: true,
         online: false,
@@ -764,6 +929,25 @@
         earnings: 1280,
         completedRides: 24,
         createdAt: Date.now() - 32 * 86400000
+      },
+      {
+        id: "drv_3",
+        name: "Bikash Roy",
+        phone: "9830077665",
+        vehicleType: "car",
+        seatCapacity: 6,
+        vehicleNo: "WB-12-SUV-6090",
+        approved: true,
+        online: true,
+        lat: 22.5798,
+        lng: 88.0101,
+        heading: 120,
+        trialEndAt: daysFromNowMs(25),
+        passExpiryAt: 0,
+        walletBalance: 100,
+        earnings: 960,
+        completedRides: 6,
+        createdAt: Date.now() - 5 * 86400000
       }
     ];
   }
@@ -785,13 +969,17 @@
     lang: localStorage.getItem(STORAGE_KEYS.LANG) || "en",
     adminUnlocked: false,
     adminTab: "rides",
-    config: Object.assign(getDefaultConfig(), loadJSON(STORAGE_KEYS.CONFIG, {})),
+    config: mergeConfigDefaults(loadJSON(STORAGE_KEYS.CONFIG, null)),
     drivers: loadJSON(STORAGE_KEYS.DRIVERS, null) || getSeedDrivers(),
     rides: loadJSON(STORAGE_KEYS.RIDES, []),
     recharges: loadJSON(STORAGE_KEYS.RECHARGES, []),
     localStops: loadJSON(STORAGE_KEYS.LOCAL_STOPS, null) || getSeedLocalStops(),
     activeDriverId: localStorage.getItem(STORAGE_KEYS.ACTIVE_DRIVER) || "drv_1",
     passenger: loadJSON(STORAGE_KEYS.PASSENGER, { name: "", phone: "" }),
+    editingPassengerProfile: false,
+    dismissedCancelledRideId: null,
+    skippedRideIds: loadJSON(STORAGE_KEYS.SKIPPED_RIDES, {}),
+    rechargePanelOpen: false,
     booking: {
       pickup: { lat: 22.5762, lng: 88.0127, label: "Amta Bus Stand" },
       drop: { lat: 22.5818, lng: 88.0109, label: "Amta Railway Station" },
@@ -799,7 +987,9 @@
       etaMin: 6,
       routeSource: "Haversine",
       vehicle: "toto_reserve",
+      passengers: 1,
       seats: 1,
+      vehicleSeats: 5,
       paymentMethod: "cash",
       emptyPickupKm: 0.4,
       manualPickupKm: false
@@ -819,15 +1009,19 @@
     adminSatLayer: null,
     adminMapLayerMode: "osm",
     adminStopMarker: null,
-    // Driver Live Navigation & Continuous GPS + Wake Lock
+    // Driver Live Navigation + Free Google Maps Embed Mode
     driverNav: {
-      engine: null, // "google" | "leaflet"
+      engine: null,
+      viewMode: "live", // "live" | "google_embed"
+      satMode: "osm", // "osm" | "satellite"
       activeRideKey: null,
       gmap: null,
       gDirectionsService: null,
       gDirectionsRenderer: null,
       gArrowMarker: null,
       lmap: null,
+      lOsmLayer: null,
+      lSatLayer: null,
       lMainRoute: null,
       lAltRoute: null,
       lDestMarker: null,
@@ -840,6 +1034,14 @@
       lastSyncAt: 0,
       timerInterval: null,
       wakeLock: null
+    },
+    alertEngine: {
+      enabled: localStorage.getItem("ziptoto_driver_alerts_v1") !== "false",
+      audioCtx: null,
+      ringInterval: null,
+      timeoutId: null,
+      ringingRideId: null,
+      seenRideIds: {}
     },
     firebase: {
       connected: false,
@@ -946,7 +1148,18 @@
     return rideVehicle;
   }
 
-  function getVehicleLabel(vKey) {
+  function getVehicleSeatsForBooking(vehicleKey, passengers) {
+    const pax = Math.min(6, Math.max(1, Number(passengers) || 1));
+    if (vehicleKey === "bike") return 1;
+    if (vehicleKey === "auto") return 4;
+    if (vehicleKey === "toto_shared") return 4;
+    if (vehicleKey === "toto_reserve") return 5;
+    if (vehicleKey === "car") return pax >= 5 ? 6 : 4;
+    return 5;
+  }
+
+  function getVehicleDisplayLabel(vKey, vehicleSeats) {
+    if (vKey === "car" && Number(vehicleSeats) >= 6) return t("vCar6");
     const map = {
       toto_reserve: "vTotoReserve",
       toto_shared: "vTotoShared",
@@ -956,6 +1169,17 @@
       toto: "vtToto"
     };
     return t(map[vKey] || "vTotoReserve");
+  }
+
+  function formatCapacitySummary(passengers, vehicleKey, vehicleSeats) {
+    const pax = Math.max(1, Number(passengers) || 1);
+    const seats = Number(vehicleSeats) || getVehicleSeatsForBooking(vehicleKey, pax);
+    return t("paxSummaryTemplate", {
+      pax: pax,
+      paxWord: pax === 1 ? t("paxWordOne") : t("paxWordMany"),
+      vehicle: getVehicleDisplayLabel(vehicleKey, seats),
+      seats: seats
+    });
   }
 
   function getShortVehicleGroupLabel(vKey) {
@@ -973,6 +1197,7 @@
       in_progress: "statusInProgress",
       completed: "statusCompleted",
       cancelled: "statusCancelled",
+      cancelled_by_driver: "statusCancelledByDriver",
       approved: "statusApproved",
       rejected: "statusRejected"
     };
@@ -1004,6 +1229,41 @@
     });
   }
 
+  function getLocalDateKey(ts) {
+    const d = new Date(ts || Date.now());
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
+  function getDriverTodayStats(driverId) {
+    const todayKey = getLocalDateKey(Date.now());
+    let trips = 0;
+    let earnings = 0;
+    state.rides.forEach(function (r) {
+      if (r.driverId === driverId && r.status === "completed") {
+        const key = getLocalDateKey(r.completedAt || r.createdAt);
+        if (key === todayKey) {
+          trips += 1;
+          earnings += Number(r.fare && r.fare.totalFare) || 0;
+        }
+      }
+    });
+    return { trips: trips, earnings: earnings };
+  }
+
+  function renderQuickMsgBannerEl(el, ride) {
+    if (!el) return;
+    if (!ride || !ride.lastQuickMsg) {
+      el.classList.add("hidden");
+      return;
+    }
+    const key = ride.lastQuickMsgBy === "driver" ? "quickMsgFromDriver" : "quickMsgFromPassenger";
+    el.textContent = t(key, { msg: ride.lastQuickMsg });
+    el.classList.remove("hidden");
+  }
+
   function formatDurationHMS(ms) {
     const totalSec = Math.max(0, Math.floor(ms / 1000));
     const hrs = String(Math.floor(totalSec / 3600)).padStart(2, "0");
@@ -1012,11 +1272,43 @@
     return hrs + ":" + mins + ":" + secs;
   }
 
-  // ===================== 5. EXACT FARE, EMPTY PICKUP & NEARBY DISPATCH ENGINE =====================
-  function computeVehicleRideFare(vehicleKey, distanceKm, seats) {
+  // ===================== 5. SMART PASSENGER COUNT, SEAT CAPACITY, FARE & NEARBY DISPATCH ENGINE =====================
+  function isVehicleEligibleForPax(vehicleKey, passengers) {
+    const maxSeats = VEHICLE_MAX_SEATS[vehicleKey] || 5;
+    return passengers <= maxSeats;
+  }
+
+  function setPassengerCount(newPax) {
+    const pax = Math.min(6, Math.max(1, Number(newPax) || 1));
+    state.booking.passengers = pax;
+    if (pax <= 4) {
+      state.booking.seats = pax;
+    }
+
+    // Smart auto-switch if current vehicle cannot fit selected passenger count
+    if (!isVehicleEligibleForPax(state.booking.vehicle, pax)) {
+      if (pax === 6) {
+        state.booking.vehicle = "car";
+      } else if (pax === 5) {
+        state.booking.vehicle = "toto_reserve";
+      } else {
+        state.booking.vehicle = "toto_reserve";
+      }
+    }
+    state.booking.vehicleSeats = getVehicleSeatsForBooking(state.booking.vehicle, pax);
+
+    if (!state.booking.manualPickupKm) {
+      state.booking.emptyPickupKm = estimateNearestOnlineDriverKm();
+      
+    }
+    renderFareEngine();
+  }
+
+  function computeVehicleRideFare(vehicleKey, distanceKm, seats, passengers) {
     const f = state.config.fares;
     const d = Math.max(0, Number(distanceKm) || 0);
-    const qty = Math.min(4, Math.max(1, Number(seats) || 1));
+    const pax = Math.min(6, Math.max(1, Number(passengers) || 1));
+    const qty = Math.min(4, Math.max(1, Number(seats) || pax));
 
     if (vehicleKey === "toto_reserve") {
       const c = f.toto_reserve;
@@ -1033,6 +1325,12 @@
       return Math.round(perSeat) * qty;
     }
 
+    if (vehicleKey === "car" && pax >= 5) {
+      const c6 = f.car_6 || { base: 120, baseKm: 4, perKm: 18 };
+      if (d <= c6.baseKm) return Math.round(c6.base);
+      return Math.round(c6.base + (d - c6.baseKm) * c6.perKm);
+    }
+
     const c = f[vehicleKey] || f.bike;
     if (d <= c.baseKm) return Math.round(c.base);
     return Math.round(c.base + (d - c.baseKm) * c.perKm);
@@ -1046,8 +1344,9 @@
     return Math.round((d - freeKm) * rate);
   }
 
-  function computeFullFareBreakdown(vehicleKey, distanceKm, seats, emptyPickupKm) {
-    const rideFare = computeVehicleRideFare(vehicleKey, distanceKm, seats);
+  function computeFullFareBreakdown(vehicleKey, distanceKm, seats, emptyPickupKm, passengers) {
+    const pax = Math.min(6, Math.max(1, Number(passengers) || 1));
+    const rideFare = computeVehicleRideFare(vehicleKey, distanceKm, seats, pax);
     const pickupCharge = computeEmptyPickupCharge(emptyPickupKm);
     const nightActive = Boolean(state.config.nightChargeEnabled && isNightTimeNow());
     const nightCharge = nightActive ? Math.round(Number(state.config.nightChargeAmount) || 0) : 0;
@@ -1060,23 +1359,35 @@
     };
   }
 
-  function getNearbyOnlineDriversForVehicle(pickupLat, pickupLng, rideVehicle) {
+  function getDriverSeatCapacity(drv) {
+    return Number(drv && drv.seatCapacity) || getDefaultSeatsForDriverType(drv && drv.vehicleType);
+  }
+
+  function getNearbyOnlineDriversForVehicle(pickupLat, pickupLng, rideVehicle, minSeatsNeeded) {
     const radiusKm = Math.max(0.5, Number(state.config.dispatchRadiusKm) || 3);
     const targetCat = rideVehicleToDriverCategory(rideVehicle);
+    const needed = Math.max(1, Number(minSeatsNeeded) || 1);
     return state.drivers.filter(function (d) {
       if (!d.approved || !d.online) return false;
       if (d.vehicleType !== targetCat) return false;
+      if (getDriverSeatCapacity(d) < needed) return false;
       if (typeof d.lat !== "number" || typeof d.lng !== "number") return false;
-      const dist = haversineKm(d.lat, d.lng, pickupLat, pickupLng);
-      return dist <= radiusKm;
+      return haversineKm(d.lat, d.lng, pickupLat, pickupLng) <= radiusKm;
     });
   }
 
   function estimateNearestOnlineDriverKm() {
     const p = state.booking.pickup;
     const targetCat = rideVehicleToDriverCategory(state.booking.vehicle);
+    const needed = state.booking.passengers || 1;
     const matchingOnline = state.drivers.filter(function (d) {
-      return d.approved && d.online && d.vehicleType === targetCat && typeof d.lat === "number";
+      return (
+        d.approved &&
+        d.online &&
+        d.vehicleType === targetCat &&
+        getDriverSeatCapacity(d) >= needed &&
+        typeof d.lat === "number"
+      );
     });
     const pool = matchingOnline.length
       ? matchingOnline
@@ -1096,9 +1407,7 @@
     const baseRadius = Math.max(0.5, Number(state.config.dispatchRadiusKm) || 3);
     if (!state.config.dispatchAutoExpand) return { radiusKm: baseRadius, expanded: false };
     const ageMs = Date.now() - (ride.createdAt || Date.now());
-    if (ageMs >= 30000) {
-      return { radiusKm: baseRadius * 2, expanded: true };
-    }
+    if (ageMs >= 30000) return { radiusKm: baseRadius * 2, expanded: true };
     return { radiusKm: baseRadius, expanded: false };
   }
 
@@ -1106,11 +1415,17 @@
     if (!drv || !drv.online) return [];
     const dLat = typeof drv.lat === "number" ? drv.lat : DEFAULT_CENTER.lat;
     const dLng = typeof drv.lng === "number" ? drv.lng : DEFAULT_CENTER.lng;
+    const drvSeats = getDriverSeatCapacity(drv);
 
     const matched = [];
     state.rides.forEach(function (r) {
       if (r.status !== "pending") return;
+      if (state.skippedRideIds[drv.id + "::" + r.id]) return;
       if (rideVehicleToDriverCategory(r.vehicle) !== drv.vehicleType) return;
+      const ridePax = Number(r.passengers) || 1;
+      // Only dispatch to drivers whose vehicle seat capacity can fit the requested passenger count
+      if (drvSeats < ridePax) return;
+
       const distKm = Math.round(haversineKm(dLat, dLng, r.pickup.lat, r.pickup.lng) * 10) / 10;
       const disp = getActiveDispatchRadiusForRide(r);
       if (distKm <= disp.radiusKm) {
@@ -1123,9 +1438,7 @@
       }
     });
 
-    matched.sort(function (a, b) {
-      return a.distKm - b.distKm;
-    });
+    matched.sort(function (a, b) { return a.distKm - b.distKm; });
     return matched;
   }
 
@@ -1226,9 +1539,7 @@
 
   function detachFirebaseListeners() {
     state.firebase.unsubs.forEach(function (fn) {
-      try {
-        fn();
-      } catch (_) {}
+      try { fn(); } catch (_) {}
     });
     state.firebase.unsubs = [];
     state.firebase.connected = false;
@@ -1301,7 +1612,7 @@
 
       const uConfig = db.collection("ziptoto_config").doc("main").onSnapshot(function (doc) {
         if (doc.exists) {
-          state.config = Object.assign(getDefaultConfig(), doc.data());
+          state.config = mergeConfigDefaults(doc.data());
           saveJSON(STORAGE_KEYS.CONFIG, state.config);
           renderCurrentRole();
         } else {
@@ -1356,12 +1667,12 @@
       state.localStops = loadJSON(STORAGE_KEYS.LOCAL_STOPS, getSeedLocalStops());
       renderCurrentRole();
     } else if (e.key === STORAGE_KEYS.CONFIG) {
-      state.config = Object.assign(getDefaultConfig(), loadJSON(STORAGE_KEYS.CONFIG, {}));
+      state.config = mergeConfigDefaults(loadJSON(STORAGE_KEYS.CONFIG, null));
       renderCurrentRole();
     }
   });
 
-  // ===================== 8. PASSENGER LEAFLET MAP + SATELLITE + LIVE DRIVER ARROW + 3-LAYER SEARCH =====================
+  // ===================== 8. PASSENGER LEAFLET MAP + SATELLITE + LIVE ARROW + 3-LAYER SEARCH =====================
   function createTileLayers() {
     const osm = window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
@@ -1509,7 +1820,7 @@
       if (state.pickupMarker) state.pickupMarker.setLatLng([cleanLat, cleanLng]);
       if (!state.booking.manualPickupKm) {
         state.booking.emptyPickupKm = estimateNearestOnlineDriverKm();
-        if ($("emptyPickupSlider")) $("emptyPickupSlider").value = state.booking.emptyPickupKm;
+        
       }
     } else {
       if ($("dropInput")) $("dropInput").value = state.booking.drop.label;
@@ -1832,9 +2143,7 @@
 
   function releaseScreenWakeLock() {
     if (state.gpsTracker.wakeLock) {
-      try {
-        state.gpsTracker.wakeLock.release();
-      } catch (_) {}
+      try { state.gpsTracker.wakeLock.release(); } catch (_) {}
       state.gpsTracker.wakeLock = null;
     }
     updateWakeLockUI(false);
@@ -1880,9 +2189,7 @@
     if (bar) bar.classList.remove("hidden");
     acquireScreenWakeLock();
 
-    if (!state.gpsTracker.startedAt) {
-      state.gpsTracker.startedAt = Date.now();
-    }
+    if (!state.gpsTracker.startedAt) state.gpsTracker.startedAt = Date.now();
 
     if (!state.gpsTracker.timerInterval) {
       state.gpsTracker.timerInterval = setInterval(function () {
@@ -1912,10 +2219,8 @@
           drv.lng = newLng;
           drv.heading = Math.round(heading);
 
-          // Update local navigation arrow immediately
           updateDriverNavArrowPosition(drv);
 
-          // Throttle Firestore / localStorage sync to every 5 seconds for 3-4+ hour shifts
           const now = Date.now();
           if (now - state.gpsTracker.lastSyncAt >= 5000) {
             state.gpsTracker.lastSyncAt = now;
@@ -1935,7 +2240,143 @@
     }
   });
 
-  // ===================== 10. DRIVER-ONLY LIVE NAVIGATION (GOOGLE MAPS IF KEY SET, ELSE FREE LEAFLET + OSRM) =====================
+  // ===================== 9B. DRIVER NEW-RIDE RINGTONE, VIBRATION & POPUP NOTIFICATION =====================
+  function unlockDriverAudioAndNotifications() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        if (!state.alertEngine.audioCtx) {
+          state.alertEngine.audioCtx = new AudioCtx();
+        }
+        if (state.alertEngine.audioCtx.state === "suspended") {
+          state.alertEngine.audioCtx.resume();
+        }
+      }
+    } catch (_) {}
+
+    try {
+      if ("Notification" in window && window.Notification && window.Notification.permission === "default") {
+        window.Notification.requestPermission().catch(function () {});
+      }
+    } catch (_) {}
+  }
+
+  function playRapidoDualToneChime() {
+    if (!state.alertEngine.enabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!state.alertEngine.audioCtx) state.alertEngine.audioCtx = new AudioCtx();
+      const ctx = state.alertEngine.audioCtx;
+      if (ctx.state === "suspended") ctx.resume();
+
+      const now = ctx.currentTime;
+      const notes = [
+        { freq: 880, start: 0, dur: 0.14 },
+        { freq: 1174.66, start: 0.16, dur: 0.16 },
+        { freq: 1396.91, start: 0.35, dur: 0.24 }
+      ];
+      notes.forEach(function (n) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(n.freq, now + n.start);
+        gain.gain.setValueAtTime(0.001, now + n.start);
+        gain.gain.exponentialRampToValueAtTime(0.28, now + n.start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + n.start + n.dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + n.start);
+        osc.stop(now + n.start + n.dur + 0.02);
+      });
+    } catch (_) {}
+
+    try {
+      if (navigator.vibrate) {
+        navigator.vibrate([300, 150, 300, 150, 400]);
+      }
+    } catch (_) {}
+  }
+
+  function stopNewRideAlert(hideBanner) {
+    if (state.alertEngine.ringInterval) {
+      clearInterval(state.alertEngine.ringInterval);
+      state.alertEngine.ringInterval = null;
+    }
+    if (state.alertEngine.timeoutId) {
+      clearTimeout(state.alertEngine.timeoutId);
+      state.alertEngine.timeoutId = null;
+    }
+    state.alertEngine.ringingRideId = null;
+    try {
+      if (navigator.vibrate) navigator.vibrate(0);
+    } catch (_) {}
+    if (hideBanner !== false && $("driverNewRideBanner")) {
+      $("driverNewRideBanner").classList.add("hidden");
+    }
+  }
+
+  function startNewRideAlert(entry) {
+    if (!entry || !entry.ride) return;
+    const r = entry.ride;
+    const totalFare = r.fare.rideFare + entry.pickupCharge + (r.fare.nightCharge || 0);
+    const summaryText = r.pickup.label + " → " + r.drop.label + " • ₹" + totalFare;
+
+    if ($("driverNewRideBanner") && $("driverNewRideBannerDetail")) {
+      $("driverNewRideBannerDetail").textContent = summaryText;
+      $("driverNewRideBanner").classList.remove("hidden");
+    }
+
+    stopNewRideAlert(false);
+    state.alertEngine.ringingRideId = r.id;
+
+    if (state.alertEngine.enabled) {
+      playRapidoDualToneChime();
+      state.alertEngine.ringInterval = setInterval(function () {
+        playRapidoDualToneChime();
+      }, 2500);
+
+      // Stop repeating ring after 25s timeout
+      state.alertEngine.timeoutId = setTimeout(function () {
+        stopNewRideAlert(false);
+      }, 25000);
+
+      // Browser Popup Notification
+      try {
+        if ("Notification" in window && window.Notification && window.Notification.permission === "granted") {
+          new window.Notification(t("notifNewRideTitle"), {
+            body: summaryText
+          });
+        }
+      } catch (_) {}
+    }
+  }
+
+  function updateDriverAlertToggleUI() {
+    const btn = $("driverAlertToggleBtn");
+    if (!btn) return;
+    btn.textContent = state.alertEngine.enabled ? t("soundAlertsOn") : t("soundAlertsOff");
+    btn.className = "btn btn-xs " + (state.alertEngine.enabled ? "btn-emerald" : "btn-outline");
+  }
+
+  function checkIncomingRideAlerts(drv, activeRide, nearbyRequests) {
+    if (!drv || !drv.online || activeRide || !nearbyRequests.length) {
+      stopNewRideAlert(true);
+      return;
+    }
+    let newestUnseen = null;
+    nearbyRequests.forEach(function (entry) {
+      if (!state.alertEngine.seenRideIds[entry.ride.id]) {
+        state.alertEngine.seenRideIds[entry.ride.id] = true;
+        if (!newestUnseen) newestUnseen = entry;
+      }
+    });
+    if (newestUnseen) {
+      startNewRideAlert(newestUnseen);
+    }
+  }
+
+  // ===================== 10. DRIVER-ONLY LIVE NAVIGATION + NO-API-KEY FREE GOOGLE MAPS EMBED =====================
   function formatStepTurn(step) {
     if (!step || !step.maneuver) return { icon: "↑", text: "Continue on fastest route" };
     const mod = (step.maneuver.modifier || "").toLowerCase();
@@ -1967,6 +2408,8 @@
       try { state.driverNav.lmap.remove(); } catch (_) {}
     }
     state.driverNav.lmap = null;
+    state.driverNav.lOsmLayer = null;
+    state.driverNav.lSatLayer = null;
     state.driverNav.lMainRoute = null;
     state.driverNav.lAltRoute = null;
     state.driverNav.lDestMarker = null;
@@ -1977,6 +2420,57 @@
     state.driverNav.gArrowMarker = null;
     state.driverNav.engine = null;
     state.driverNav.activeRideKey = null;
+  }
+
+  function toggleDriverNavSatellite() {
+    if (state.driverNav.engine !== "leaflet" || !state.driverNav.lmap || !state.driverNav.lOsmLayer || !state.driverNav.lSatLayer) {
+      return;
+    }
+    const btn = $("driverNavSatToggleBtn");
+    if (state.driverNav.satMode === "osm") {
+      state.driverNav.lmap.removeLayer(state.driverNav.lOsmLayer);
+      state.driverNav.lSatLayer.addTo(state.driverNav.lmap);
+      state.driverNav.satMode = "satellite";
+      if (btn) btn.textContent = t("mapViewBtn");
+    } else {
+      state.driverNav.lmap.removeLayer(state.driverNav.lSatLayer);
+      state.driverNav.lOsmLayer.addTo(state.driverNav.lmap);
+      state.driverNav.satMode = "osm";
+      if (btn) btn.textContent = t("satelliteViewBtn");
+    }
+  }
+
+  function updateDriverEmbedViewUI(activeRide) {
+    const mapEl = $("driverNavMap");
+    const iframe = $("driverGoogleEmbedFrame");
+    const toggleBtn = $("driverGoogleEmbedToggleBtn");
+    const satBtn = $("driverNavSatToggleBtn");
+    const isEmbed = state.driverNav.viewMode === "google_embed";
+
+    if (mapEl) mapEl.classList.toggle("hidden", isEmbed);
+    if (iframe) iframe.classList.toggle("hidden", !isEmbed);
+    if (satBtn) satBtn.classList.toggle("hidden", isEmbed || state.driverNav.engine === "google");
+    if (toggleBtn) {
+      toggleBtn.textContent = isEmbed ? t("liveArrowNavBtn") : t("googleEmbedFreeBtn");
+    }
+
+    if (isEmbed && iframe && activeRide) {
+      const dest = activeRide.status === "in_progress" ? activeRide.drop : activeRide.pickup;
+      const targetUrl =
+        "https://maps.google.com/maps?q=" +
+        encodeURIComponent(dest.lat + "," + dest.lng) +
+        "&z=16&output=embed";
+      if (iframe.getAttribute("src") !== targetUrl) {
+        iframe.setAttribute("src", targetUrl);
+      }
+      if ($("driverNextTurnIcon")) $("driverNextTurnIcon").textContent = "🗺";
+      if ($("driverNextTurnText")) $("driverNextTurnText").textContent = t("googleEmbedBannerMsg");
+      if ($("driverNavEngineBadge")) $("driverNavEngineBadge").textContent = "Google Embed (₹0)";
+    } else if (!isEmbed && state.driverNav.lmap) {
+      setTimeout(function () {
+        if (state.driverNav.lmap) state.driverNav.lmap.invalidateSize();
+      }, 120);
+    }
   }
 
   function updateDriverNavArrowPosition(drv) {
@@ -2035,10 +2529,13 @@
       $("driverNavPhaseBadge").textContent = isPhase2 ? t("navPhaseDrop") : t("navPhasePickup");
     }
 
+    // Always sync No-API-Key Free Google Maps Embed toggle state
+    updateDriverEmbedViewUI(activeRide);
+    if (state.driverNav.viewMode === "google_embed") return;
+
     const rideKey = activeRide.id + "_" + activeRide.status;
     const apiKey = (state.config.googleMapsApiKey || "").trim();
 
-    // Avoid excessive re-routing on every UI render unless ride/phase changed or >15s elapsed
     if (
       state.driverNav.activeRideKey === rideKey &&
       Date.now() - state.driverNav.lastRouteFetchAt < 15000
@@ -2049,7 +2546,7 @@
     state.driverNav.activeRideKey = rideKey;
     state.driverNav.lastRouteFetchAt = Date.now();
 
-    // PATH A: Driver-Only Google Maps API (Loaded ONLY after accepting a ride when API key is configured)
+    // PATH A: Driver-Only Google Maps JS API (when API Key entered in admin.html)
     if (apiKey) {
       try {
         if (!window.google || !window.google.maps) {
@@ -2076,6 +2573,7 @@
             });
           }
           if ($("driverNavEngineBadge")) $("driverNavEngineBadge").textContent = "Google Maps Live";
+          if ($("driverNavSatToggleBtn")) $("driverNavSatToggleBtn").classList.add("hidden");
 
           state.driverNav.gDirectionsService.route(
             {
@@ -2100,9 +2598,7 @@
           updateDriverNavArrowPosition(drv);
           return;
         }
-      } catch (_) {
-        // Fall through cleanly to Free Leaflet + OSRM
-      }
+      } catch (_) {}
     }
 
     // PATH B: Free Leaflet + OSRM Fastest & Alternative Shortcut Route + Next-Turn Banner
@@ -2116,12 +2612,14 @@
         zoom: 15,
         zoomControl: true
       });
-      window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap"
-      }).addTo(state.driverNav.lmap);
+      const layers = createTileLayers();
+      state.driverNav.lOsmLayer = layers.osm;
+      state.driverNav.lSatLayer = layers.sat;
+      if (state.driverNav.satMode === "satellite") state.driverNav.lSatLayer.addTo(state.driverNav.lmap);
+      else state.driverNav.lOsmLayer.addTo(state.driverNav.lmap);
     }
     if ($("driverNavEngineBadge")) $("driverNavEngineBadge").textContent = "OSRM Free Nav";
+    if ($("driverNavSatToggleBtn")) $("driverNavSatToggleBtn").classList.remove("hidden");
 
     const destIcon = window.L.divIcon({
       className: "zt-pin",
@@ -2146,7 +2644,6 @@
           if (state.driverNav.lMainRoute) state.driverNav.lmap.removeLayer(state.driverNav.lMainRoute);
           if (state.driverNav.lAltRoute) state.driverNav.lmap.removeLayer(state.driverNav.lAltRoute);
 
-          // Alternative shortcut route (dashed charcoal)
           if (data.routes[1] && data.routes[1].geometry) {
             const altCoords = data.routes[1].geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
             state.driverNav.lAltRoute = window.L.polyline(altCoords, {
@@ -2157,7 +2654,6 @@
             }).addTo(state.driverNav.lmap);
           }
 
-          // Fastest route (solid Deep Emerald)
           const mainCoords = data.routes[0].geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
           state.driverNav.lMainRoute = window.L.polyline(mainCoords, {
             color: "#059669",
@@ -2169,7 +2665,6 @@
             state.driverNav.lmap.fitBounds(state.driverNav.lMainRoute.getBounds(), { padding: [26, 26] });
           } catch (_) {}
 
-          // Next-Turn Banner from OSRM steps
           const steps = data.routes[0].legs && data.routes[0].legs[0] && data.routes[0].legs[0].steps;
           const nextStep = steps && steps.length > 1 ? steps[1] : steps && steps[0];
           const turn = formatStepTurn(nextStep);
@@ -2230,9 +2725,7 @@
         if ($("stopLngInput")) $("stopLngInput").value = ev.latlng.lng.toFixed(5);
       });
     } else {
-      setTimeout(function () {
-        state.adminMap.invalidateSize();
-      }, 120);
+      setTimeout(function () { state.adminMap.invalidateSize(); }, 120);
     }
   }
 
@@ -2273,7 +2766,16 @@
       $("adminMapLayerToggleBtn").textContent =
         state.adminMapLayerMode === "satellite" ? t("mapViewBtn") : t("satelliteViewBtn");
     }
+    if ($("driverNavSatToggleBtn")) {
+      $("driverNavSatToggleBtn").textContent =
+        state.driverNav.satMode === "satellite" ? t("mapViewBtn") : t("satelliteViewBtn");
+    }
+    if ($("driverGoogleEmbedToggleBtn")) {
+      $("driverGoogleEmbedToggleBtn").textContent =
+        state.driverNav.viewMode === "google_embed" ? t("liveArrowNavBtn") : t("googleEmbedFreeBtn");
+    }
     updateRechargePlanLabels();
+    updateDriverAlertToggleUI();
   }
 
   function updateRechargePlanLabels() {
@@ -2311,14 +2813,58 @@
   function renderFareEngine() {
     if (state.role !== "passenger") return;
     const d = state.booking.distanceKm;
-    const seats = state.booking.seats;
+    const pax = state.booking.passengers || 1;
+    const seats = state.booking.vehicle === "toto_shared" ? Math.min(4, pax) : 1;
+    state.booking.seats = seats;
+    state.booking.vehicleSeats = getVehicleSeatsForBooking(state.booking.vehicle, pax);
     const emptyKm = state.booking.emptyPickupKm;
 
-    if ($("priceTotoReserve")) $("priceTotoReserve").textContent = "₹" + computeVehicleRideFare("toto_reserve", d, 1);
-    if ($("priceTotoShared")) $("priceTotoShared").textContent = "₹" + computeVehicleRideFare("toto_shared", d, seats);
-    if ($("priceBike")) $("priceBike").textContent = "₹" + computeVehicleRideFare("bike", d, 1);
-    if ($("priceAuto")) $("priceAuto").textContent = "₹" + computeVehicleRideFare("auto", d, 1);
-    if ($("priceCar")) $("priceCar").textContent = "₹" + computeVehicleRideFare("car", d, 1);
+    // Update Passenger Count pills & summary pill
+    document.querySelectorAll(".pax-pill").forEach(function (btn) {
+      btn.classList.toggle("active", Number(btn.dataset.pax) === pax);
+    });
+    if ($("paxCountSelectedPill")) {
+      $("paxCountSelectedPill").textContent = pax === 1 ? t("paxSingular", { n: pax }) : t("paxPlural", { n: pax });
+    }
+
+    // Update Car card dynamic 4-Seater vs 6-Seater Big Car / SUV label & badge
+    if ($("nameCarCard")) $("nameCarCard").textContent = pax >= 5 ? t("vCar6") : t("vCar");
+    if ($("badgeCar")) $("badgeCar").textContent = pax >= 5 ? t("capCar6") : t("capCar4");
+
+    // Update vehicle prices
+    if ($("priceTotoReserve")) $("priceTotoReserve").textContent = "₹" + computeVehicleRideFare("toto_reserve", d, 1, pax);
+    if ($("priceTotoShared")) $("priceTotoShared").textContent = "₹" + computeVehicleRideFare("toto_shared", d, Math.min(4, pax), pax);
+    if ($("priceBike")) $("priceBike").textContent = "₹" + computeVehicleRideFare("bike", d, 1, pax);
+    if ($("priceAuto")) $("priceAuto").textContent = "₹" + computeVehicleRideFare("auto", d, 1, pax);
+    if ($("priceCar")) $("priceCar").textContent = "₹" + computeVehicleRideFare("car", d, 1, pax);
+
+    // Smart Auto-Filtering & Disabled State with "Max X Seat(s)" notes
+    const noteMap = {
+      toto_reserve: "noteTotoReserve",
+      toto_shared: "noteTotoShared",
+      bike: "noteBike",
+      auto: "noteAuto",
+      car: "noteCar"
+    };
+
+    document.querySelectorAll(".vehicle-card").forEach(function (card) {
+      const vKey = card.dataset.vehicle;
+      const maxS = VEHICLE_MAX_SEATS[vKey] || 5;
+      const eligible = isVehicleEligibleForPax(vKey, pax);
+      card.disabled = !eligible;
+      card.classList.toggle("disabled", !eligible);
+      card.classList.toggle("active", eligible && state.booking.vehicle === vKey);
+
+      const noteEl = $(noteMap[vKey]);
+      if (noteEl) {
+        if (!eligible) {
+          noteEl.textContent = maxS === 1 ? t("maxSeatNote", { n: maxS }) : t("maxSeatsNote", { n: maxS });
+          noteEl.classList.remove("hidden");
+        } else {
+          noteEl.classList.add("hidden");
+        }
+      }
+    });
 
     if ($("seatQtyRow")) $("seatQtyRow").classList.toggle("hidden", state.booking.vehicle !== "toto_shared");
     if ($("seatQtyValue")) $("seatQtyValue").textContent = String(seats);
@@ -2331,7 +2877,12 @@
       });
     }
 
-    const fb = computeFullFareBreakdown(state.booking.vehicle, d, seats, emptyKm);
+    // Fare Breakdown & Exact Passenger Count / Vehicle Seats Pill
+    if ($("fbCapacitySummary")) {
+      $("fbCapacitySummary").textContent = formatCapacitySummary(pax, state.booking.vehicle, state.booking.vehicleSeats);
+    }
+
+    const fb = computeFullFareBreakdown(state.booking.vehicle, d, seats, emptyKm, pax);
     if ($("fbRideFare")) $("fbRideFare").textContent = "₹" + fb.rideFare;
     if ($("fbPickupCharge")) $("fbPickupCharge").textContent = "₹" + fb.pickupCharge;
     if ($("fbNightRow")) $("fbNightRow").classList.toggle("hidden", !fb.nightActive);
@@ -2349,12 +2900,12 @@
       });
     }
 
-    // Nearby-only online drivers count within dispatchRadiusKm
     const radiusKm = Number(state.config.dispatchRadiusKm) || 3;
     const nearby = getNearbyOnlineDriversForVehicle(
       state.booking.pickup.lat,
       state.booking.pickup.lng,
-      state.booking.vehicle
+      state.booking.vehicle,
+      pax
     );
     if ($("onlineDriversCountBadge")) {
       $("onlineDriversCountBadge").textContent = t("nearbyDriversCount", {
@@ -2370,8 +2921,29 @@
     renderQuickLocalStopsChips();
     syncPassengerMovingDriverArrow();
 
+    // Render One-Time Saved Customer Profile Bar vs Form
+    const hasSavedProfile = Boolean(
+      state.passenger && state.passenger.name && state.passenger.phone && state.passenger.phone.length >= 10
+    );
+    if ($("passengerSavedProfileBar") && $("passengerProfileFormBox")) {
+      const showCollapsed = hasSavedProfile && !state.editingPassengerProfile;
+      $("passengerSavedProfileBar").classList.toggle("hidden", !showCollapsed);
+      $("passengerProfileFormBox").classList.toggle("hidden", showCollapsed);
+      if (showCollapsed && $("passengerSavedProfileText")) {
+        $("passengerSavedProfileText").textContent = "👤 " + state.passenger.name + " • " + state.passenger.phone;
+      }
+    }
+
     const activeRide = state.rides.find(function (r) {
-      return r.status === "pending" || r.status === "accepted" || r.status === "in_progress";
+      if (r.status === "pending" || r.status === "accepted" || r.status === "in_progress") return true;
+      if (
+        r.status === "cancelled_by_driver" &&
+        r.id !== state.dismissedCancelledRideId &&
+        Date.now() - (r.cancelledAt || r.createdAt || 0) < 300000
+      ) {
+        return true;
+      }
+      return false;
     });
 
     const activeCard = $("passengerActiveRideCard");
@@ -2384,6 +2956,13 @@
           badge.textContent = getStatusLabel(activeRide.status);
         }
         if ($("pRideOtpValue")) $("pRideOtpValue").textContent = activeRide.otp;
+        if ($("pRideCapacityPill")) {
+          $("pRideCapacityPill").textContent = formatCapacitySummary(
+            activeRide.passengers || 1,
+            activeRide.vehicle,
+            activeRide.vehicleSeats
+          );
+        }
         if ($("pRidePickupText")) $("pRidePickupText").textContent = activeRide.pickup.label;
         if ($("pRideLandmarkText")) {
           $("pRideLandmarkText").textContent = activeRide.landmark ? "Landmark: " + activeRide.landmark : "";
@@ -2391,8 +2970,7 @@
         if ($("pRideDropText")) $("pRideDropText").textContent = activeRide.drop.label;
         if ($("pRideVehicleLabel")) {
           $("pRideVehicleLabel").textContent =
-            getVehicleLabel(activeRide.vehicle) +
-            (activeRide.vehicle === "toto_shared" ? " (" + activeRide.seats + " seats)" : "") +
+            getVehicleDisplayLabel(activeRide.vehicle, activeRide.vehicleSeats) +
             " • " +
             activeRide.distanceKm +
             " km • " +
@@ -2408,7 +2986,9 @@
             if ($("pDriverAvatar")) $("pDriverAvatar").textContent = (drv.name || "D").charAt(0).toUpperCase();
             if ($("pDriverName")) $("pDriverName").textContent = drv.name;
             if ($("pDriverVehicle")) {
-              $("pDriverVehicle").textContent = getVehicleLabel(drv.vehicleType) + " • " + drv.vehicleNo;
+              $("pDriverVehicle").textContent =
+                getVehicleDisplayLabel(drv.vehicleType, drv.seatCapacity) +
+                " (" + getDriverSeatCapacity(drv) + " Seats) • " + drv.vehicleNo;
             }
             if ($("pCallDriverBtn")) $("pCallDriverBtn").href = "tel:" + drv.phone;
           }
@@ -2417,8 +2997,29 @@
           if ($("pWaitingDriverNotice")) $("pWaitingDriverNotice").classList.remove("hidden");
         }
 
-        if ($("pCancelRideBtn")) $("pCancelRideBtn").classList.toggle("hidden", activeRide.status === "in_progress");
-        if ($("pNewRideBtn")) $("pNewRideBtn").classList.add("hidden");
+        const isDriverCancelled = activeRide.status === "cancelled_by_driver";
+        if ($("pCancelReasonBanner")) {
+          if (isDriverCancelled) {
+            $("pCancelReasonBanner").textContent = t("driverCancelledMsg", { reason: activeRide.cancelReason || "—" });
+            $("pCancelReasonBanner").classList.remove("hidden");
+          } else {
+            $("pCancelReasonBanner").classList.add("hidden");
+          }
+        }
+        if ($("passengerQuickMsgBox")) {
+          const showQmsg = activeRide.status === "accepted" || activeRide.status === "in_progress";
+          $("passengerQuickMsgBox").classList.toggle("hidden", !showQmsg);
+          if (showQmsg) renderQuickMsgBannerEl($("pLastQuickMsgBanner"), activeRide);
+        }
+        if ($("pWaitingDriverNotice") && isDriverCancelled) {
+          $("pWaitingDriverNotice").classList.add("hidden");
+        }
+        if ($("pCancelRideBtn")) {
+          $("pCancelRideBtn").classList.toggle("hidden", activeRide.status === "in_progress" || isDriverCancelled);
+        }
+        if ($("pNewRideBtn")) {
+          $("pNewRideBtn").classList.toggle("hidden", !isDriverCancelled);
+        }
       } else {
         activeCard.classList.add("hidden");
       }
@@ -2436,8 +3037,9 @@
               '<div class="list-item">' +
               '<div class="list-item-top">' +
               '<div><div class="list-item-title">' +
-              escapeHtml(getVehicleLabel(r.vehicle)) + " • ₹" + r.fare.totalFare + " (" + r.distanceKm + " km)</div>" +
-              '<div class="list-item-sub">' + escapeHtml(r.pickup.label) + " → " + escapeHtml(r.drop.label) + "</div>" +
+              escapeHtml(formatCapacitySummary(r.passengers || 1, r.vehicle, r.vehicleSeats)) +
+              " • ₹" + r.fare.totalFare + "</div>" +
+              '<div class="list-item-sub">' + escapeHtml(r.pickup.label) + " → " + escapeHtml(r.drop.label) + " (" + r.distanceKm + " km)</div>" +
               (r.landmark ? '<div class="route-landmark">' + escapeHtml(r.landmark) + "</div>" : "") +
               "</div>" +
               '<span class="status-pill ' + r.status + '">' + escapeHtml(getStatusLabel(r.status)) + "</span>" +
@@ -2465,7 +3067,7 @@
       .map(function (d) {
         return (
           '<option value="' + escapeHtml(d.id) + '"' + (d.id === state.activeDriverId ? " selected" : "") + ">" +
-          escapeHtml(d.name) + " (" + escapeHtml(d.vehicleNo) + ")</option>"
+          escapeHtml(d.name) + " • " + getDriverSeatCapacity(d) + "-Seater (" + escapeHtml(d.vehicleNo) + ")</option>"
         );
       })
       .join("");
@@ -2473,9 +3075,11 @@
     const drv = getActiveDriver();
     if (!drv) return;
 
+    const drvSeats = getDriverSeatCapacity(drv);
     if ($("dProfileName")) $("dProfileName").textContent = drv.name;
     if ($("dProfileMeta")) {
-      $("dProfileMeta").textContent = getVehicleLabel(drv.vehicleType) + " • " + drv.vehicleNo + " • " + drv.phone;
+      $("dProfileMeta").textContent =
+        getVehicleDisplayLabel(drv.vehicleType, drvSeats) + " (" + drvSeats + " Seats) • " + drv.vehicleNo + " • " + drv.phone;
     }
 
     const appBadge = $("dApprovalBadge");
@@ -2497,16 +3101,20 @@
       $("dPassBadge").style.backgroundColor = access.canAccept ? "#059669" : "#DC2626";
     }
 
-    if ($("dEarningsVal")) $("dEarningsVal").textContent = "₹" + (drv.earnings || 0);
+    const todayStats = getDriverTodayStats(drv.id);
+    if ($("dTodayEarningsVal")) $("dTodayEarningsVal").textContent = "₹" + todayStats.earnings;
+    if ($("dTodayTripsVal")) $("dTodayTripsVal").textContent = String(todayStats.trips);
     if ($("dCompletedCountVal")) $("dCompletedCountVal").textContent = String(drv.completedRides || 0);
     if ($("dWalletVal")) $("dWalletVal").textContent = "₹" + (drv.walletBalance || 0);
+    if ($("driverRechargeCard")) {
+      const showRecharge = state.rechargePanelOpen || !access.canAccept;
+      $("driverRechargeCard").classList.toggle("hidden", !showRecharge);
+    }
     if ($("driverAdminUpiText")) $("driverAdminUpiText").textContent = state.config.adminUpiId;
     updateUpiPayLink();
 
-    // Sync Continuous Live GPS & Wake Lock
     syncDriverLiveGpsSession();
 
-    // Active Accepted Ride + Driver-Only Live Navigation Map
     const activeRide = state.rides.find(function (r) {
       return r.driverId === drv.id && (r.status === "accepted" || r.status === "in_progress");
     });
@@ -2520,6 +3128,13 @@
           badge.className = "status-pill " + activeRide.status;
           badge.textContent = getStatusLabel(activeRide.status);
         }
+        if ($("dRideCapacityPill")) {
+          $("dRideCapacityPill").textContent = formatCapacitySummary(
+            activeRide.passengers || 1,
+            activeRide.vehicle,
+            activeRide.vehicleSeats
+          );
+        }
         if ($("dRidePickup")) $("dRidePickup").textContent = activeRide.pickup.label;
         if ($("dRideLandmark")) {
           $("dRideLandmark").textContent = activeRide.landmark ? "Landmark: " + activeRide.landmark : "";
@@ -2530,8 +3145,7 @@
         }
         if ($("dRideFareMeta")) {
           $("dRideFareMeta").textContent =
-            getVehicleLabel(activeRide.vehicle) +
-            " • " + activeRide.distanceKm + " km • Total ₹" + activeRide.fare.totalFare +
+            activeRide.distanceKm + " km • Total ₹" + activeRide.fare.totalFare +
             " (Ride ₹" + activeRide.fare.rideFare + " + Pickup ₹" + activeRide.fare.pickupCharge + ")" +
             " • " + activeRide.paymentMethod.toUpperCase();
         }
@@ -2545,9 +3159,10 @@
             "https://www.google.com/maps/dir/?api=1&destination=" + activeRide.drop.lat + "," + activeRide.drop.lng;
         }
         if ($("dOtpVerifyBox")) $("dOtpVerifyBox").classList.toggle("hidden", activeRide.status !== "accepted");
+        if ($("dCancelRideWrap")) $("dCancelRideWrap").classList.toggle("hidden", activeRide.status !== "accepted");
         if ($("dCompleteRideBox")) $("dCompleteRideBox").classList.toggle("hidden", activeRide.status !== "in_progress");
+        renderQuickMsgBannerEl($("dLastQuickMsgBanner"), activeRide);
 
-        // Activate Live Navigation ONLY when ride is accepted / in_progress
         renderDriverLiveNavigation(activeRide, drv);
       } else {
         activeCard.classList.add("hidden");
@@ -2555,17 +3170,18 @@
       }
     }
 
-    // Nearby-Only Smart Ride Dispatch Requests (Filtered by Radius + Matching Vehicle, Sorted Closest-First)
     const radiusKm = Number(state.config.dispatchRadiusKm) || 3;
     if ($("driverDispatchRadiusHint")) {
       $("driverDispatchRadiusHint").textContent = t("dispatchRadiusHint", {
         vehicle: getShortVehicleGroupLabel(drv.vehicleType),
+        seats: drvSeats,
         km: radiusKm
       });
     }
 
     const nearbyRequests = getFilteredNearbyRequestsForDriver(drv);
     if ($("incomingCountBadge")) $("incomingCountBadge").textContent = String(nearbyRequests.length);
+    checkIncomingRideAlerts(drv, activeRide, nearbyRequests);
 
     const reqList = $("driverRequestsList");
     if (reqList) {
@@ -2583,8 +3199,10 @@
             return (
               '<div class="list-item">' +
               '<div class="list-item-top">' +
-              '<div><div class="list-item-title">' +
-              escapeHtml(getVehicleLabel(r.vehicle)) + " • ₹" + totalWithActualPickup + " (" + r.distanceKm + " km)</div>" +
+              '<div><div class="list-item-title">₹' + totalWithActualPickup + " (" + r.distanceKm + " km) • " + r.paymentMethod.toUpperCase() + "</div>" +
+              '<div class="capacity-summary-pill">' +
+              escapeHtml(formatCapacitySummary(r.passengers || 1, r.vehicle, r.vehicleSeats)) +
+              "</div>" +
               '<div class="distance-badge">' +
               escapeHtml(t("distancePickupBadge", { km: entry.distKm.toFixed(1), charge: entry.pickupCharge })) +
               (entry.expanded ? " • 2x" : "") +
@@ -2593,12 +3211,13 @@
               (r.landmark ? '<div class="route-landmark">Landmark: ' + escapeHtml(r.landmark) + "</div>" : "") +
               '<div class="list-item-sub"><strong>Drop:</strong> ' + escapeHtml(r.drop.label) + "</div>" +
               '<div class="list-item-sub">Ride ₹' + r.fare.rideFare + " + Pickup ₹" + entry.pickupCharge +
-              (r.fare.nightCharge ? " + Night ₹" + r.fare.nightCharge : "") +
-              " • " + r.paymentMethod.toUpperCase() + "</div></div>" +
+              (r.fare.nightCharge ? " + Night ₹" + r.fare.nightCharge : "") + "</div></div>" +
               "</div>" +
               '<div class="list-item-actions">' +
               '<button type="button" class="btn btn-emerald btn-sm" data-action="accept-ride" data-id="' +
               escapeHtml(r.id) + '">' + escapeHtml(t("acceptRideBtn")) + "</button>" +
+              '<button type="button" class="btn btn-outline-danger btn-sm" data-action="reject-ride" data-id="' +
+              escapeHtml(r.id) + '">' + escapeHtml(t("rejectSkipBtn")) + "</button>" +
               '<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' +
               r.pickup.lat + "," + r.pickup.lng + '">Google Maps</a>' +
               "</div></div>"
@@ -2699,7 +3318,10 @@
               '<div class="list-item">' +
               '<div class="list-item-top">' +
               '<div><div class="list-item-title">' + escapeHtml(r.passengerName) + " (" + escapeHtml(r.passengerPhone) + ") • ₹" + r.fare.totalFare + "</div>" +
-              '<div class="list-item-sub">' + escapeHtml(getVehicleLabel(r.vehicle)) + " • " + r.distanceKm + " km • OTP: <strong>" + escapeHtml(r.otp) + "</strong> • " + r.paymentMethod.toUpperCase() + "</div>" +
+              '<div class="capacity-summary-pill">' +
+              escapeHtml(formatCapacitySummary(r.passengers || 1, r.vehicle, r.vehicleSeats)) +
+              "</div>" +
+              '<div class="list-item-sub mt-4">' + r.distanceKm + " km • OTP: <strong>" + escapeHtml(r.otp) + "</strong> • " + r.paymentMethod.toUpperCase() + "</div>" +
               '<div class="list-item-sub">' + escapeHtml(r.pickup.label) + " → " + escapeHtml(r.drop.label) + "</div>" +
               (r.landmark ? '<div class="route-landmark">Landmark: ' + escapeHtml(r.landmark) + "</div>" : "") +
               "</div>" +
@@ -2716,12 +3338,13 @@
       drvEl.innerHTML = state.drivers
         .map(function (d) {
           const access = getDriverAccessState(d);
+          const dSeats = getDriverSeatCapacity(d);
           return (
             '<div class="list-item">' +
             '<div class="list-item-top">' +
             '<div><div class="list-item-title">' + escapeHtml(d.name) + " (" + escapeHtml(d.vehicleNo) + ")</div>" +
-            '<div class="list-item-sub">' + escapeHtml(getVehicleLabel(d.vehicleType)) + " • " + escapeHtml(d.phone) + " • " + escapeHtml(access.headline) + "</div>" +
-            '<div class="list-item-sub">Earnings: ₹' + (d.earnings || 0) + " • Rides: " + (d.completedRides || 0) + " • Wallet: ₹" + (d.walletBalance || 0) + "</div></div>" +
+            '<div class="list-item-sub">' + escapeHtml(getVehicleDisplayLabel(d.vehicleType, dSeats)) + " • <strong>" + dSeats + " Seats</strong> • " + escapeHtml(d.phone) + "</div>" +
+            '<div class="list-item-sub">' + escapeHtml(access.headline) + " • Earnings: ₹" + (d.earnings || 0) + " • Wallet: ₹" + (d.walletBalance || 0) + "</div></div>" +
             '<span class="status-pill ' + (d.approved ? "approved" : "pending") + '">' +
             escapeHtml(d.approved ? t("statusApproved") : t("statusPendingApproval")) + "</span>" +
             "</div>" +
@@ -2792,6 +3415,7 @@
     if ($("cfgGoogleMapsKey")) $("cfgGoogleMapsKey").value = state.config.googleMapsApiKey || "";
     if (!$("cfgTotoResBase")) return;
     const f = state.config.fares;
+    const c6 = f.car_6 || { base: 120, baseKm: 4, perKm: 18 };
     if ($("cfgDispatchRadiusKm")) $("cfgDispatchRadiusKm").value = state.config.dispatchRadiusKm || 3;
     if ($("cfgDispatchAutoExpand")) $("cfgDispatchAutoExpand").value = String(Boolean(state.config.dispatchAutoExpand));
     $("cfgTotoResBase").value = f.toto_reserve.base;
@@ -2806,6 +3430,8 @@
     $("cfgAutoPerKm").value = f.auto.perKm;
     $("cfgCarBase").value = f.car.base;
     $("cfgCarPerKm").value = f.car.perKm;
+    if ($("cfgCar6Base")) $("cfgCar6Base").value = c6.base;
+    if ($("cfgCar6PerKm")) $("cfgCar6PerKm").value = c6.perKm;
     $("cfgPickupFreeKm").value = state.config.pickupFreeKm;
     $("cfgPickupPerKm").value = state.config.pickupPerKm;
     $("cfgNightEnabled").value = String(Boolean(state.config.nightChargeEnabled));
@@ -2935,9 +3561,58 @@
   }
 
   // ===================== 14. ACTION HANDLERS & ROLE-SAFE EVENT BINDING =====================
+  function sendQuickMessage(byRole, i18nKey) {
+    const activeRide =
+      byRole === "driver"
+        ? state.rides.find(function (r) {
+            const drv = getActiveDriver();
+            return drv && r.driverId === drv.id && (r.status === "accepted" || r.status === "in_progress");
+          })
+        : state.rides.find(function (r) {
+            return r.status === "accepted" || r.status === "in_progress";
+          });
+    if (!activeRide) return;
+    activeRide.lastQuickMsg = t(i18nKey);
+    activeRide.lastQuickMsgBy = byRole;
+    activeRide.lastQuickMsgAt = Date.now();
+    persistAllLocal();
+    syncDocToCloud("ziptoto_rides", activeRide.id, activeRide);
+    renderCurrentRole();
+    showToast(t("toastQuickMsgSent"));
+  }
+
+  function handleDriverCancelActiveRide(reasonKey) {
+    const drv = getActiveDriver();
+    if (!drv) return;
+    const ride = state.rides.find(function (r) {
+      return r.driverId === drv.id && r.status === "accepted";
+    });
+    if (!ride) return;
+    const reasonText = t(reasonKey);
+    ride.status = "cancelled_by_driver";
+    ride.cancelReason = reasonText;
+    ride.cancelledAt = Date.now();
+    destroyDriverNavMap();
+    if ($("dCancelReasonBox")) $("dCancelReasonBox").classList.add("hidden");
+    persistAllLocal();
+    syncDocToCloud("ziptoto_rides", ride.id, ride);
+    renderCurrentRole();
+    showToast(t("toastCancelledByDriver", { reason: reasonText }));
+  }
+
+  function handleDriverRejectSkipRide(rideId) {
+    const drv = getActiveDriver();
+    if (!drv) return;
+    stopNewRideAlert(true);
+    state.skippedRideIds[drv.id + "::" + rideId] = true;
+    saveJSON(STORAGE_KEYS.SKIPPED_RIDES, state.skippedRideIds);
+    renderDriverView();
+    showToast(t("toastRideSkipped"));
+  }
+
   function handleBookRide() {
-    const pName = ($("passengerNameInput").value || "").trim();
-    const pPhone = ($("passengerPhoneInput").value || "").trim();
+    const pName = ($("passengerNameInput").value || state.passenger.name || "").trim();
+    const pPhone = ($("passengerPhoneInput").value || state.passenger.phone || "").trim();
     const landmark = ($("landmarkInput").value || "").trim();
     const pickupText = ($("pickupInput").value || "").trim();
     const dropText = ($("dropInput").value || "").trim();
@@ -2947,16 +3622,24 @@
       return;
     }
 
+    const pax = state.booking.passengers || 1;
+    if (!isVehicleEligibleForPax(state.booking.vehicle, pax)) {
+      setPassengerCount(pax);
+    }
+
     state.passenger.name = pName;
     state.passenger.phone = pPhone;
+    state.editingPassengerProfile = false;
     state.booking.pickup.label = pickupText;
     state.booking.drop.label = dropText;
 
+    const vehicleSeats = getVehicleSeatsForBooking(state.booking.vehicle, pax);
     const fare = computeFullFareBreakdown(
       state.booking.vehicle,
       state.booking.distanceKm,
       state.booking.seats,
-      state.booking.emptyPickupKm
+      state.booking.emptyPickupKm,
+      pax
     );
 
     const ride = {
@@ -2970,7 +3653,9 @@
       etaMin: state.booking.etaMin,
       emptyPickupKm: state.booking.emptyPickupKm,
       vehicle: state.booking.vehicle,
-      seats: state.booking.vehicle === "toto_shared" ? state.booking.seats : 1,
+      passengers: pax,
+      seats: state.booking.vehicle === "toto_shared" ? Math.min(4, pax) : 1,
+      vehicleSeats: vehicleSeats,
       paymentMethod: state.booking.paymentMethod,
       fare: fare,
       otp: generateOtp(),
@@ -3041,6 +3726,7 @@
     });
     if (!ride) return;
 
+    stopNewRideAlert(true);
     ride.status = "accepted";
     ride.driverId = drv.id;
     ride.acceptedAt = Date.now();
@@ -3048,7 +3734,13 @@
     if (typeof drv.lat === "number" && typeof drv.lng === "number") {
       const actualEmptyKm = Math.round(haversineKm(drv.lat, drv.lng, ride.pickup.lat, ride.pickup.lng) * 10) / 10;
       ride.emptyPickupKm = actualEmptyKm;
-      ride.fare = computeFullFareBreakdown(ride.vehicle, ride.distanceKm, ride.seats, actualEmptyKm);
+      ride.fare = computeFullFareBreakdown(
+        ride.vehicle,
+        ride.distanceKm,
+        ride.seats,
+        actualEmptyKm,
+        ride.passengers || 1
+      );
     }
 
     persistAllLocal();
@@ -3074,7 +3766,7 @@
     ride.status = "in_progress";
     ride.startedAt = Date.now();
     $("dOtpInput").value = "";
-    state.driverNav.lastRouteFetchAt = 0; // Force Phase 2 route refresh immediately
+    state.driverNav.lastRouteFetchAt = 0;
     persistAllLocal();
     syncDocToCloud("ziptoto_rides", ride.id, ride);
     renderCurrentRole();
@@ -3195,40 +3887,41 @@
       }
     });
 
+    // Smart Passenger Count (1-6) Pill Selector
+    document.querySelectorAll(".pax-pill").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setPassengerCount(Number(btn.dataset.pax));
+      });
+    });
+
+    // Vehicle Cards (respecting capacity eligibility)
     document.querySelectorAll(".vehicle-card").forEach(function (card) {
       card.addEventListener("click", function () {
-        state.booking.vehicle = card.dataset.vehicle;
-        document.querySelectorAll(".vehicle-card").forEach(function (c) {
-          c.classList.toggle("active", c === card);
-        });
+        const vKey = card.dataset.vehicle;
+        if (!isVehicleEligibleForPax(vKey, state.booking.passengers)) return;
+        state.booking.vehicle = vKey;
+        state.booking.vehicleSeats = getVehicleSeatsForBooking(vKey, state.booking.passengers);
         if (!state.booking.manualPickupKm) {
           state.booking.emptyPickupKm = estimateNearestOnlineDriverKm();
-          if ($("emptyPickupSlider")) $("emptyPickupSlider").value = state.booking.emptyPickupKm;
+          
         }
         renderFareEngine();
       });
     });
 
+    // Shared Seat Stepper synced directly with passenger count (1-4)
     if ($("seatMinusBtn")) {
       $("seatMinusBtn").addEventListener("click", function () {
-        state.booking.seats = Math.max(1, state.booking.seats - 1);
-        renderFareEngine();
+        setPassengerCount(Math.max(1, state.booking.passengers - 1));
       });
     }
     if ($("seatPlusBtn")) {
       $("seatPlusBtn").addEventListener("click", function () {
-        state.booking.seats = Math.min(4, state.booking.seats + 1);
-        renderFareEngine();
+        setPassengerCount(Math.min(4, state.booking.passengers + 1));
       });
     }
 
-    if ($("emptyPickupSlider")) {
-      $("emptyPickupSlider").addEventListener("input", function (e) {
-        state.booking.manualPickupKm = true;
-        state.booking.emptyPickupKm = parseFloat(e.target.value) || 0;
-        renderFareEngine();
-      });
-    }
+
 
     if ($("payCashBtn")) {
       $("payCashBtn").addEventListener("click", function () {
@@ -3263,9 +3956,41 @@
 
     if ($("pNewRideBtn")) {
       $("pNewRideBtn").addEventListener("click", function () {
-        if ($("passengerActiveRideCard")) $("passengerActiveRideCard").classList.add("hidden");
+        const cancelled = state.rides.find(function (r) { return r.status === "cancelled_by_driver"; });
+        if (cancelled) state.dismissedCancelledRideId = cancelled.id;
+        renderPassengerView();
       });
     }
+
+    if ($("editPassengerProfileBtn")) {
+      $("editPassengerProfileBtn").addEventListener("click", function () {
+        state.editingPassengerProfile = true;
+        renderPassengerView();
+      });
+    }
+
+    if ($("savePassengerProfileBtn")) {
+      $("savePassengerProfileBtn").addEventListener("click", function () {
+        const name = ($("passengerNameInput").value || "").trim();
+        const phone = ($("passengerPhoneInput").value || "").trim();
+        if (!name || phone.length < 10) {
+          showToast(t("toastFillFields"));
+          return;
+        }
+        state.passenger.name = name;
+        state.passenger.phone = phone;
+        state.editingPassengerProfile = false;
+        persistAllLocal();
+        renderPassengerView();
+        showToast(t("toastProfileSaved"));
+      });
+    }
+
+    document.querySelectorAll("[data-p-qmsg]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sendQuickMessage("passenger", btn.dataset.pQmsg);
+      });
+    });
 
     if ($("sosWhatsappBtn")) $("sosWhatsappBtn").addEventListener("click", handleWhatsappSos);
   }
@@ -3286,14 +4011,24 @@
       });
     }
 
+    // Auto-select smart default seat capacity when driver chooses vehicle type
+    if ($("regDriverVehicleType") && $("regDriverSeats")) {
+      $("regDriverVehicleType").addEventListener("change", function (e) {
+        $("regDriverSeats").value = String(getDefaultSeatsForDriverType(e.target.value));
+      });
+    }
+
     if ($("driverRegForm")) {
       $("driverRegForm").addEventListener("submit", function (e) {
         e.preventDefault();
+        const vType = $("regDriverVehicleType").value;
+        const seatCap = Number($("regDriverSeats").value) || getDefaultSeatsForDriverType(vType);
         const newDrv = {
           id: generateId("drv"),
           name: $("regDriverName").value.trim(),
           phone: $("regDriverPhone").value.trim(),
-          vehicleType: $("regDriverVehicleType").value,
+          vehicleType: vType,
+          seatCapacity: seatCap,
           vehicleNo: $("regDriverVehicleNo").value.trim().toUpperCase(),
           approved: false,
           online: false,
@@ -3327,9 +4062,34 @@
           return;
         }
         drv.online = !drv.online;
+        if (drv.online) {
+          unlockDriverAudioAndNotifications();
+        } else {
+          stopNewRideAlert(true);
+        }
         persistAllLocal();
         syncDocToCloud("ziptoto_drivers", drv.id, drv);
         renderCurrentRole();
+      });
+    }
+
+    if ($("driverAlertToggleBtn")) {
+      $("driverAlertToggleBtn").addEventListener("click", function () {
+        state.alertEngine.enabled = !state.alertEngine.enabled;
+        localStorage.setItem(STORAGE_KEYS.DRIVER_ALERTS, String(state.alertEngine.enabled));
+        if (state.alertEngine.enabled) {
+          unlockDriverAudioAndNotifications();
+        } else {
+          stopNewRideAlert(true);
+        }
+        updateDriverAlertToggleUI();
+      });
+    }
+
+    if ($("driverMuteRingBtn")) {
+      $("driverMuteRingBtn").addEventListener("click", function () {
+        stopNewRideAlert(true);
+        showToast(t("toastAlertsMuted"));
       });
     }
 
@@ -3354,10 +4114,62 @@
       });
     }
 
+    // Driver Nav Satellite & Free Google Maps Embed Toggle
+    if ($("driverNavSatToggleBtn")) {
+      $("driverNavSatToggleBtn").addEventListener("click", toggleDriverNavSatellite);
+    }
+    if ($("driverGoogleEmbedToggleBtn")) {
+      $("driverGoogleEmbedToggleBtn").addEventListener("click", function () {
+        state.driverNav.viewMode =
+          state.driverNav.viewMode === "live" ? "google_embed" : "live";
+        state.driverNav.lastRouteFetchAt = 0;
+        renderDriverView();
+      });
+    }
+
+    if ($("driverToggleRechargeBtn")) {
+      $("driverToggleRechargeBtn").addEventListener("click", function () {
+        state.rechargePanelOpen = !state.rechargePanelOpen;
+        renderDriverView();
+      });
+    }
+
+    if ($("closeDriverRechargeBtn")) {
+      $("closeDriverRechargeBtn").addEventListener("click", function () {
+        state.rechargePanelOpen = false;
+        renderDriverView();
+      });
+    }
+
+    if ($("dCancelRideToggleBtn")) {
+      $("dCancelRideToggleBtn").addEventListener("click", function () {
+        if ($("dCancelReasonBox")) $("dCancelReasonBox").classList.toggle("hidden");
+      });
+    }
+
+    document.querySelectorAll("[data-cancel-reason]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        handleDriverCancelActiveRide(btn.dataset.cancelReason);
+      });
+    });
+
+    document.querySelectorAll("[data-d-qmsg]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sendQuickMessage("driver", btn.dataset.dQmsg);
+      });
+    });
+
     if ($("driverRequestsList")) {
       $("driverRequestsList").addEventListener("click", function (e) {
-        const btn = e.target.closest('[data-action="accept-ride"]');
-        if (btn) handleDriverAcceptRide(btn.dataset.id);
+        const acceptBtn = e.target.closest('[data-action="accept-ride"]');
+        if (acceptBtn) {
+          handleDriverAcceptRide(acceptBtn.dataset.id);
+          return;
+        }
+        const rejectBtn = e.target.closest('[data-action="reject-ride"]');
+        if (rejectBtn) {
+          handleDriverRejectSkipRide(rejectBtn.dataset.id);
+        }
       });
     }
 
@@ -3408,7 +4220,6 @@
       });
     }
 
-    // Periodic 5s refresh so auto-expand radius after 30s triggers smoothly without reload
     setInterval(function () {
       const hasPending = state.rides.some(function (r) { return r.status === "pending"; });
       if (hasPending) renderDriverView();
@@ -3568,6 +4379,9 @@
         f.auto.perKm = Number($("cfgAutoPerKm").value) || 0;
         f.car.base = Number($("cfgCarBase").value) || 0;
         f.car.perKm = Number($("cfgCarPerKm").value) || 0;
+        if (!f.car_6) f.car_6 = { base: 120, baseKm: 4, perKm: 18 };
+        if ($("cfgCar6Base")) f.car_6.base = Number($("cfgCar6Base").value) || 0;
+        if ($("cfgCar6PerKm")) f.car_6.perKm = Number($("cfgCar6PerKm").value) || 0;
 
         state.config.pickupFreeKm = Number($("cfgPickupFreeKm").value) || 0;
         state.config.pickupPerKm = Number($("cfgPickupPerKm").value) || 0;
@@ -3647,7 +4461,7 @@
       if ($("passengerNameInput")) $("passengerNameInput").value = state.passenger.name || "";
       if ($("passengerPhoneInput")) $("passengerPhoneInput").value = state.passenger.phone || "";
       state.booking.emptyPickupKm = estimateNearestOnlineDriverKm();
-      if ($("emptyPickupSlider")) $("emptyPickupSlider").value = state.booking.emptyPickupKm;
+      
       bindPassengerEvents();
       renderCurrentRole();
       initPassengerMap();

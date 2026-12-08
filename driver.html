@@ -35,6 +35,14 @@
   <!-- Main Driver Content -->
   <main class="app-main">
     <section id="viewDriver" class="role-view active">
+      <!-- Prominent Flashing New Ride Request Banner -->
+      <div id="driverNewRideBanner" class="new-ride-banner hidden" role="alert" aria-live="assertive">
+        <div class="new-ride-banner-left">
+          <div class="new-ride-banner-title" data-i18n="newRideAlertTitle">🔔 NEW RIDE REQUEST!</div>
+          <div id="driverNewRideBannerDetail" class="new-ride-banner-detail">—</div>
+        </div>
+        <button type="button" id="driverMuteRingBtn" class="btn btn-charcoal btn-xs" data-i18n="muteStopRingBtn">Mute / Stop Ring</button>
+      </div>
       <!-- Driver Account Selector & Registration -->
       <div class="card">
         <div class="card-header-row">
@@ -47,7 +55,7 @@
           <select id="driverSelect" class="input"></select>
         </div>
 
-        <!-- New Driver Registration Form -->
+        <!-- New Driver Registration Form (with Vehicle Seat Capacity 1/4/5/6) -->
         <form id="driverRegForm" class="sub-panel hidden">
           <h3 class="sub-title" data-i18n="registerDriverTitle">Register New Driver (30-Day Free Trial)</h3>
           <div class="row-2col">
@@ -60,7 +68,7 @@
               <input type="tel" id="regDriverPhone" class="input" maxlength="10" required data-i18n-placeholder="phonePlaceholder" placeholder="10-digit number" />
             </div>
           </div>
-          <div class="row-2col">
+          <div class="row-3col">
             <div class="field-group">
               <label for="regDriverVehicleType" class="field-label" data-i18n="vehicleTypeLabel">Vehicle Type</label>
               <select id="regDriverVehicleType" class="input">
@@ -68,6 +76,15 @@
                 <option value="bike" data-i18n="vBike">Bike</option>
                 <option value="auto" data-i18n="vAuto">Auto</option>
                 <option value="car" data-i18n="vCar">Car</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="regDriverSeats" class="field-label" data-i18n="seatCapacityLabel">Seat Capacity</label>
+              <select id="regDriverSeats" class="input">
+                <option value="1">1 Seat</option>
+                <option value="4">4 Seats</option>
+                <option value="5" selected>5 Seats</option>
+                <option value="6">6 Seats</option>
               </select>
             </div>
             <div class="field-group">
@@ -110,13 +127,17 @@
             </div>
             <span id="dPassBadge" class="trial-badge">₹0 Trial</span>
           </div>
-          <div class="driver-stats-grid">
+          <div class="driver-stats-grid stats-4col">
             <div class="stat-tile">
-              <span class="stat-label" data-i18n="driverEarningsLabel">Total Earnings</span>
-              <strong id="dEarningsVal">₹0</strong>
+              <span class="stat-label" data-i18n="todayEarningsLabel">Today's Earnings</span>
+              <strong id="dTodayEarningsVal" class="emerald-text">₹0</strong>
             </div>
             <div class="stat-tile">
-              <span class="stat-label" data-i18n="driverRidesCountLabel">Completed</span>
+              <span class="stat-label" data-i18n="todayTripsLabel">Today's Trips</span>
+              <strong id="dTodayTripsVal">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label" data-i18n="driverRidesCountLabel">All-Time Rides</span>
               <strong id="dCompletedCountVal">0</strong>
             </div>
             <div class="stat-tile">
@@ -125,30 +146,39 @@
             </div>
           </div>
           <div class="inline-actions mt-10">
+            <button type="button" id="driverAlertToggleBtn" class="btn btn-emerald btn-xs" data-i18n="soundAlertsOn">Sound &amp; Alerts: ON</button>
             <button type="button" id="driverUpdateGpsBtn" class="btn btn-outline btn-xs" data-i18n="updateDriverGps">Update My GPS</button>
+            <button type="button" id="driverToggleRechargeBtn" class="btn btn-outline btn-xs" data-i18n="passRechargeBtn">Pass &amp; Recharge</button>
             <button type="button" id="driverQrStickerBtn" class="btn btn-emerald btn-xs" data-i18n="downloadQrStickerBtn">Download Toto QR Sticker (PNG)</button>
           </div>
         </div>
       </div>
 
-      <!-- Driver Active Accepted Ride Card + Driver-Only Live Navigation Map (Activates ONLY on Accepted Ride!) -->
+      <!-- Driver Active Accepted Ride Card + Driver-Only Live Navigation Map + No-API-Key Free Google Maps Embed Toggle -->
       <div id="driverActiveRideCard" class="card active-ride-card hidden">
         <div class="card-header-row">
           <h2 class="card-title mb-0" data-i18n="driverCurrentRideTitle">Current Active Ride</h2>
           <span id="dRideStatusBadge" class="status-pill accepted">Accepted</span>
         </div>
 
-        <!-- Driver Live Navigation Map (Google Maps if Key Set, else Free Leaflet + OSRM Alternatives) -->
+        <div id="dRideCapacityPill" class="capacity-summary-pill mt-10">👥 1 Passenger • Toto Reserve (5 Seats)</div>
+
+        <!-- Driver Live Navigation Map (Live Arrow Nav <-> No-API-Key Free Google Maps Embed) -->
         <div id="driverNavMapWrap" class="driver-nav-wrap mt-10">
           <div class="driver-nav-header">
             <span id="driverNavPhaseBadge" class="status-pill accepted">Phase 1: To Pickup</span>
-            <span id="driverNavEngineBadge" class="muted-pill">OSRM Free Nav</span>
+            <div class="inline-actions">
+              <button type="button" id="driverNavSatToggleBtn" class="btn btn-outline btn-xs" data-i18n="satelliteViewBtn">Satellite</button>
+              <button type="button" id="driverGoogleEmbedToggleBtn" class="btn btn-charcoal btn-xs" data-i18n="googleEmbedFreeBtn">Google Map (Free View)</button>
+              <span id="driverNavEngineBadge" class="muted-pill">OSRM Free Nav</span>
+            </div>
           </div>
           <div id="driverNextTurnBanner" class="next-turn-banner">
             <span id="driverNextTurnIcon" class="turn-icon">↑</span>
             <span id="driverNextTurnText" data-i18n="calculatingRouteMsg">Calculating fastest route...</span>
           </div>
           <div id="driverNavMap" class="driver-nav-map" aria-label="Driver Live Navigation Map"></div>
+          <iframe id="driverGoogleEmbedFrame" class="driver-google-iframe hidden" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps Free View"></iframe>
         </div>
 
         <div class="ride-route-summary mt-10">
@@ -192,13 +222,37 @@
           </div>
         </div>
 
+        <!-- 1-Tap Quick Messages (Driver -> Passenger) -->
+        <div id="driverQuickMsgBox" class="quick-msg-box mt-10">
+          <div id="dLastQuickMsgBanner" class="quick-msg-banner hidden"></div>
+          <div class="quick-msg-label" data-i18n="quickMsgToPassTitle">1-Tap Quick Message to Passenger</div>
+          <div class="quick-msg-pills">
+            <button type="button" class="qmsg-pill" data-d-qmsg="qmDrvGate" data-i18n="qmDrvGate">I am at your gate</button>
+            <button type="button" class="qmsg-pill" data-d-qmsg="qmDrv3Min" data-i18n="qmDrv3Min">Reaching in 3 mins</button>
+            <button type="button" class="qmsg-pill" data-d-qmsg="qmCallMe" data-i18n="qmCallMe">Please call me</button>
+          </div>
+        </div>
+
+        <!-- Driver Cancel / Customer No-Show (Before OTP Start) -->
+        <div id="dCancelRideWrap" class="mt-10">
+          <button type="button" id="dCancelRideToggleBtn" class="btn btn-outline-danger btn-sm btn-block" data-i18n="driverCancelNoShowBtn">Cancel / Customer No-Show</button>
+          <div id="dCancelReasonBox" class="cancel-reason-picker hidden mt-10">
+            <div class="field-label" data-i18n="selectCancelReasonLabel">Select cancellation reason (1-tap):</div>
+            <div class="quick-msg-pills">
+              <button type="button" class="btn btn-outline-danger btn-xs" data-cancel-reason="reasonNoShow" data-i18n="reasonNoShow">Customer No-Show</button>
+              <button type="button" class="btn btn-outline-danger btn-xs" data-cancel-reason="reasonWrongLoc" data-i18n="reasonWrongLoc">Wrong Location</button>
+              <button type="button" class="btn btn-outline-danger btn-xs" data-cancel-reason="reasonVehicle" data-i18n="reasonVehicle">Vehicle Issue</button>
+            </div>
+          </div>
+        </div>
+
         <!-- Complete Ride Button -->
         <div id="dCompleteRideBox" class="mt-12 hidden">
           <button type="button" id="dCompleteRideBtn" class="btn btn-emerald btn-block btn-lg" data-i18n="completeRideBtn">Complete Ride &amp; Collect Fare</button>
         </div>
       </div>
 
-      <!-- Nearby-Only Incoming Ride Requests -->
+      <!-- Nearby-Only & Seat-Capacity-Matched Incoming Ride Requests -->
       <div class="card">
         <div class="card-header-row">
           <div>
@@ -210,9 +264,12 @@
         <div id="driverRequestsList" class="stack-list mt-10"></div>
       </div>
 
-      <!-- Pass / Wallet UPI Recharge Section -->
-      <div class="card">
-        <h2 class="card-title" data-i18n="rechargePassTitle">Recharge Daily / Weekly Pass or Wallet</h2>
+      <!-- Pass / Wallet UPI Recharge Section (Collapsed by Default During Free Trial) -->
+      <div id="driverRechargeCard" class="card hidden">
+        <div class="card-header-row">
+          <h2 class="card-title mb-0" data-i18n="rechargePassTitle">Recharge Daily / Weekly Pass or Wallet</h2>
+          <button type="button" id="closeDriverRechargeBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+        </div>
         <p class="helper-text" data-i18n="rechargeSubtitle">Pay Admin UPI ID and submit your 12-digit UTR / Transaction ID for 1-tap approval.</p>
 
         <div class="upi-box">

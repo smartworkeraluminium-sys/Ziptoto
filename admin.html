@@ -179,7 +179,7 @@
             </div>
 
             <div class="settings-section">
-              <div class="settings-heading" data-i18n="vTotoReserve">Toto Reserve (Full 1-5 Pax)</div>
+              <div class="settings-heading" data-i18n="vTotoReserve">Toto Reserve (5-Seater Full Toto)</div>
               <div class="row-3col">
                 <div class="field-group">
                   <label for="cfgTotoResBase" class="field-label">0-2 km (₹)</label>
@@ -197,7 +197,7 @@
             </div>
 
             <div class="settings-section">
-              <div class="settings-heading" data-i18n="vTotoShared">Toto Shared (Per Seat)</div>
+              <div class="settings-heading" data-i18n="vTotoShared">Toto Shared (Per Seat 1-4)</div>
               <div class="row-3col">
                 <div class="field-group">
                   <label for="cfgTotoShBase" class="field-label">0-3 km (₹)</label>
@@ -215,10 +215,10 @@
             </div>
 
             <div class="settings-section">
-              <div class="settings-heading" data-i18n="otherVehiclesHeading">Bike, Auto &amp; Car Fares</div>
+              <div class="settings-heading" data-i18n="otherVehiclesHeading">Bike, Auto, 4-Seater Car &amp; 6-Seater SUV Fares</div>
               <div class="row-2col">
                 <div class="field-group">
-                  <label for="cfgBikeBase" class="field-label">Bike 0-3 km (₹)</label>
+                  <label for="cfgBikeBase" class="field-label">Bike (1 Seat) 0-3 km (₹)</label>
                   <input type="number" id="cfgBikeBase" class="input" min="0" step="1" />
                 </div>
                 <div class="field-group">
@@ -228,7 +228,7 @@
               </div>
               <div class="row-2col">
                 <div class="field-group">
-                  <label for="cfgAutoBase" class="field-label">Auto 0-3 km (₹)</label>
+                  <label for="cfgAutoBase" class="field-label">Auto (4 Seats) 0-3 km (₹)</label>
                   <input type="number" id="cfgAutoBase" class="input" min="0" step="1" />
                 </div>
                 <div class="field-group">
@@ -238,12 +238,22 @@
               </div>
               <div class="row-2col">
                 <div class="field-group">
-                  <label for="cfgCarBase" class="field-label">Car 0-4 km (₹)</label>
+                  <label for="cfgCarBase" class="field-label">Car (4 Seats) 0-4 km (₹)</label>
                   <input type="number" id="cfgCarBase" class="input" min="0" step="1" />
                 </div>
                 <div class="field-group">
-                  <label for="cfgCarPerKm" class="field-label">Car &gt;4 km (₹/km)</label>
+                  <label for="cfgCarPerKm" class="field-label">Car (4 Seats) &gt;4 km (₹/km)</label>
                   <input type="number" id="cfgCarPerKm" class="input" min="0" step="1" />
+                </div>
+              </div>
+              <div class="row-2col">
+                <div class="field-group">
+                  <label for="cfgCar6Base" class="field-label">6-Seater SUV 0-4 km (₹)</label>
+                  <input type="number" id="cfgCar6Base" class="input" min="0" step="1" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgCar6PerKm" class="field-label">6-Seater SUV &gt;4 km (₹/km)</label>
+                  <input type="number" id="cfgCar6PerKm" class="input" min="0" step="1" />
                 </div>
               </div>
             </div>
@@ -321,7 +331,7 @@
           <div class="settings-section">
             <h3 class="sub-title" data-i18n="driverGoogleMapsTitle">Driver-Only Google Maps API Key (Optional)</h3>
             <p class="helper-text" data-i18n="driverGoogleMapsHint">
-              Loaded ONLY in driver.html AFTER a driver accepts a ride (never on index.html) to save quota. Leave blank to use free Leaflet + OSRM turn-by-turn navigation.
+              Loaded ONLY in driver.html AFTER a driver accepts a ride (never on index.html) to save quota. Leave blank to use free Leaflet + OSRM turn-by-turn navigation &amp; Free Google Maps Embed.
             </p>
             <div class="input-with-btn">
               <input type="text" id="cfgGoogleMapsKey" class="input" placeholder="AIzaSy... (Optional)" />
