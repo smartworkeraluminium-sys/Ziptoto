@@ -1659,3 +1659,192 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* v1.5: Secure Driver Login Gate & Basic KYC Verification */
+.auth-card {
+  max-width: 520px;
+  margin: 10px auto;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+}
+
+.auth-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  background-color: var(--charcoal);
+  color: #FFFFFF;
+}
+
+.kyc-upload-box {
+  margin-top: 10px;
+  padding: 11px 12px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.file-input {
+  height: auto;
+  padding: 7px 8px;
+  font-size: 12px;
+}
+
+.kyc-preview-thumb {
+  margin-top: 6px;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  display: block;
+}
+
+.kyc-pending-banner {
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background-color: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+  font-size: 12.5px;
+}
+
+.driver-avatar {
+  overflow: hidden;
+}
+
+.driver-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-kyc-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.admin-kyc-thumb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-kyc-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+}
+
+.kyc-zoom-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.kyc-zoom-img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* v1.6: Admin Editable Km Slab Sub-Heading */
+.vehicle-slab-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 8px 0 5px;
+}
+
+/* v1.7: Prominent Top PWA Install Banner */
+.pwa-install-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--emerald);
+  border-radius: var(--radius-lg);
+}
+
+.pwa-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.pwa-banner-text {
+  min-width: 0;
+}
+
+.pwa-banner-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.pwa-banner-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.pwa-guide-text {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--emerald);
+  margin-top: 4px;
+}
+
+.pwa-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}

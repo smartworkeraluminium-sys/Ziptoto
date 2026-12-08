@@ -8,7 +8,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css?v=17" />
 </head>
 <body data-app-role="admin">
   <!-- Top Sticky Header (Owner Office / Admin Portal Only) -->
@@ -182,16 +188,26 @@
               <div class="settings-heading" data-i18n="vTotoReserve">Toto Reserve (5-Seater Full Toto)</div>
               <div class="row-3col">
                 <div class="field-group">
-                  <label for="cfgTotoResBase" class="field-label">0-2 km (₹)</label>
+                  <label for="cfgTotoResBaseKm" class="field-label" data-i18n="baseKmLabel">Base km</label>
+                  <input type="number" id="cfgTotoResBaseKm" class="input" min="0.5" step="0.5" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgTotoResBase" class="field-label" data-i18n="baseFareLabel">Base ₹</label>
                   <input type="number" id="cfgTotoResBase" class="input" min="0" step="1" />
                 </div>
                 <div class="field-group">
-                  <label for="cfgTotoResMid" class="field-label">2-4 km (₹)</label>
-                  <input type="number" id="cfgTotoResMid" class="input" min="0" step="1" />
+                  <label for="cfgTotoResPerKm" class="field-label" data-i18n="extraPerKmLabel">Extra ₹/km</label>
+                  <input type="number" id="cfgTotoResPerKm" class="input" min="0" step="1" />
+                </div>
+              </div>
+              <div class="row-2col">
+                <div class="field-group">
+                  <label for="cfgTotoResMidKm" class="field-label" data-i18n="midKmLabel">Mid km</label>
+                  <input type="number" id="cfgTotoResMidKm" class="input" min="1" step="0.5" />
                 </div>
                 <div class="field-group">
-                  <label for="cfgTotoResPerKm" class="field-label">&gt;4 km (₹/km)</label>
-                  <input type="number" id="cfgTotoResPerKm" class="input" min="0" step="1" />
+                  <label for="cfgTotoResMid" class="field-label" data-i18n="midFareLabel">Mid ₹</label>
+                  <input type="number" id="cfgTotoResMid" class="input" min="0" step="1" />
                 </div>
               </div>
             </div>
@@ -200,59 +216,93 @@
               <div class="settings-heading" data-i18n="vTotoShared">Toto Shared (Per Seat 1-4)</div>
               <div class="row-3col">
                 <div class="field-group">
-                  <label for="cfgTotoShBase" class="field-label">0-3 km (₹)</label>
+                  <label for="cfgTotoShBaseKm" class="field-label" data-i18n="baseKmLabel">Base km</label>
+                  <input type="number" id="cfgTotoShBaseKm" class="input" min="0.5" step="0.5" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgTotoShBase" class="field-label" data-i18n="baseFareLabel">Base ₹</label>
                   <input type="number" id="cfgTotoShBase" class="input" min="0" step="1" />
                 </div>
                 <div class="field-group">
-                  <label for="cfgTotoShMid" class="field-label">3-5 km (₹)</label>
-                  <input type="number" id="cfgTotoShMid" class="input" min="0" step="1" />
+                  <label for="cfgTotoShPerKm" class="field-label" data-i18n="extraPerKmLabel">Extra ₹/km</label>
+                  <input type="number" id="cfgTotoShPerKm" class="input" min="0" step="1" />
+                </div>
+              </div>
+              <div class="row-2col">
+                <div class="field-group">
+                  <label for="cfgTotoShMidKm" class="field-label" data-i18n="midKmLabel">Mid km</label>
+                  <input type="number" id="cfgTotoShMidKm" class="input" min="1" step="0.5" />
                 </div>
                 <div class="field-group">
-                  <label for="cfgTotoShPerKm" class="field-label">&gt;5 km (₹/km)</label>
-                  <input type="number" id="cfgTotoShPerKm" class="input" min="0" step="1" />
+                  <label for="cfgTotoShMid" class="field-label" data-i18n="midFareLabel">Mid ₹</label>
+                  <input type="number" id="cfgTotoShMid" class="input" min="0" step="1" />
                 </div>
               </div>
             </div>
 
             <div class="settings-section">
               <div class="settings-heading" data-i18n="otherVehiclesHeading">Bike, Auto, 4-Seater Car &amp; 6-Seater SUV Fares</div>
-              <div class="row-2col">
+
+              <div class="vehicle-slab-label" data-i18n="optBike1">Bike (1-Seat)</div>
+              <div class="row-3col">
                 <div class="field-group">
-                  <label for="cfgBikeBase" class="field-label">Bike (1 Seat) 0-3 km (₹)</label>
+                  <label for="cfgBikeBaseKm" class="field-label" data-i18n="baseKmLabel">Base km</label>
+                  <input type="number" id="cfgBikeBaseKm" class="input" min="0.5" step="0.5" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgBikeBase" class="field-label" data-i18n="baseFareLabel">Base ₹</label>
                   <input type="number" id="cfgBikeBase" class="input" min="0" step="1" />
                 </div>
                 <div class="field-group">
-                  <label for="cfgBikePerKm" class="field-label">Bike &gt;3 km (₹/km)</label>
+                  <label for="cfgBikePerKm" class="field-label" data-i18n="extraPerKmLabel">Extra ₹/km</label>
                   <input type="number" id="cfgBikePerKm" class="input" min="0" step="1" />
                 </div>
               </div>
-              <div class="row-2col">
+
+              <div class="vehicle-slab-label" data-i18n="optAuto4">Auto (4-Seat)</div>
+              <div class="row-3col">
                 <div class="field-group">
-                  <label for="cfgAutoBase" class="field-label">Auto (4 Seats) 0-3 km (₹)</label>
+                  <label for="cfgAutoBaseKm" class="field-label" data-i18n="baseKmLabel">Base km</label>
+                  <input type="number" id="cfgAutoBaseKm" class="input" min="0.5" step="0.5" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgAutoBase" class="field-label" data-i18n="baseFareLabel">Base ₹</label>
                   <input type="number" id="cfgAutoBase" class="input" min="0" step="1" />
                 </div>
                 <div class="field-group">
-                  <label for="cfgAutoPerKm" class="field-label">Auto &gt;3 km (₹/km)</label>
+                  <label for="cfgAutoPerKm" class="field-label" data-i18n="extraPerKmLabel">Extra ₹/km</label>
                   <input type="number" id="cfgAutoPerKm" class="input" min="0" step="1" />
                 </div>
               </div>
-              <div class="row-2col">
+
+              <div class="vehicle-slab-label" data-i18n="optCar4">Car (4-Seat)</div>
+              <div class="row-3col">
                 <div class="field-group">
-                  <label for="cfgCarBase" class="field-label">Car (4 Seats) 0-4 km (₹)</label>
+                  <label for="cfgCarBaseKm" class="field-label" data-i18n="baseKmLabel">Base km</label>
+                  <input type="number" id="cfgCarBaseKm" class="input" min="0.5" step="0.5" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgCarBase" class="field-label" data-i18n="baseFareLabel">Base ₹</label>
                   <input type="number" id="cfgCarBase" class="input" min="0" step="1" />
                 </div>
                 <div class="field-group">
-                  <label for="cfgCarPerKm" class="field-label">Car (4 Seats) &gt;4 km (₹/km)</label>
+                  <label for="cfgCarPerKm" class="field-label" data-i18n="extraPerKmLabel">Extra ₹/km</label>
                   <input type="number" id="cfgCarPerKm" class="input" min="0" step="1" />
                 </div>
               </div>
-              <div class="row-2col">
+
+              <div class="vehicle-slab-label" data-i18n="optSuv6">SUV (6-Seat)</div>
+              <div class="row-3col">
                 <div class="field-group">
-                  <label for="cfgCar6Base" class="field-label">6-Seater SUV 0-4 km (₹)</label>
+                  <label for="cfgCar6BaseKm" class="field-label" data-i18n="baseKmLabel">Base km</label>
+                  <input type="number" id="cfgCar6BaseKm" class="input" min="0.5" step="0.5" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgCar6Base" class="field-label" data-i18n="baseFareLabel">Base ₹</label>
                   <input type="number" id="cfgCar6Base" class="input" min="0" step="1" />
                 </div>
                 <div class="field-group">
-                  <label for="cfgCar6PerKm" class="field-label">6-Seater SUV &gt;4 km (₹/km)</label>
+                  <label for="cfgCar6PerKm" class="field-label" data-i18n="extraPerKmLabel">Extra ₹/km</label>
                   <input type="number" id="cfgCar6PerKm" class="input" min="0" step="1" />
                 </div>
               </div>
@@ -376,11 +426,31 @@
     </div>
   </div>
 
+  <!-- KYC Photo Zoom Modal -->
+  <div id="kycZoomModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="kycZoomTitle">
+    <div class="modal-card">
+      <div class="card-header-row">
+        <h3 id="kycZoomTitle" class="card-title mb-0" data-i18n="kycZoomTitle">KYC Document Preview</h3>
+        <button type="button" id="closeKycZoomBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+      </div>
+      <div class="kyc-zoom-wrap mt-10">
+        <img id="kycZoomImg" class="kyc-zoom-img" alt="KYC Document" />
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=17"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js?v=17").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>

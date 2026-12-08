@@ -4,7 +4,15 @@
 (function () {
   "use strict";
 
-  const EMBEDDED_FIREBASE_CONFIG = null;
+  const EMBEDDED_FIREBASE_CONFIG = {
+    apiKey: "AIzaSyBYBRTvmuf3mHuP1kveMv104idLAhJys2-M",
+    authDomain: "nisha-creations.firebaseapp.com",
+    databaseURL: "https://nisha-creations-default-rtdb.firebaseio.com",
+    projectId: "nisha-creations",
+    storageBucket: "nisha-creations.firebasestorage.app",
+    messagingSenderId: "726716735582",
+    appId: "1:726716735582:web:a477dcd273501e5d7dd4cf"
+  };
 
   // ===================== 1. 3-LANGUAGE DICTIONARY (ALL DIGITS 0-9) =====================
   const I18N = {
@@ -275,6 +283,53 @@
       toastRideSkipped: "Ride skipped.",
       toastCancelledByDriver: "Ride cancelled ({reason}). You are free for new rides.",
       toastProfileSaved: "Profile saved! You won't need to re-type next time.",
+      driverLoginTab: "Driver Login",
+      driverRegisterTab: "New Captain + KYC",
+      driverLoginTitle: "Captain Sign In",
+      driverLoginHint: "Enter your registered 10-digit mobile number and 4-digit secret PIN.",
+      driverPinLabel: "4-Digit Secret PIN",
+      driverLoginBtn: "Login to Captain App",
+      demoDriverLoginHint: "Demo Captain Login: 9830011223 (Toto 5-Seat) or 9830077665 (SUV 6-Seat) • PIN: 1234",
+      createPinLabel: "Create 4-Digit Login PIN",
+      vehicleAndSeatsLabel: "Vehicle Type & Seats",
+      optToto5: "Toto (5-Seat)",
+      optBike1: "Bike (1-Seat)",
+      optAuto4: "Auto (4-Seat)",
+      optCar4: "Car (4-Seat)",
+      optSuv6: "SUV (6-Seat)",
+      homeStandLabel: "Home Stand / Area",
+      homeStandPlaceholder: "e.g. Amta Bus Stand",
+      basicKycHeading: "Basic KYC Verification",
+      kycSelfieLabel: "Driver Selfie / Profile Photo",
+      kycIdPhotoLabel: "ID / Driving License Photo",
+      kycIdNumberLabel: "ID Last 4 Digits / License No. (Optional)",
+      kycIdNumberPlaceholder: "e.g. WB12-202400123 or Last 4: 4821",
+      kycPendingTitle: "KYC Under Verification — Waiting for Office Approval",
+      kycPendingSub: "Your profile and ID are under review by Admin Office. Go Online and Ride Requests will unlock automatically once approved.",
+      logoutBtn: "Logout",
+      kycZoomTitle: "KYC Document Preview",
+      approveKycBtn: "Approve KYC",
+      rejectSuspendBtn: "Reject / Suspend",
+      viewSelfieBtn: "Selfie",
+      viewIdBtn: "ID / License",
+      toastLoginSuccess: "Welcome back, Captain!",
+      toastLoginFailed: "Invalid mobile number or 4-digit PIN.",
+      toastPhoneExists: "This mobile number is already registered. Please Login instead.",
+      toastLoggedOut: "Logged out safely.",
+      toastKycLocked: "KYC is under verification. Wait for Admin Office approval.",
+      toastPhotoReady: "Photo compressed & ready for KYC.",
+      baseKmLabel: "Base km",
+      baseFareLabel: "Base ₹",
+      midKmLabel: "Mid km",
+      midFareLabel: "Mid ₹",
+      extraPerKmLabel: "Extra ₹/km",
+      installCustomerTitle: "Install ZipToto App",
+      installCustomerSub: "1-tap home screen booking & faster village rides",
+      installDriverTitle: "Install Captain App",
+      installDriverSub: "Instant ride alerts, live GPS & 1-tap home screen access",
+      installNowBtn: "Install Now",
+      installManualGuide: "Tap Browser Menu (⋮) → Add to Home Screen / Install App",
+      toastAppInstalled: "ZipToto App installed on your home screen!",
       syncLocal: "Local Demo",
       syncCloud: "Firebase Live"
     },
@@ -545,6 +600,53 @@
       toastRideSkipped: "রাইড স্কিপ করা হয়েছে।",
       toastCancelledByDriver: "রাইড বাতিল ({reason})। আপনি নতুন রাইডের জন্য ফ্রি।",
       toastProfileSaved: "প্রোফাইল সেভ হয়েছে! পরের বার আর লিখতে হবে না।",
+      driverLoginTab: "ড্রাইভার লগইন",
+      driverRegisterTab: "নতুন ক্যাপ্টেন + KYC",
+      driverLoginTitle: "ক্যাপ্টেন সাইন ইন",
+      driverLoginHint: "আপনার রেজিস্টার্ড 10 সংখ্যার মোবাইল নম্বর ও 4 সংখ্যার গোপন PIN দিন।",
+      driverPinLabel: "4-সংখ্যার গোপন PIN",
+      driverLoginBtn: "ক্যাপ্টেন অ্যাপে লগইন করুন",
+      demoDriverLoginHint: "ডেমো ক্যাপ্টেন লগইন: 9830011223 (টোটো 5-সিট) বা 9830077665 (SUV 6-সিট) • PIN: 1234",
+      createPinLabel: "4-সংখ্যার লগইন PIN তৈরি করুন",
+      vehicleAndSeatsLabel: "গাড়ির ধরন ও সিট",
+      optToto5: "টোটো (5-সিট)",
+      optBike1: "বাইক (1-সিট)",
+      optAuto4: "অটো (4-সিট)",
+      optCar4: "কার (4-সিট)",
+      optSuv6: "SUV (6-সিট)",
+      homeStandLabel: "হোম স্ট্যান্ড / এলাকা",
+      homeStandPlaceholder: "যেমন: আমতা বাস স্ট্যান্ড",
+      basicKycHeading: "বেসিক KYC ভেরিফিকেশন",
+      kycSelfieLabel: "ড্রাইভারের সেলফি / প্রোফাইল ছবি",
+      kycIdPhotoLabel: "ID / ড্রাইভিং লাইসেন্স ছবি",
+      kycIdNumberLabel: "ID শেষ 4 সংখ্যা / লাইসেন্স নং (ঐচ্ছিক)",
+      kycIdNumberPlaceholder: "যেমন: WB12-202400123 বা শেষ 4: 4821",
+      kycPendingTitle: "KYC ভেরিফিকেশন চলছে — অফিস অ্যাপ্রুভালের অপেক্ষায়",
+      kycPendingSub: "অ্যাডমিন অফিস আপনার প্রোফাইল ও ID যাচাই করছে। অ্যাপ্রুভ হলেই অনলাইন ও রাইড রিকোয়েস্ট চালু হবে।",
+      logoutBtn: "লগআউট",
+      kycZoomTitle: "KYC ডকুমেন্ট প্রিভিউ",
+      approveKycBtn: "KYC অ্যাপ্রুভ করুন",
+      rejectSuspendBtn: "রিজেক্ট / সাসপেন্ড",
+      viewSelfieBtn: "সেলফি",
+      viewIdBtn: "ID / লাইসেন্স",
+      toastLoginSuccess: "স্বাগতম, ক্যাপ্টেন!",
+      toastLoginFailed: "ভুল মোবাইল নম্বর বা 4-সংখ্যার PIN।",
+      toastPhoneExists: "এই মোবাইল নম্বর ইতিমধ্যে রেজিস্টার্ড। লগইন করুন।",
+      toastLoggedOut: "সফলভাবে লগআউট হয়েছে।",
+      toastKycLocked: "KYC যাচাই চলছে। অ্যাডমিন অফিসের অ্যাপ্রুভালের জন্য অপেক্ষা করুন।",
+      toastPhotoReady: "KYC ছবি কমপ্রেস ও প্রস্তুত হয়েছে।",
+      baseKmLabel: "বেস km",
+      baseFareLabel: "বেস ₹",
+      midKmLabel: "মিড km",
+      midFareLabel: "মিড ₹",
+      extraPerKmLabel: "অতিরিক্ত ₹/km",
+      installCustomerTitle: "ZipToto অ্যাপ ইনস্টল করুন",
+      installCustomerSub: "হোম স্ক্রিন থেকে 1-ট্যাপ বুকিং ও দ্রুত লোকাল রাইড",
+      installDriverTitle: "ক্যাপ্টেন অ্যাপ ইনস্টল করুন",
+      installDriverSub: "তাৎক্ষণিক রাইড অ্যালার্ট, লাইভ GPS ও 1-ট্যাপ অ্যাক্সেস",
+      installNowBtn: "ইনস্টল করুন",
+      installManualGuide: "ব্রাউজার মেনু (⋮) → Add to Home Screen / Install App ট্যাপ করুন",
+      toastAppInstalled: "ZipToto অ্যাপ হোম স্ক্রিনে ইনস্টল হয়েছে!",
       syncLocal: "লোকাল ডেমো",
       syncCloud: "Firebase লাইভ"
     },
@@ -815,6 +917,53 @@
       toastRideSkipped: "राइड स्किप की गई।",
       toastCancelledByDriver: "राइड रद्द ({reason})। अब आप नई राइड ले सकते हैं।",
       toastProfileSaved: "प्रोफ़ाइल सेव हो गई! अगली बार फिर से नहीं लिखना पड़ेगा।",
+      driverLoginTab: "ड्राइवर लॉगिन",
+      driverRegisterTab: "नया कैप्टन + KYC",
+      driverLoginTitle: "कैप्टन साइन इन",
+      driverLoginHint: "अपना रजिस्टर्ड 10 अंकों का मोबाइल नंबर और 4 अंकों का गुप्त PIN दर्ज करें।",
+      driverPinLabel: "4-अंक का गुप्त PIN",
+      driverLoginBtn: "कैप्टन ऐप में लॉगिन करें",
+      demoDriverLoginHint: "डेमो कैप्टन लॉगिन: 9830011223 (टोटो 5-सीट) या 9830077665 (SUV 6-सीट) • PIN: 1234",
+      createPinLabel: "4-अंक का लॉगिन PIN बनाएं",
+      vehicleAndSeatsLabel: "वाहन का प्रकार व सीटें",
+      optToto5: "टोटो (5-सीट)",
+      optBike1: "बाइक (1-सीट)",
+      optAuto4: "ऑटो (4-सीट)",
+      optCar4: "कार (4-सीट)",
+      optSuv6: "SUV (6-सीट)",
+      homeStandLabel: "होम स्टैंड / क्षेत्र",
+      homeStandPlaceholder: "जैसे: अमटा बस स्टैंड",
+      basicKycHeading: "बेसिक KYC वेरिफिकेशन",
+      kycSelfieLabel: "ड्राइवर सेल्फी / प्रोफ़ाइल फ़ोटो",
+      kycIdPhotoLabel: "ID / ड्राइविंग लाइसेंस फ़ोटो",
+      kycIdNumberLabel: "ID के अंतिम 4 अंक / लाइसेंस नं (वैकल्पिक)",
+      kycIdNumberPlaceholder: "जैसे: WB12-202400123 या अंतिम 4: 4821",
+      kycPendingTitle: "KYC वेरिफिकेशन जारी — ऑफिस अप्रूवल की प्रतीक्षा",
+      kycPendingSub: "एडमिन ऑफिस आपकी प्रोफ़ाइल व ID जांच रहा है। अप्रूव होते ही ऑनलाइन व राइड रिक्वेस्ट खुल जाएंगे।",
+      logoutBtn: "लॉगआउट",
+      kycZoomTitle: "KYC दस्तावेज़ प्रीव्यू",
+      approveKycBtn: "KYC अप्रूव करें",
+      rejectSuspendBtn: "रिजेक्ट / सस्पेंड",
+      viewSelfieBtn: "सेल्फी",
+      viewIdBtn: "ID / लाइसेंस",
+      toastLoginSuccess: "स्वागत है, कैप्टन!",
+      toastLoginFailed: "गलत मोबाइल नंबर या 4-अंक का PIN।",
+      toastPhoneExists: "यह मोबाइल नंबर पहले से रजिस्टर्ड है। कृपया लॉगिन करें।",
+      toastLoggedOut: "सफलतापूर्वक लॉगआउट हो गए।",
+      toastKycLocked: "KYC वेरिफिकेशन लंबित है। एडमिन ऑफिस के अप्रूवल की प्रतीक्षा करें।",
+      toastPhotoReady: "KYC फ़ोटो कंप्रेस होकर तैयार है।",
+      baseKmLabel: "बेस km",
+      baseFareLabel: "बेस ₹",
+      midKmLabel: "मिड km",
+      midFareLabel: "मिड ₹",
+      extraPerKmLabel: "अतिरिक्त ₹/km",
+      installCustomerTitle: "ZipToto ऐप इंस्टॉल करें",
+      installCustomerSub: "होम स्क्रीन से 1-टैप बुकिंग और तेज़ लोकल राइड्स",
+      installDriverTitle: "कैप्टन ऐप इंस्टॉल करें",
+      installDriverSub: "तुरंत राइड अलर्ट, लाइव GPS और 1-टैप होम स्क्रीन एक्सेस",
+      installNowBtn: "इंस्टॉल करें",
+      installManualGuide: "ब्राउज़र मेन्यू (⋮) → Add to Home Screen / Install App टैप करें",
+      toastAppInstalled: "ZipToto ऐप होम स्क्रीन पर इंस्टॉल हो गया!",
       syncLocal: "लोकल डेमो",
       syncCloud: "Firebase लाइव"
     }
@@ -829,7 +978,7 @@
     RECHARGES: "ziptoto_recharges_v1",
     LOCAL_STOPS: "ziptoto_local_stops_v1",
     PASSENGER: "ziptoto_passenger_v1",
-    ACTIVE_DRIVER: "ziptoto_active_driver_v1",
+    LOGGED_DRIVER_ID: "ziptoto_logged_driver_id",
     FIREBASE_CFG: "ziptoto_firebase_cfg_v1",
     DRIVER_ALERTS: "ziptoto_driver_alerts_v1",
     SKIPPED_RIDES: "ziptoto_skipped_rides_v1"
@@ -899,6 +1048,12 @@
         vehicleType: "toto",
         seatCapacity: 5,
         vehicleNo: "WB-12-TT-2041",
+        pin: "1234",
+        stand: "Amta Bus Stand",
+        kycStatus: "approved",
+        idNumber: "WB12-4021",
+        selfieDataUrl: "",
+        idPhotoDataUrl: "",
         approved: true,
         online: true,
         lat: 22.5785,
@@ -918,6 +1073,12 @@
         vehicleType: "auto",
         seatCapacity: 4,
         vehicleNo: "WB-12-AU-8812",
+        pin: "1234",
+        stand: "Amta Main Bazaar",
+        kycStatus: "approved",
+        idNumber: "WB12-8812",
+        selfieDataUrl: "",
+        idPhotoDataUrl: "",
         approved: true,
         online: false,
         lat: 22.5712,
@@ -937,6 +1098,12 @@
         vehicleType: "car",
         seatCapacity: 6,
         vehicleNo: "WB-12-SUV-6090",
+        pin: "1234",
+        stand: "Amta Railway Station",
+        kycStatus: "approved",
+        idNumber: "WB12-6090",
+        selfieDataUrl: "",
+        idPhotoDataUrl: "",
         approved: true,
         online: true,
         lat: 22.5798,
@@ -974,7 +1141,10 @@
     rides: loadJSON(STORAGE_KEYS.RIDES, []),
     recharges: loadJSON(STORAGE_KEYS.RECHARGES, []),
     localStops: loadJSON(STORAGE_KEYS.LOCAL_STOPS, null) || getSeedLocalStops(),
-    activeDriverId: localStorage.getItem(STORAGE_KEYS.ACTIVE_DRIVER) || "drv_1",
+    loggedDriverId: localStorage.getItem(STORAGE_KEYS.LOGGED_DRIVER_ID) || "",
+    driverAuthTab: "login",
+    pendingKycSelfie: "",
+    pendingKycIdPhoto: "",
     passenger: loadJSON(STORAGE_KEYS.PASSENGER, { name: "", phone: "" }),
     editingPassengerProfile: false,
     dismissedCancelledRideId: null,
@@ -1264,6 +1434,52 @@
     el.classList.remove("hidden");
   }
 
+  function compressImageFileToJpeg(file, maxWidth, quality) {
+    return new Promise(function (resolve) {
+      if (!file) {
+        resolve("");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          try {
+            resolve(canvas.toDataURL("image/jpeg", quality || 0.68));
+          } catch (_) {
+            resolve("");
+          }
+        };
+        img.onerror = function () { resolve(""); };
+        img.src = ev.target.result;
+      };
+      reader.onerror = function () { resolve(""); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderAvatarWithSelfie(el, drv) {
+    if (!el || !drv) return;
+    if (drv.selfieDataUrl) {
+      el.innerHTML = '<img src="' + drv.selfieDataUrl + '" alt="' + escapeHtml(drv.name || "Driver") + '" />';
+    } else {
+      el.textContent = (drv.name || "D").charAt(0).toUpperCase();
+    }
+  }
+
   function formatDurationHMS(ms) {
     const totalSec = Math.max(0, Math.floor(ms / 1000));
     const hrs = String(Math.floor(totalSec / 3600)).padStart(2, "0");
@@ -1496,7 +1712,8 @@
     saveJSON(STORAGE_KEYS.RECHARGES, state.recharges);
     saveJSON(STORAGE_KEYS.LOCAL_STOPS, state.localStops);
     saveJSON(STORAGE_KEYS.PASSENGER, state.passenger);
-    localStorage.setItem(STORAGE_KEYS.ACTIVE_DRIVER, state.activeDriverId);
+    if (state.loggedDriverId) localStorage.setItem(STORAGE_KEYS.LOGGED_DRIVER_ID, state.loggedDriverId);
+    else localStorage.removeItem(STORAGE_KEYS.LOGGED_DRIVER_ID);
   }
 
   function syncDocToCloud(collectionName, docId, data) {
@@ -3190,7 +3407,7 @@
           if (drv) {
             if ($("pAssignedDriverBox")) $("pAssignedDriverBox").classList.remove("hidden");
             if ($("pWaitingDriverNotice")) $("pWaitingDriverNotice").classList.add("hidden");
-            if ($("pDriverAvatar")) $("pDriverAvatar").textContent = (drv.name || "D").charAt(0).toUpperCase();
+            if ($("pDriverAvatar")) renderAvatarWithSelfie($("pDriverAvatar"), drv);
             if ($("pDriverName")) $("pDriverName").textContent = drv.name;
             if ($("pDriverVehicle")) {
               $("pDriverVehicle").textContent =
@@ -3259,44 +3476,56 @@
   }
 
   function getActiveDriver() {
-    let drv = state.drivers.find(function (d) { return d.id === state.activeDriverId; });
-    if (!drv && state.drivers.length) {
-      drv = state.drivers[0];
-      state.activeDriverId = drv.id;
-    }
-    return drv || null;
+    if (!state.loggedDriverId) return null;
+    return state.drivers.find(function (d) { return d.id === state.loggedDriverId; }) || null;
   }
 
   function renderDriverView() {
-    const sel = $("driverSelect");
-    if (!sel) return;
-    sel.innerHTML = state.drivers
-      .map(function (d) {
-        return (
-          '<option value="' + escapeHtml(d.id) + '"' + (d.id === state.activeDriverId ? " selected" : "") + ">" +
-          escapeHtml(d.name) + " • " + getDriverSeatCapacity(d) + "-Seater (" + escapeHtml(d.vehicleNo) + ")</option>"
-        );
-      })
-      .join("");
-
+    const authCard = $("driverAuthCard");
+    const workspace = $("driverWorkspace");
     const drv = getActiveDriver();
+
+    if (authCard && workspace) {
+      const loggedIn = Boolean(drv);
+      authCard.classList.toggle("hidden", loggedIn);
+      workspace.classList.toggle("hidden", !loggedIn);
+
+      if (!loggedIn) {
+        if ($("authTabLogin")) $("authTabLogin").classList.toggle("active", state.driverAuthTab === "login");
+        if ($("authTabRegister")) $("authTabRegister").classList.toggle("active", state.driverAuthTab === "register");
+        if ($("driverLoginForm")) $("driverLoginForm").classList.toggle("hidden", state.driverAuthTab !== "login");
+        if ($("driverRegForm")) $("driverRegForm").classList.toggle("hidden", state.driverAuthTab !== "register");
+        stopNewRideAlert(true);
+        syncDriverLiveGpsSession();
+        return;
+      }
+    }
     if (!drv) return;
 
     const drvSeats = getDriverSeatCapacity(drv);
+    if ($("dProfileAvatar")) renderAvatarWithSelfie($("dProfileAvatar"), drv);
     if ($("dProfileName")) $("dProfileName").textContent = drv.name;
     if ($("dProfileMeta")) {
       $("dProfileMeta").textContent =
-        getVehicleDisplayLabel(drv.vehicleType, drvSeats) + " (" + drvSeats + " Seats) • " + drv.vehicleNo + " • " + drv.phone;
+        getVehicleDisplayLabel(drv.vehicleType, drvSeats) + " (" + drvSeats + " Seats) • " + drv.vehicleNo +
+        (drv.stand ? " • " + drv.stand : "");
+    }
+
+    const isKycApproved = Boolean(drv.approved);
+    if ($("driverKycPendingBanner")) {
+      $("driverKycPendingBanner").classList.toggle("hidden", isKycApproved);
     }
 
     const appBadge = $("dApprovalBadge");
     if (appBadge) {
-      appBadge.className = "status-pill " + (drv.approved ? "approved" : "pending");
-      appBadge.textContent = drv.approved ? t("statusApproved") : t("statusPendingApproval");
+      appBadge.className = "status-pill " + (isKycApproved ? "approved" : (drv.kycStatus === "rejected" ? "rejected" : "pending"));
+      appBadge.textContent = isKycApproved ? t("statusApproved") : (drv.kycStatus === "rejected" ? t("statusRejected") : t("statusPendingApproval"));
     }
 
     const toggleBtn = $("driverOnlineToggleBtn");
     if (toggleBtn) {
+      toggleBtn.disabled = !isKycApproved;
+      if (!isKycApproved) drv.online = false;
       toggleBtn.textContent = drv.online ? t("goOffline") : t("goOnline");
       toggleBtn.className = "btn btn-sm " + (drv.online ? "btn-emerald" : "btn-charcoal");
     }
@@ -3546,19 +3775,33 @@
         .map(function (d) {
           const access = getDriverAccessState(d);
           const dSeats = getDriverSeatCapacity(d);
+          const statusCls = d.approved ? "approved" : (d.kycStatus === "rejected" ? "rejected" : "pending");
+          const statusTxt = d.approved ? t("statusApproved") : (d.kycStatus === "rejected" ? t("statusRejected") : t("statusPendingApproval"));
+          const thumbsHtml =
+            (d.selfieDataUrl || d.idPhotoDataUrl)
+              ? '<div class="admin-kyc-thumbs">' +
+                (d.selfieDataUrl
+                  ? '<button type="button" class="admin-kyc-thumb-btn" data-action="zoom-kyc" data-id="' + escapeHtml(d.id) + '" data-kind="selfie"><img class="admin-kyc-thumb" src="' + d.selfieDataUrl + '" alt="Selfie" /><span>' + escapeHtml(t("viewSelfieBtn")) + "</span></button>"
+                  : "") +
+                (d.idPhotoDataUrl
+                  ? '<button type="button" class="admin-kyc-thumb-btn" data-action="zoom-kyc" data-id="' + escapeHtml(d.id) + '" data-kind="id"><img class="admin-kyc-thumb" src="' + d.idPhotoDataUrl + '" alt="ID" /><span>' + escapeHtml(t("viewIdBtn")) + "</span></button>"
+                  : "") +
+                "</div>"
+              : "";
           return (
             '<div class="list-item">' +
             '<div class="list-item-top">' +
             '<div><div class="list-item-title">' + escapeHtml(d.name) + " (" + escapeHtml(d.vehicleNo) + ")</div>" +
             '<div class="list-item-sub">' + escapeHtml(getVehicleDisplayLabel(d.vehicleType, dSeats)) + " • <strong>" + dSeats + " Seats</strong> • " + escapeHtml(d.phone) + "</div>" +
-            '<div class="list-item-sub">' + escapeHtml(access.headline) + " • Earnings: ₹" + (d.earnings || 0) + " • Wallet: ₹" + (d.walletBalance || 0) + "</div></div>" +
-            '<span class="status-pill ' + (d.approved ? "approved" : "pending") + '">' +
-            escapeHtml(d.approved ? t("statusApproved") : t("statusPendingApproval")) + "</span>" +
+            '<div class="list-item-sub">' + (d.stand ? "Stand: <strong>" + escapeHtml(d.stand) + "</strong> • " : "") + (d.idNumber ? "ID/DL: <strong>" + escapeHtml(d.idNumber) + "</strong>" : "ID: —") + "</div>" +
+            '<div class="list-item-sub">' + escapeHtml(access.headline) + " • Earnings: ₹" + (d.earnings || 0) + " • Wallet: ₹" + (d.walletBalance || 0) + "</div>" +
+            thumbsHtml + "</div>" +
+            '<span class="status-pill ' + statusCls + '">' + escapeHtml(statusTxt) + "</span>" +
             "</div>" +
             '<div class="list-item-actions">' +
             (!d.approved
-              ? '<button type="button" class="btn btn-emerald btn-xs" data-action="approve-driver" data-id="' + escapeHtml(d.id) + '">' + escapeHtml(t("approveBtn")) + "</button>"
-              : '<button type="button" class="btn btn-outline btn-xs" data-action="suspend-driver" data-id="' + escapeHtml(d.id) + '">Suspend</button>') +
+              ? '<button type="button" class="btn btn-emerald btn-xs" data-action="approve-driver" data-id="' + escapeHtml(d.id) + '">' + escapeHtml(t("approveKycBtn")) + "</button>"
+              : '<button type="button" class="btn btn-outline-danger btn-xs" data-action="suspend-driver" data-id="' + escapeHtml(d.id) + '">' + escapeHtml(t("rejectSuspendBtn")) + "</button>") +
             '<button type="button" class="btn btn-outline btn-xs" data-action="grant-day-pass" data-id="' + escapeHtml(d.id) + '">+1 Day Pass</button>' +
             "</div></div>"
           );
@@ -3625,18 +3868,31 @@
     const c6 = f.car_6 || { base: 120, baseKm: 4, perKm: 18 };
     if ($("cfgDispatchRadiusKm")) $("cfgDispatchRadiusKm").value = state.config.dispatchRadiusKm || 3;
     if ($("cfgDispatchAutoExpand")) $("cfgDispatchAutoExpand").value = String(Boolean(state.config.dispatchAutoExpand));
+    if ($("cfgTotoResBaseKm")) $("cfgTotoResBaseKm").value = f.toto_reserve.baseKm;
     $("cfgTotoResBase").value = f.toto_reserve.base;
+    if ($("cfgTotoResMidKm")) $("cfgTotoResMidKm").value = f.toto_reserve.midKm;
     $("cfgTotoResMid").value = f.toto_reserve.mid;
     $("cfgTotoResPerKm").value = f.toto_reserve.perKm;
+
+    if ($("cfgTotoShBaseKm")) $("cfgTotoShBaseKm").value = f.toto_shared.baseKm;
     $("cfgTotoShBase").value = f.toto_shared.base;
+    if ($("cfgTotoShMidKm")) $("cfgTotoShMidKm").value = f.toto_shared.midKm;
     $("cfgTotoShMid").value = f.toto_shared.mid;
     $("cfgTotoShPerKm").value = f.toto_shared.perKm;
+
+    if ($("cfgBikeBaseKm")) $("cfgBikeBaseKm").value = f.bike.baseKm;
     $("cfgBikeBase").value = f.bike.base;
     $("cfgBikePerKm").value = f.bike.perKm;
+
+    if ($("cfgAutoBaseKm")) $("cfgAutoBaseKm").value = f.auto.baseKm;
     $("cfgAutoBase").value = f.auto.base;
     $("cfgAutoPerKm").value = f.auto.perKm;
+
+    if ($("cfgCarBaseKm")) $("cfgCarBaseKm").value = f.car.baseKm;
     $("cfgCarBase").value = f.car.base;
     $("cfgCarPerKm").value = f.car.perKm;
+
+    if ($("cfgCar6BaseKm")) $("cfgCar6BaseKm").value = c6.baseKm;
     if ($("cfgCar6Base")) $("cfgCar6Base").value = c6.base;
     if ($("cfgCar6PerKm")) $("cfgCar6PerKm").value = c6.perKm;
     $("cfgPickupFreeKm").value = state.config.pickupFreeKm;
@@ -3694,15 +3950,45 @@
     ctx.lineWidth = 10;
     ctx.strokeRect(20, 20, W - 40, H - 40);
 
+    function drawRoundedRectPath(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.lineTo(x + w - r, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r);
+      c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r);
+      c.quadraticCurveTo(x, y, x + r, y);
+      c.closePath();
+    }
+
+    // Top Header Band with Branded Green ZT Rounded-Square Logo
     ctx.fillStyle = "#059669";
     ctx.fillRect(25, 25, W - 50, 155);
+
+    // Rounded White-Bordered Emerald ZT Logo Box beside ZipToto Header
+    drawRoundedRectPath(ctx, 215, 52, 86, 86, 18);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    drawRoundedRectPath(ctx, 221, 58, 74, 74, 14);
+    ctx.fillStyle = "#059669";
+    ctx.fill();
     ctx.fillStyle = "#FFFFFF";
     ctx.textAlign = "center";
+    ctx.font = '700 36px Inter, Arial, sans-serif';
+    ctx.fillText("ZT", 258, 108);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.textAlign = "left";
     ctx.font = '700 66px Inter, "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif';
-    ctx.fillText("ZipToto", W / 2, 108);
-    ctx.font = '600 25px Inter, "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif';
+    ctx.fillText("ZipToto", 322, 112);
+
+    ctx.textAlign = "center";
+    ctx.font = '600 24px Inter, "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif';
     ctx.fillStyle = "#ECFDF5";
-    ctx.fillText(t("brandSubtitle"), W / 2, 152);
+    ctx.fillText(t("brandSubtitle"), W / 2, 162);
 
     ctx.fillStyle = "#111827";
     ctx.font = '700 38px "Noto Sans Bengali", "Noto Sans Devanagari", Inter, sans-serif';
@@ -3719,7 +4005,8 @@
 
     if (typeof window.qrcode === "function") {
       try {
-        const qr = window.qrcode(0, "M");
+        // High error-correction ("H" = 30%) so centered ZT badge scans 100% reliably
+        const qr = window.qrcode(0, "H");
         qr.addData(customerUrl);
         qr.make();
         const count = qr.getModuleCount();
@@ -3732,6 +4019,21 @@
             }
           }
         }
+
+        // Centered Crisp Green ZT Badge over QR Code with Clean White Border
+        const badgeSize = 96;
+        const bx = qrX + (qrBoxSize - badgeSize) / 2;
+        const by = qrY + (qrBoxSize - badgeSize) / 2;
+        drawRoundedRectPath(ctx, bx - 10, by - 10, badgeSize + 20, badgeSize + 20, 22);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+        drawRoundedRectPath(ctx, bx, by, badgeSize, badgeSize, 18);
+        ctx.fillStyle = "#059669";
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.textAlign = "center";
+        ctx.font = '700 44px Inter, Arial, sans-serif';
+        ctx.fillText("ZT", bx + badgeSize / 2, by + 63);
       } catch (_) {
         drawQrFallback(ctx, qrX, qrY, qrBoxSize, customerUrl);
       }
@@ -3765,6 +4067,67 @@
     ctx.fillText("QR Ready Online", x + size / 2, y + size / 2 - 14);
     ctx.font = "400 18px Inter, sans-serif";
     ctx.fillText(url.slice(0, 42), x + size / 2, y + size / 2 + 22);
+  }
+
+  // ===================== 13B. DUAL PWA INSTALL BANNER CONTROLLER =====================
+  let deferredInstallPrompt = null;
+
+  function isRunningStandalone() {
+    return (
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function initPwaInstallBanner() {
+    const banner = $("pwaInstallBanner");
+    if (!banner) return;
+    if (isRunningStandalone() || sessionStorage.getItem("ziptoto_install_dismissed") === "1") {
+      banner.classList.add("hidden");
+      return;
+    }
+
+    // Show automatically on first open when not in standalone mode
+    banner.classList.remove("hidden");
+
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (sessionStorage.getItem("ziptoto_install_dismissed") !== "1") {
+        banner.classList.remove("hidden");
+      }
+    });
+
+    window.addEventListener("appinstalled", function () {
+      deferredInstallPrompt = null;
+      banner.classList.add("hidden");
+      showToast(t("toastAppInstalled"));
+    });
+
+    if ($("pwaInstallNowBtn")) {
+      $("pwaInstallNowBtn").addEventListener("click", async function () {
+        if (deferredInstallPrompt) {
+          try {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            if (choice && choice.outcome === "accepted") {
+              banner.classList.add("hidden");
+            }
+          } catch (_) {}
+        } else {
+          if ($("pwaInstallGuideText")) $("pwaInstallGuideText").classList.remove("hidden");
+          showToast(t("installManualGuide"));
+        }
+      });
+    }
+
+    if ($("pwaInstallDismissBtn")) {
+      $("pwaInstallDismissBtn").addEventListener("click", function () {
+        sessionStorage.setItem("ziptoto_install_dismissed", "1");
+        banner.classList.add("hidden");
+      });
+    }
   }
 
   // ===================== 14. ACTION HANDLERS & ROLE-SAFE EVENT BINDING =====================
@@ -4203,40 +4566,96 @@
   }
 
   function bindDriverEvents() {
-    if ($("driverSelect")) {
-      $("driverSelect").addEventListener("change", function (e) {
-        state.activeDriverId = e.target.value;
-        destroyDriverNavMap();
-        persistAllLocal();
+    // Auth Tabs (Login vs New Captain + KYC)
+    document.querySelectorAll("[data-auth-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.driverAuthTab = btn.dataset.authTab;
         renderDriverView();
       });
-    }
+    });
 
-    if ($("toggleDriverRegBtn")) {
-      $("toggleDriverRegBtn").addEventListener("click", function () {
-        $("driverRegForm").classList.toggle("hidden");
+    // Secure Driver Login (10-digit Mobile + 4-digit PIN)
+    if ($("driverLoginForm")) {
+      $("driverLoginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const phone = ($("loginDriverPhone").value || "").trim();
+        const pin = ($("loginDriverPin").value || "").trim();
+        const found = state.drivers.find(function (d) {
+          return String(d.phone || "").trim() === phone && String(d.pin || "1234").trim() === pin;
+        });
+        if (!found) {
+          showToast(t("toastLoginFailed"));
+          return;
+        }
+        state.loggedDriverId = found.id;
+        $("driverLoginForm").reset();
+        persistAllLocal();
+        renderCurrentRole();
+        showToast(t("toastLoginSuccess"));
       });
     }
 
-    // Auto-select smart default seat capacity when driver chooses vehicle type
-    if ($("regDriverVehicleType") && $("regDriverSeats")) {
-      $("regDriverVehicleType").addEventListener("change", function (e) {
-        $("regDriverSeats").value = String(getDefaultSeatsForDriverType(e.target.value));
+    // In-Browser KYC Photo Compression (~40-60 KB JPEG)
+    if ($("regDriverSelfieInput")) {
+      $("regDriverSelfieInput").addEventListener("change", async function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const dataUrl = await compressImageFileToJpeg(file, 360, 0.68);
+        state.pendingKycSelfie = dataUrl;
+        if ($("regSelfiePreview") && dataUrl) {
+          $("regSelfiePreview").src = dataUrl;
+          $("regSelfiePreview").classList.remove("hidden");
+          showToast(t("toastPhotoReady"));
+        }
       });
     }
 
+    if ($("regDriverIdPhotoInput")) {
+      $("regDriverIdPhotoInput").addEventListener("change", async function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const dataUrl = await compressImageFileToJpeg(file, 600, 0.65);
+        state.pendingKycIdPhoto = dataUrl;
+        if ($("regIdPhotoPreview") && dataUrl) {
+          $("regIdPhotoPreview").src = dataUrl;
+          $("regIdPhotoPreview").classList.remove("hidden");
+          showToast(t("toastPhotoReady"));
+        }
+      });
+    }
+
+    // New Captain Registration + Basic KYC
     if ($("driverRegForm")) {
       $("driverRegForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        const vType = $("regDriverVehicleType").value;
-        const seatCap = Number($("regDriverSeats").value) || getDefaultSeatsForDriverType(vType);
+        const phone = ($("regDriverPhone").value || "").trim();
+        const pin = ($("regDriverPin").value || "").trim();
+        if (phone.length < 10 || pin.length < 4) {
+          showToast(t("toastLoginFailed"));
+          return;
+        }
+        const exists = state.drivers.some(function (d) { return String(d.phone || "").trim() === phone; });
+        if (exists) {
+          showToast(t("toastPhoneExists"));
+          return;
+        }
+        const combo = ($("regDriverVehicleCombo").value || "toto:5").split(":");
+        const vType = combo[0] || "toto";
+        const seatCap = Number(combo[1]) || getDefaultSeatsForDriverType(vType);
+
         const newDrv = {
           id: generateId("drv"),
-          name: $("regDriverName").value.trim(),
-          phone: $("regDriverPhone").value.trim(),
+          name: ($("regDriverName").value || "").trim(),
+          phone: phone,
+          pin: pin,
           vehicleType: vType,
           seatCapacity: seatCap,
-          vehicleNo: $("regDriverVehicleNo").value.trim().toUpperCase(),
+          vehicleNo: ($("regDriverVehicleNo").value || "").trim().toUpperCase(),
+          stand: ($("regDriverStand").value || "").trim(),
+          idNumber: ($("regDriverIdNumber").value || "").trim(),
+          selfieDataUrl: state.pendingKycSelfie || "",
+          idPhotoDataUrl: state.pendingKycIdPhoto || "",
+          kycStatus: "pending",
           approved: false,
           online: false,
           lat: DEFAULT_CENTER.lat,
@@ -4249,14 +4668,37 @@
           completedRides: 0,
           createdAt: Date.now()
         };
+
         state.drivers.unshift(newDrv);
-        state.activeDriverId = newDrv.id;
+        state.loggedDriverId = newDrv.id;
+        state.pendingKycSelfie = "";
+        state.pendingKycIdPhoto = "";
         $("driverRegForm").reset();
-        $("driverRegForm").classList.add("hidden");
+        if ($("regSelfiePreview")) $("regSelfiePreview").classList.add("hidden");
+        if ($("regIdPhotoPreview")) $("regIdPhotoPreview").classList.add("hidden");
         persistAllLocal();
         syncDocToCloud("ziptoto_drivers", newDrv.id, newDrv);
         renderCurrentRole();
         showToast(t("toastDriverRegistered"));
+      });
+    }
+
+    // Driver Logout Button
+    if ($("driverLogoutBtn")) {
+      $("driverLogoutBtn").addEventListener("click", function () {
+        const drv = getActiveDriver();
+        if (drv && drv.online) {
+          drv.online = false;
+          syncDocToCloud("ziptoto_drivers", drv.id, drv);
+        }
+        stopNewRideAlert(true);
+        destroyDriverNavMap();
+        state.loggedDriverId = "";
+        state.driverAuthTab = "login";
+        persistAllLocal();
+        syncDriverLiveGpsSession();
+        renderDriverView();
+        showToast(t("toastLoggedOut"));
       });
     }
 
@@ -4448,6 +4890,15 @@
       });
     }
 
+    if ($("closeKycZoomBtn")) {
+      $("closeKycZoomBtn").addEventListener("click", function () { $("kycZoomModal").classList.add("hidden"); });
+    }
+    if ($("kycZoomModal")) {
+      $("kycZoomModal").addEventListener("click", function (e) {
+        if (e.target === $("kycZoomModal")) $("kycZoomModal").classList.add("hidden");
+      });
+    }
+
     if ($("adminLockBtn")) {
       $("adminLockBtn").addEventListener("click", function () {
         state.adminUnlocked = false;
@@ -4472,11 +4923,22 @@
         if (!btn) return;
         const drv = state.drivers.find(function (d) { return d.id === btn.dataset.id; });
         if (!drv) return;
+        if (btn.dataset.action === "zoom-kyc") {
+          const src = btn.dataset.kind === "selfie" ? drv.selfieDataUrl : drv.idPhotoDataUrl;
+          if (src && $("kycZoomModal") && $("kycZoomImg")) {
+            $("kycZoomImg").src = src;
+            $("kycZoomModal").classList.remove("hidden");
+          }
+          return;
+        }
         if (btn.dataset.action === "approve-driver") {
           drv.approved = true;
+          drv.kycStatus = "approved";
+          drv.trialEndAt = daysFromNowMs(30);
           showToast(t("toastDriverApproved"));
         } else if (btn.dataset.action === "suspend-driver") {
           drv.approved = false;
+          drv.kycStatus = "rejected";
           drv.online = false;
         } else if (btn.dataset.action === "grant-day-pass") {
           const baseTime = Math.max(Date.now(), drv.passExpiryAt || 0);
@@ -4574,19 +5036,32 @@
         state.config.dispatchRadiusKm = Math.max(0.5, Number($("cfgDispatchRadiusKm").value) || 3);
         state.config.dispatchAutoExpand = $("cfgDispatchAutoExpand").value === "true";
 
+        f.toto_reserve.baseKm = Math.max(0.5, Number($("cfgTotoResBaseKm").value) || 2);
         f.toto_reserve.base = Number($("cfgTotoResBase").value) || 0;
+        f.toto_reserve.midKm = Math.max(f.toto_reserve.baseKm, Number($("cfgTotoResMidKm").value) || 4);
         f.toto_reserve.mid = Number($("cfgTotoResMid").value) || 0;
         f.toto_reserve.perKm = Number($("cfgTotoResPerKm").value) || 0;
+
+        f.toto_shared.baseKm = Math.max(0.5, Number($("cfgTotoShBaseKm").value) || 3);
         f.toto_shared.base = Number($("cfgTotoShBase").value) || 0;
+        f.toto_shared.midKm = Math.max(f.toto_shared.baseKm, Number($("cfgTotoShMidKm").value) || 5);
         f.toto_shared.mid = Number($("cfgTotoShMid").value) || 0;
         f.toto_shared.perKm = Number($("cfgTotoShPerKm").value) || 0;
+
+        f.bike.baseKm = Math.max(0.5, Number($("cfgBikeBaseKm").value) || 3);
         f.bike.base = Number($("cfgBikeBase").value) || 0;
         f.bike.perKm = Number($("cfgBikePerKm").value) || 0;
+
+        f.auto.baseKm = Math.max(0.5, Number($("cfgAutoBaseKm").value) || 3);
         f.auto.base = Number($("cfgAutoBase").value) || 0;
         f.auto.perKm = Number($("cfgAutoPerKm").value) || 0;
+
+        f.car.baseKm = Math.max(0.5, Number($("cfgCarBaseKm").value) || 4);
         f.car.base = Number($("cfgCarBase").value) || 0;
         f.car.perKm = Number($("cfgCarPerKm").value) || 0;
+
         if (!f.car_6) f.car_6 = { base: 120, baseKm: 4, perKm: 18 };
+        if ($("cfgCar6BaseKm")) f.car_6.baseKm = Math.max(0.5, Number($("cfgCar6BaseKm").value) || 4);
         if ($("cfgCar6Base")) f.car_6.base = Number($("cfgCar6Base").value) || 0;
         if ($("cfgCar6PerKm")) f.car_6.perKm = Number($("cfgCar6PerKm").value) || 0;
 
@@ -4650,7 +5125,7 @@
         state.localStops = getSeedLocalStops();
         state.rides = [];
         state.recharges = [];
-        state.activeDriverId = "drv_1";
+        state.loggedDriverId = "";
         persistAllLocal();
         renderCurrentRole();
         showToast(t("toastDemoReset"));
@@ -4661,6 +5136,7 @@
   // ===================== 15. ROLE-AWARE BOOTSTRAP =====================
   function boot() {
     bindCommonEvents();
+    initPwaInstallBanner();
 
     if (state.role === "passenger") {
       // 80 km Local Pin Guard: prevent stale cross-state pins on boot
