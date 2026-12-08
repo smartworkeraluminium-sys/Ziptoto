@@ -1753,6 +1753,10 @@
         function (pos) {
           const lat = pos.coords.latitude;
           const lng = pos.coords.longitude;
+          if (haversineKm(lat, lng, state.booking.drop.lat, state.booking.drop.lng) > 80) {
+            setLocationPoint("drop", lat + 0.012, lng + 0.012, null);
+            reverseGeocode(lat + 0.012, lng + 0.012, "drop");
+          }
           setLocationPoint("pickup", lat, lng, null);
           if (state.map) state.map.setView([lat, lng], 15);
           reverseGeocode(lat, lng, "pickup");
@@ -1872,14 +1876,184 @@
     return { lat: state.booking.pickup.lat, lng: state.booking.pickup.lng };
   }
 
-  function matchLocalStops(query) {
-    const q = query.toLowerCase();
+  // ===================== 8B. BENGALI & HINDI -> ENGLISH PHONETIC TRANSLITERATOR =====================
+  function hasIndicScript(text) {
+    return /[ঀ-৿ऀ-ॿ]/.test(String(text || ""));
+  }
+
+  function transliterateIndicToEnglish(text) {
+    let s = String(text || "").trim();
+    if (!s || !hasIndicScript(s)) return s;
+
+    // 1. Common West Bengal / Indian place names & Bengali/Hindi suffixes (longest-first)
+    const phraseMap = [
+      ["ডায়মন্ড হারবার", "diamond harbour"],
+      ["ডায়মন্ড হারবার", "diamond harbour"],
+      ["রেলওয়ে স্টেশন", "railway station"],
+      ["রেলওয়ে স্টেশন", "railway station"],
+      ["রেল স্টেশন", "railway station"],
+      ["রেলস্টেশন", "railway station"],
+      ["रेलवे स्टेशन", "railway station"],
+      ["रेल स्टेशन", "railway station"],
+      ["বাস স্ট্যান্ড", "bus stand"],
+      ["বাসস্ট্যান্ড", "bus stand"],
+      ["बस स्टैंड", "bus stand"],
+      ["বাস স্টপ", "bus stop"],
+      ["বাসস্টপ", "bus stop"],
+      ["বজ বজ", "budge budge"],
+      ["বজবজ", "budge budge"],
+      ["बज बज", "budge budge"],
+      ["নোদাখালি", "nodakhali"],
+      ["নোদাখালী", "nodakhali"],
+      ["नोदाखाली", "nodakhali"],
+      ["উলুবেড়িয়া", "uluberia"],
+      ["উলুবেড়িয়া", "uluberia"],
+      ["उलुबेरिया", "uluberia"],
+      ["পাঁশকুড়া", "panskura"],
+      ["পাঁশকুড়া", "panskura"],
+      ["पांशकुड़ा", "panskura"],
+      ["মহেশতলা", "maheshtala"],
+      ["বারুইপুর", "baruipur"],
+      ["বিষ্ণুপুর", "bishnupur"],
+      ["শ্যামপুর", "shyampur"],
+      ["श्यामपुर", "shyampur"],
+      ["হাসপাতাল", "hospital"],
+      ["अस्पताल", "hospital"],
+      ["কলকাতা", "kolkata"],
+      ["कोलकाता", "kolkata"],
+      ["বাগনান", "bagnan"],
+      ["बागनान", "bagnan"],
+      ["রায়পুর", "raypur"],
+      ["রায়পুর", "raypur"],
+      ["रायपुर", "raypur"],
+      ["হাওড়া", "howrah"],
+      ["হাওড়া", "howrah"],
+      ["हावड़ा", "howrah"],
+      ["আমতা", "amta"],
+      ["अमटा", "amta"],
+      ["পুজালি", "pujali"],
+      ["পুজালী", "pujali"],
+      ["ফলতা", "falta"],
+      ["স্টেশন", "station"],
+      ["स्टेशन", "station"],
+      ["বাজার", "bazaar"],
+      ["बाज़ार", "bazaar"],
+      ["बाजार", "bazaar"],
+      ["কলেজ", "college"],
+      ["कॉलेज", "college"],
+      ["স্কুল", "school"],
+      ["स्कूल", "school"],
+      ["মন্দির", "mandir"],
+      ["मंदिर", "mandir"],
+      ["মসজিদ", "masjid"],
+      ["मस्जिद", "masjid"],
+      ["পাড়া", "para"],
+      ["পাড়া", "para"],
+      ["पाड़ा", "para"],
+      ["থানা", "thana"],
+      ["थाना", "thana"],
+      ["মোড়", "more"],
+      ["মোড়", "more"],
+      ["मोड़", "more"],
+      ["চৌমাথা", "chowmatha"],
+      ["চক", "chowk"]
+    ];
+
+    phraseMap.forEach(function (pair) {
+      s = s.split(pair[0]).join(" " + pair[1] + " ");
+    });
+
+    // 2. Character-level phonetic fallback for any remaining Bengali / Devanagari words
+    const bnVowels = {
+      "অ": "o", "আ": "a", "ই": "i", "ঈ": "i", "উ": "u", "ঊ": "u",
+      "ঋ": "ri", "এ": "e", "ঐ": "oi", "ও": "o", "ঔ": "ou"
+    };
+    const bnMatras = {
+      "া": "a", "ি": "i", "ী": "i", "ু": "u", "ূ": "u",
+      "ৃ": "ri", "ে": "e", "ৈ": "oi", "ো": "o", "ৌ": "ou"
+    };
+    const bnCons = {
+      "ক": "k", "খ": "kh", "গ": "g", "ঘ": "gh", "ঙ": "ng",
+      "চ": "ch", "ছ": "chh", "জ": "j", "ঝ": "jh", "ঞ": "n",
+      "ট": "t", "ঠ": "th", "ড": "d", "ঢ": "dh", "ণ": "n",
+      "ত": "t", "থ": "th", "দ": "d", "ধ": "dh", "ন": "n",
+      "প": "p", "ফ": "ph", "ব": "b", "ভ": "bh", "ম": "m",
+      "য": "j", "র": "r", "ল": "l", "শ": "sh", "ষ": "sh",
+      "স": "s", "হ": "h", "ড়": "r", "ঢ়": "rh", "য়": "y",
+      "ড়": "r", "ঢ়": "rh", "য়": "y", "ৎ": "t", "ং": "ng", "ঃ": "h", "ঁ": "n"
+    };
+
+    const hiVowels = {
+      "अ": "a", "आ": "a", "इ": "i", "ई": "i", "उ": "u", "ऊ": "u",
+      "ऋ": "ri", "ए": "e", "ऐ": "ai", "ओ": "o", "औ": "au"
+    };
+    const hiMatras = {
+      "ा": "a", "ि": "i", "ी": "i", "ु": "u", "ू": "u",
+      "ृ": "ri", "े": "e", "ै": "ai", "ो": "o", "ौ": "au"
+    };
+    const hiCons = {
+      "क": "k", "ख": "kh", "ग": "g", "घ": "gh", "ङ": "ng",
+      "च": "ch", "छ": "chh", "ज": "j", "झ": "jh", "ञ": "n",
+      "ट": "t", "ठ": "th", "ड": "d", "ढ": "dh", "ण": "n",
+      "त": "t", "थ": "th", "द": "d", "ध": "dh", "न": "n",
+      "प": "p", "फ": "ph", "ब": "b", "भ": "bh", "म": "m",
+      "य": "y", "र": "r", "ल": "l", "व": "v", "श": "sh", "ष": "sh",
+      "स": "s", "ह": "h", "ड़": "r", "ढ़": "rh", "ं": "n", "ँ": "n", "ः": "h"
+    };
+
+    let out = "";
+    const chars = Array.from(s);
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      const next = chars[i + 1] || "";
+
+      if (bnVowels[ch]) {
+        out += bnVowels[ch];
+      } else if (bnCons[ch]) {
+        out += bnCons[ch];
+        if (next === "্") {
+          i += 1; // conjunct: skip hasanta, no inherent vowel
+        } else if (bnMatras[next]) {
+          out += bnMatras[next];
+          i += 1;
+        } else if (bnCons[next] && next !== "ং" && next !== "ঃ" && next !== "ঁ") {
+          out += "a";
+        }
+      } else if (bnMatras[ch]) {
+        out += bnMatras[ch];
+      } else if (ch === "্" || ch === "়") {
+        // skip standalone virama/nukta
+      } else if (hiVowels[ch]) {
+        out += hiVowels[ch];
+      } else if (hiCons[ch]) {
+        out += hiCons[ch];
+        if (next === "्") {
+          i += 1;
+        } else if (hiMatras[next]) {
+          out += hiMatras[next];
+          i += 1;
+        } else if (hiCons[next] && next !== "ं" && next !== "ँ" && next !== "ः") {
+          out += "a";
+        }
+      } else if (hiMatras[ch]) {
+        out += hiMatras[ch];
+      } else if (ch === "्" || ch === "़") {
+        // skip standalone virama/nukta
+      } else {
+        out += ch;
+      }
+    }
+
+    return out.replace(/\s+/g, " ").trim();
+  }
+
+  function matchLocalStops(rawQuery, englishQuery) {
+    const q1 = (rawQuery || "").toLowerCase().trim();
+    const q2 = (englishQuery || "").toLowerCase().trim();
     return state.localStops
       .filter(function (st) {
-        return (
-          (st.name || "").toLowerCase().indexOf(q) !== -1 ||
-          (st.tag || "").toLowerCase().indexOf(q) !== -1
-        );
+        const hay = ((st.name || "") + " " + (st.tag || "")).toLowerCase();
+        return (q1 && hay.indexOf(q1) !== -1) || (q2 && hay.indexOf(q2) !== -1);
       })
       .map(function (st) {
         return {
@@ -1937,7 +2111,7 @@
       const minLat = (center.lat - 0.5).toFixed(4);
       const maxLat = (center.lat + 0.5).toFixed(4);
       const url =
-        "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&countrycodes=in&limit=8" +
+        "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&countrycodes=in&bounded=1&limit=8" +
         "&viewbox=" + minLng + "," + maxLat + "," + maxLng + "," + minLat +
         "&q=" + encodeURIComponent(query);
       const res = await fetch(url, { headers: { Accept: "application/json" } });
@@ -1987,21 +2161,54 @@
 
     const token = ++searchTokens[type];
     const center = getActiveSearchCenter();
+    const isIndic = hasIndicScript(q);
+    const englishQ = isIndic ? transliterateIndicToEnglish(q) : q;
+    const apiQuery = isIndic && englishQ ? englishQ : q;
 
-    const localMatches = matchLocalStops(q);
+    // Layer 1: Instant Local Stops Match (raw + transliterated English)
+    const localMatches = matchLocalStops(q, englishQ);
     if (localMatches.length) renderSuggestionsDropdown(listEl, localMatches, type);
 
-    const photonMatches = await queryPhotonApi(q, center);
+    // Layer 2: GPS-Biased Photon API (using English phonetic query when Indic)
+    let photonMatches = await queryPhotonApi(apiQuery, center);
     if (token !== searchTokens[type]) return;
 
-    let combined = localMatches.concat(photonMatches);
+    // Strict 60 km local area guard for external results
+    const filterWithin60Km = function (items) {
+      return (items || []).filter(function (item) {
+        if (typeof item.lat !== "number" || typeof item.lng !== "number" || isNaN(item.lat) || isNaN(item.lng)) {
+          return false;
+        }
+        return haversineKm(center.lat, center.lng, item.lat, item.lng) <= 60;
+      });
+    };
 
-    if (photonMatches.length < 3) {
-      const nomMatches = await queryViewboxNominatim(q, center);
+    photonMatches = filterWithin60Km(photonMatches);
+    let externalMatches = photonMatches.slice();
+
+    // Layer 3: Bounded Viewbox Nominatim Fallback (±0.5° bounded=1)
+    if (externalMatches.length < 3) {
+      const nomMatches = filterWithin60Km(await queryViewboxNominatim(apiQuery, center));
       if (token !== searchTokens[type]) return;
-      combined = combined.concat(nomMatches);
+      externalMatches = externalMatches.concat(nomMatches);
     }
 
+    // If still < 3 results and user typed Indic script, also try raw script query within 60 km
+    if (isIndic && externalMatches.length < 3 && apiQuery !== q) {
+      const rawPhoton = filterWithin60Km(await queryPhotonApi(q, center));
+      if (token !== searchTokens[type]) return;
+      externalMatches = externalMatches.concat(rawPhoton);
+    }
+
+    // Sort external suggestions closest-first by Haversine distance
+    externalMatches.sort(function (a, b) {
+      return (
+        haversineKm(center.lat, center.lng, a.lat, a.lng) -
+        haversineKm(center.lat, center.lng, b.lat, b.lng)
+      );
+    });
+
+    const combined = localMatches.concat(externalMatches);
     const seen = new Set();
     const deduped = combined.filter(function (item) {
       const key = (item.title || "").toLowerCase() + "|" + item.lat.toFixed(3) + "|" + item.lng.toFixed(3);
@@ -4456,6 +4663,17 @@
     bindCommonEvents();
 
     if (state.role === "passenger") {
+      // 80 km Local Pin Guard: prevent stale cross-state pins on boot
+      const bootDistKm = haversineKm(
+        state.booking.pickup.lat,
+        state.booking.pickup.lng,
+        state.booking.drop.lat,
+        state.booking.drop.lng
+      );
+      if (isNaN(bootDistKm) || bootDistKm > 80) {
+        state.booking.pickup = { lat: DEFAULT_CENTER.lat, lng: DEFAULT_CENTER.lng, label: "Amta Bus Stand" };
+        state.booking.drop = { lat: DEFAULT_CENTER.lat + 0.0056, lng: DEFAULT_CENTER.lng - 0.0018, label: "Amta Railway Station" };
+      }
       if ($("pickupInput")) $("pickupInput").value = state.booking.pickup.label;
       if ($("dropInput")) $("dropInput").value = state.booking.drop.label;
       if ($("passengerNameInput")) $("passengerNameInput").value = state.passenger.name || "";
