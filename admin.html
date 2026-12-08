@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ZipToto Office — Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-app-role="admin">
+  <!-- Top Sticky Header (Owner Office / Admin Portal Only) -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark charcoal-mark" aria-hidden="true">ZT</div>
+        <div class="brand-text">
+          <div class="brand-title">ZipToto <span class="role-badge-pill" data-i18n="adminAppTag">Admin Office</span></div>
+          <div class="brand-sub" data-i18n="adminDashboardSub">Manage fares, drivers, UTR approvals &amp; cloud sync</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="syncStatusBadge" class="sync-badge offline" title="Storage Mode">Local Demo</span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Admin Content -->
+  <main class="app-main">
+    <section id="viewAdmin" class="role-view active">
+      <!-- Admin PIN Lock Screen -->
+      <div id="adminLockCard" class="card lock-card">
+        <h2 class="card-title" data-i18n="adminLockTitle">Admin Panel Locked</h2>
+        <p class="helper-text" data-i18n="adminLockHint">Enter Admin PIN to manage fares, drivers, UTR recharges, local stops, and Firebase sync (Default: 1234).</p>
+        <form id="adminPinForm" class="pin-form">
+          <input type="password" id="adminPinInput" class="input otp-input" maxlength="8" inputmode="numeric" placeholder="1234" required />
+          <button type="submit" class="btn btn-charcoal" data-i18n="unlockBtn">Unlock</button>
+        </form>
+      </div>
+
+      <!-- Unlocked Admin Dashboard -->
+      <div id="adminContent" class="hidden">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title mb-0" data-i18n="adminDashboardTitle">ZipToto Admin Control</h2>
+              <div class="driver-meta" data-i18n="adminDashboardSub">Manage fares, drivers, UTR approvals &amp; cloud sync</div>
+            </div>
+            <div class="inline-actions">
+              <button type="button" id="adminQrStickerBtn" class="btn btn-emerald btn-xs" data-i18n="downloadQrStickerBtn">Download Toto QR Sticker (PNG)</button>
+              <button type="button" id="adminLockBtn" class="btn btn-outline btn-xs" data-i18n="lockBtn">Lock</button>
+            </div>
+          </div>
+
+          <!-- KPI Row -->
+          <div class="kpi-grid mt-12">
+            <div class="stat-tile">
+              <span class="stat-label" data-i18n="kpiTotalRides">Total Rides</span>
+              <strong id="adminKpiRides">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label" data-i18n="kpiActiveRides">Active</span>
+              <strong id="adminKpiActive">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label" data-i18n="kpiDrivers">Drivers</span>
+              <strong id="adminKpiDrivers">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label" data-i18n="kpiPendingUtr">Pending UTR</span>
+              <strong id="adminKpiUtr">0</strong>
+            </div>
+          </div>
+
+          <!-- Admin Sub-Tabs -->
+          <div class="sub-tabs mt-12" role="tablist">
+            <button type="button" class="sub-tab active" data-admin-tab="rides" data-i18n="adminTabRides">Rides</button>
+            <button type="button" class="sub-tab" data-admin-tab="drivers" data-i18n="adminTabDrivers">Drivers</button>
+            <button type="button" class="sub-tab" data-admin-tab="recharges" data-i18n="adminTabRecharges">UTR Approvals</button>
+            <button type="button" class="sub-tab" data-admin-tab="stops" data-i18n="adminTabStops">Local Stops</button>
+            <button type="button" class="sub-tab" data-admin-tab="fares" data-i18n="adminTabFares">Fares &amp; Pass</button>
+            <button type="button" class="sub-tab" data-admin-tab="firebase" data-i18n="adminTabFirebase">Firebase Sync</button>
+          </div>
+        </div>
+
+        <!-- Admin Tab: Rides -->
+        <div id="adminPaneRides" class="card admin-pane">
+          <h3 class="sub-title" data-i18n="allRidesTitle">All Rides</h3>
+          <div id="adminRidesList" class="stack-list"></div>
+        </div>
+
+        <!-- Admin Tab: Drivers -->
+        <div id="adminPaneDrivers" class="card admin-pane hidden">
+          <h3 class="sub-title" data-i18n="manageDriversTitle">Manage Drivers</h3>
+          <div id="adminDriversList" class="stack-list"></div>
+        </div>
+
+        <!-- Admin Tab: UTR Recharges -->
+        <div id="adminPaneRecharges" class="card admin-pane hidden">
+          <h3 class="sub-title" data-i18n="manageRechargesTitle">UPI Pass &amp; Wallet UTR Recharges</h3>
+          <div id="adminRechargesList" class="stack-list"></div>
+        </div>
+
+        <!-- Admin Tab: Local Villages & Toto Stands Directory -->
+        <div id="adminPaneStops" class="card admin-pane hidden">
+          <div class="card-header-row">
+            <h3 class="sub-title mb-0" data-i18n="localStopsDirTitle">Local Villages &amp; Toto Stands Directory</h3>
+            <span id="adminStopsCountBadge" class="muted-pill">0</span>
+          </div>
+          <p class="helper-text mt-4" data-i18n="localStopsDirHint">
+            Add local villages, bazaars, schools, hospitals, and Toto stands. They appear at the top of passenger search and as 1-tap quick chips.
+          </p>
+
+          <!-- Embedded Mini-Map Pin Picker -->
+          <div class="mini-map-box">
+            <div class="mini-map-bar">
+              <span class="mini-map-hint" data-i18n="tapMiniMapHint">Tap map to pick exact village/stand pin</span>
+              <div class="inline-actions">
+                <button type="button" id="adminMapLayerToggleBtn" class="btn btn-outline btn-xs" data-i18n="satelliteViewBtn">Satellite</button>
+                <button type="button" id="adminStopGpsBtn" class="btn btn-emerald btn-xs" data-i18n="detectGps">Use GPS</button>
+              </div>
+            </div>
+            <div id="adminStopMap" class="admin-stop-map" aria-label="Local Stop Pin Picker"></div>
+          </div>
+
+          <form id="adminAddStopForm" class="mt-12">
+            <div class="row-2col">
+              <div class="field-group">
+                <label for="stopNameInput" class="field-label" data-i18n="stopNameLabel">Village / Bazaar / Stand Name</label>
+                <input type="text" id="stopNameInput" class="input" required data-i18n-placeholder="stopNamePlaceholder" placeholder="e.g. Amta Bus Stand / আমতা বাস স্ট্যান্ড" />
+              </div>
+              <div class="field-group">
+                <label for="stopTagInput" class="field-label" data-i18n="stopTagLabel">Area / Subtitle (Optional)</label>
+                <input type="text" id="stopTagInput" class="input" data-i18n-placeholder="stopTagPlaceholder" placeholder="e.g. Amta, Howrah" />
+              </div>
+            </div>
+            <div class="row-2col">
+              <div class="field-group">
+                <label for="stopLatInput" class="field-label">Latitude</label>
+                <input type="number" id="stopLatInput" class="input" step="0.00001" required />
+              </div>
+              <div class="field-group">
+                <label for="stopLngInput" class="field-label">Longitude</label>
+                <input type="number" id="stopLngInput" class="input" step="0.00001" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-emerald btn-block" data-i18n="addLocalStopBtn">+ Add Local Village / Stand</button>
+          </form>
+
+          <div id="adminLocalStopsList" class="stack-list mt-12"></div>
+        </div>
+
+        <!-- Admin Tab: Fares & Pass Settings -->
+        <div id="adminPaneFares" class="card admin-pane hidden">
+          <h3 class="sub-title" data-i18n="fareSettingsTitle">Door-to-Door Fare &amp; Pickup Charge Engine</h3>
+          <form id="adminFareForm">
+            <div class="settings-section">
+              <div class="settings-heading" data-i18n="vTotoReserve">Toto Reserve (Full 1-5 Pax)</div>
+              <div class="row-3col">
+                <div class="field-group">
+                  <label for="cfgTotoResBase" class="field-label">0-2 km (₹)</label>
+                  <input type="number" id="cfgTotoResBase" class="input" min="0" step="1" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgTotoResMid" class="field-label">2-4 km (₹)</label>
+                  <input type="number" id="cfgTotoResMid" class="input" min="0" step="1" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgTotoResPerKm" class="field-label">&gt;4 km (₹/km)</label>
+                  <input type="number" id="cfgTotoResPerKm" class="input" min="0" step="1" />
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div class="settings-heading" data-i18n="vTotoShared">Toto Shared (Per Seat)</div>
+              <div class="row-3col">
+                <div class="field-group">
+                  <label for="cfgTotoShBase" class="field-label">0-3 km (₹)</label>
+                  <input type="number" id="cfgTotoShBase" class="input" min="0" step="1" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgTotoShMid" class="field-label">3-5 km (₹)</label>
+                  <input type="number" id="cfgTotoShMid" class="input" min="0" step="1" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgTotoShPerKm" class="field-label">&gt;5 km (₹/km)</label>
+                  <input type="number" id="cfgTotoShPerKm" class="input" min="0" step="1" />
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div class="settings-heading" data-i18n="otherVehiclesHeading">Bike, Auto &amp; Car Fares</div>
+              <div class="row-2col">
+                <div class="field-group">
+                  <label for="cfgBikeBase" class="field-label">Bike 0-3 km (₹)</label>
+                  <input type="number" id="cfgBikeBase" class="input" min="0" step="1" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgBikePerKm" class="field-label">Bike &gt;3 km (₹/km)</label>
+                  <input type="number" id="cfgBikePerKm" class="input" min="0" step="1" />
+                </div>
+              </div>
+              <div class="row-2col">
+                <div class="field-group">
+                  <label for="cfgAutoBase" class="field-label">Auto 0-3 km (₹)</label>
+                  <input type="number" id="cfgAutoBase" class="input" min="0" step="1" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgAutoPerKm" class="field-label">Auto &gt;3 km (₹/km)</label>
+                  <input type="number" id="cfgAutoPerKm" class="input" min="0" step="1" />
+                </div>
+              </div>
+              <div class="row-2col">
+                <div class="field-group">
+                  <label for="cfgCarBase" class="field-label">Car 0-4 km (₹)</label>
+                  <input type="number" id="cfgCarBase" class="input" min="0" step="1" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgCarPerKm" class="field-label">Car &gt;4 km (₹/km)</label>
+                  <input type="number" id="cfgCarPerKm" class="input" min="0" step="1" />
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div class="settings-heading" data-i18n="pickupAndNightHeading">Empty Pickup Charge &amp; Night Surcharge</div>
+              <div class="row-2col">
+                <div class="field-group">
+                  <label for="cfgPickupFreeKm" class="field-label" data-i18n="pickupFreeKmLabel">Free Pickup Radius (km)</label>
+                  <input type="number" id="cfgPickupFreeKm" class="input" min="0" step="0.5" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgPickupPerKm" class="field-label" data-i18n="pickupRateLabel">Extra Pickup Charge (₹/km)</label>
+                  <input type="number" id="cfgPickupPerKm" class="input" min="0" step="1" />
+                </div>
+              </div>
+              <div class="row-2col">
+                <div class="field-group">
+                  <label for="cfgNightEnabled" class="field-label" data-i18n="nightToggleLabel">Night Charge (9 PM - 5 AM)</label>
+                  <select id="cfgNightEnabled" class="input">
+                    <option value="true" data-i18n="enabledOpt">Enabled</option>
+                    <option value="false" data-i18n="disabledOpt">Disabled</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="cfgNightAmount" class="field-label" data-i18n="nightAmountLabel">Night Surcharge (₹)</label>
+                  <input type="number" id="cfgNightAmount" class="input" min="0" step="1" />
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div class="settings-heading" data-i18n="driverPassSettingsHeading">Driver Pass, Wallet &amp; Admin UPI</div>
+              <div class="row-2col">
+                <div class="field-group">
+                  <label for="cfgBillingMode" class="field-label" data-i18n="billingModeLabel">Driver Billing Mode</label>
+                  <select id="cfgBillingMode" class="input">
+                    <option value="pass" data-i18n="modePass">0% Commission Pass (Daily/Weekly)</option>
+                    <option value="wallet" data-i18n="modeWallet">Pay-Per-Ride Driver Wallet</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="cfgWalletPerRide" class="field-label" data-i18n="walletFeeLabel">Wallet Fee / Ride (₹)</label>
+                  <input type="number" id="cfgWalletPerRide" class="input" min="0" step="1" />
+                </div>
+              </div>
+              <div class="row-2col">
+                <div class="field-group">
+                  <label for="cfgDailyPass" class="field-label" data-i18n="dailyPassPriceLabel">Daily Pass (₹)</label>
+                  <input type="number" id="cfgDailyPass" class="input" min="0" step="1" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgWeeklyPass" class="field-label" data-i18n="weeklyPassPriceLabel">Weekly Pass (₹)</label>
+                  <input type="number" id="cfgWeeklyPass" class="input" min="0" step="1" />
+                </div>
+              </div>
+              <div class="row-2col">
+                <div class="field-group">
+                  <label for="cfgAdminUpi" class="field-label" data-i18n="adminUpiLabel">Admin UPI ID</label>
+                  <input type="text" id="cfgAdminUpi" class="input" placeholder="ziptoto@upi" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgAdminPin" class="field-label" data-i18n="adminPinLabel">Admin PIN</label>
+                  <input type="text" id="cfgAdminPin" class="input" maxlength="8" placeholder="1234" />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-emerald btn-block" data-i18n="saveSettingsBtn">Save Fare &amp; Pass Settings</button>
+          </form>
+        </div>
+
+        <!-- Admin Tab: Firebase Real-Time Sync -->
+        <div id="adminPaneFirebase" class="card admin-pane hidden">
+          <h3 class="sub-title" data-i18n="firebaseSetupTitle">Firebase Real-Time Cloud Sync</h3>
+          <p class="helper-text" data-i18n="firebaseSetupHint">
+            Paste your Firebase Web Config JSON below to sync ziptoto_rides, ziptoto_drivers, ziptoto_recharges, and ziptoto_local_stops across all 3 pages (index.html, driver.html, admin.html).
+          </p>
+          <div class="field-group">
+            <label for="firebaseConfigInput" class="field-label">Firebase Web Config JSON</label>
+            <textarea id="firebaseConfigInput" class="input code-textarea" rows="7" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+          </div>
+          <div class="inline-actions">
+            <button type="button" id="saveFirebaseBtn" class="btn btn-emerald btn-sm" data-i18n="connectFirebaseBtn">Save &amp; Connect Firebase</button>
+            <button type="button" id="disconnectFirebaseBtn" class="btn btn-outline btn-sm" data-i18n="disconnectFirebaseBtn">Use Offline Mode</button>
+            <button type="button" id="resetDemoDataBtn" class="btn btn-outline-danger btn-sm" data-i18n="resetDemoBtn">Reset Demo Data</button>
+          </div>
+          <div id="firebaseStatusMsg" class="info-banner mt-12">Mode: LocalStorage Offline Demo</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Printable Toto QR Sticker Modal -->
+  <div id="qrModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card">
+      <div class="card-header-row">
+        <h3 id="qrModalTitle" class="card-title mb-0" data-i18n="qrModalTitle">Printable Toto QR Sticker</h3>
+        <button type="button" id="closeQrModalBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+      </div>
+      <div class="qr-preview-wrap">
+        <canvas id="qrStickerCanvas" width="900" height="1180"></canvas>
+      </div>
+      <div class="inline-actions mt-12">
+        <button type="button" id="downloadQrPngBtn" class="btn btn-emerald btn-block" data-i18n="saveStickerPngBtn">Download PNG Sticker</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

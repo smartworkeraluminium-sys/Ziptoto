@@ -1,4 +1,4 @@
-/* ZipToto v1 — Calm Matte Professional Theme */
+/* ZipToto v1.1 — Calm Matte Professional Theme (Shared Across Customer, Driver & Admin Apps) */
 :root {
   --bg-page: #F1F3F5;
   --bg-card: #FFFFFF;
@@ -93,6 +93,10 @@ body {
   flex-shrink: 0;
 }
 
+.brand-mark.charcoal-mark {
+  background-color: var(--charcoal);
+}
+
 .brand-title {
   font-size: 16px;
   font-weight: 700;
@@ -111,6 +115,15 @@ body {
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 1px 6px;
+}
+
+.role-badge-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: var(--charcoal);
+  border-radius: 999px;
+  padding: 2px 8px;
 }
 
 .brand-sub {
@@ -168,34 +181,6 @@ body {
 .lang-btn.active {
   background-color: var(--charcoal);
   color: #FFFFFF;
-}
-
-/* Role Tabs */
-.role-tabs {
-  max-width: 720px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--border);
-}
-
-.role-tab {
-  border: none;
-  background-color: var(--bg-card);
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 11px 8px;
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.role-tab.active {
-  color: var(--emerald);
-  border-bottom-color: var(--emerald);
-  background-color: #FFFFFF;
 }
 
 /* Main Container */
@@ -256,14 +241,17 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   background-color: var(--bg-card);
 }
 
-.map-mode-group {
+.map-mode-group,
+.map-right-tools {
   display: flex;
+  align-items: center;
   gap: 6px;
 }
 
@@ -287,7 +275,7 @@ body {
 
 .ride-map {
   width: 100%;
-  height: 255px;
+  height: 265px;
   background-color: #E5E7EB;
   z-index: 1;
 }
@@ -322,6 +310,79 @@ body {
   width: 1px;
   height: 26px;
   background-color: var(--border);
+}
+
+/* Admin Mini-Map Pin Picker */
+.mini-map-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+}
+
+.mini-map-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background-color: #FFFFFF;
+}
+
+.mini-map-hint {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.admin-stop-map {
+  width: 100%;
+  height: 220px;
+  background-color: #E5E7EB;
+  z-index: 1;
+}
+
+/* Quick-Tap Local Stops Chips */
+.quick-stops-wrap {
+  margin-top: 8px;
+  padding: 10px 11px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.quick-stops-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+}
+
+.quick-stops-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stop-chip {
+  border: 1px solid var(--border-strong);
+  background-color: #FFFFFF;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.stop-chip:hover {
+  border-color: var(--emerald);
+  background-color: var(--emerald-soft);
+  color: #065F46;
 }
 
 /* Form Controls */
@@ -381,7 +442,7 @@ body {
   gap: 8px;
 }
 
-/* Autocomplete */
+/* Autocomplete Dropdown */
 .autocomplete-wrap {
   position: relative;
 }
@@ -391,14 +452,14 @@ body {
   left: 0;
   right: 0;
   top: 100%;
-  z-index: 500;
+  z-index: 600;
   background-color: #FFFFFF;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   margin-top: 4px;
-  max-height: 210px;
+  max-height: 240px;
   overflow-y: auto;
-  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.08);
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.09);
 }
 
 .suggestion-item {
@@ -412,6 +473,10 @@ body {
   color: var(--text-main);
   border-bottom: 1px solid var(--border);
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .suggestion-item:last-child {
@@ -420,6 +485,35 @@ body {
 
 .suggestion-item:hover {
   background-color: var(--bg-subtle);
+}
+
+.suggestion-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.suggestion-title {
+  font-weight: 600;
+  color: var(--text-main);
+  font-size: 13px;
+}
+
+.suggestion-sub {
+  font-size: 11.5px;
+  color: var(--text-soft);
+}
+
+.local-stop-badge {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--emerald);
+  background-color: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  border-radius: 999px;
+  padding: 2px 7px;
+  white-space: nowrap;
 }
 
 /* Dots */
