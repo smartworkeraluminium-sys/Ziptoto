@@ -16,7 +16,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=35" />
+  <link rel="stylesheet" href="style.css?v=36" />
 </head>
 <body data-app-role="passenger">
   <!-- Top Sticky Header -->
@@ -249,6 +249,15 @@
         <div id="bookingBottomSheet" class="card bottom-sheet-card">
           <div class="sheet-handle" aria-hidden="true"></div>
 
+          <!-- Dismissible GPS Off / Denied Prompt Banner -->
+          <div id="gpsOffPromptBanner" class="gps-prompt-banner hidden" role="alert">
+            <div class="gps-prompt-top">
+              <span class="gps-prompt-text" data-i18n="gpsOffBannerText">📍 Turn on Phone GPS to auto-detect your pickup</span>
+              <button type="button" id="gpsBannerDismissBtn" class="btn btn-ghost btn-xs" aria-label="Dismiss">✕</button>
+            </div>
+            <button type="button" id="gpsRetryDetectBtn" class="btn btn-emerald btn-sm btn-block mt-8" data-i18n="detectMyLocationBtn">📍 Detect My Location</button>
+          </div>
+
           <div class="field-group autocomplete-wrap mb-10">
             <label for="pickupInput" class="field-label">
               <span class="dot emerald inline-dot"></span>
@@ -258,6 +267,7 @@
               <input type="text" id="pickupInput" class="input" data-i18n-placeholder="pickupPlaceholder" placeholder="Search village, para, station or tap map..." autocomplete="off" />
               <button type="button" id="searchPickupBtn" class="btn btn-outline btn-xs" data-i18n="searchBtn">Search</button>
             </div>
+            <div id="pickupGpsStatus" class="gps-detecting-status hidden" data-i18n="detectingLocationStatus">📍 Detecting your location...</div>
             <div id="pickupSuggestions" class="suggestions-list hidden"></div>
           </div>
 
@@ -600,11 +610,11 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=35"></script>
+  <script src="app.js?v=36"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=35").catch(function () {});
+        navigator.serviceWorker.register("./sw.js?v=36").catch(function () {});
       });
     }
   </script>

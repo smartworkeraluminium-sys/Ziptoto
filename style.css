@@ -2605,3 +2605,33 @@ body {
     font-size: 0.76rem;
   }
 }
+
+/* ===================== v3.6 AUTO-GPS STATUS & PROMPT BANNER (MATTE UI) ===================== */
+.gps-prompt-banner {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+}
+
+.gps-prompt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gps-prompt-text {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.gps-detecting-status {
+  margin-top: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #059669;
+}

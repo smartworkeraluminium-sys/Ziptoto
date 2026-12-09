@@ -41,6 +41,10 @@
       googleEmbedFreeBtn: "Google Map (Free View)",
       liveArrowNavBtn: "Live Arrow Nav",
       detectGps: "Use GPS",
+      detectingLocationStatus: "📍 Detecting your location...",
+      gpsOffBannerText: "📍 Turn on Phone GPS to auto-detect your pickup",
+      detectMyLocationBtn: "📍 Detect My Location",
+      toastGpsUnavailable: "Could not get GPS fix. Please turn on Phone Location and try again.",
       distanceLabel: "Distance",
       etaLabel: "Est. Time",
       routeSourceLabel: "Route",
@@ -496,6 +500,10 @@
       googleEmbedFreeBtn: "Google Map (ফ্রি ভিউ)",
       liveArrowNavBtn: "লাইভ অ্যারো ম্যাপ",
       detectGps: "GPS ব্যবহার করুন",
+      detectingLocationStatus: "📍 আপনার লোকেশন খোঁজা হচ্ছে...",
+      gpsOffBannerText: "📍 অটো পিকআপ লোকেশনের জন্য ফোনের GPS চালু করুন",
+      detectMyLocationBtn: "📍 আমার লোকেশন খুঁজুন",
+      toastGpsUnavailable: "GPS পাওয়া যায়নি। ফোনের লোকেশন অন করে আবার চেষ্টা করুন।",
       distanceLabel: "দূরত্ব",
       etaLabel: "সময়",
       routeSourceLabel: "রুট",
@@ -951,6 +959,10 @@
       googleEmbedFreeBtn: "Google Map (फ्री व्यू)",
       liveArrowNavBtn: "लाइव ऐरो मैप",
       detectGps: "GPS उपयोग करें",
+      detectingLocationStatus: "📍 आपका लोकेशन खोजा जा रहा है...",
+      gpsOffBannerText: "📍 ऑटो पिकअप के लिए फोन का GPS चालू करें",
+      detectMyLocationBtn: "📍 मेरा लोकेशन खोजें",
+      toastGpsUnavailable: "GPS नहीं मिला। कृपया फोन की लोकेशन चालू करके फिर प्रयास करें।",
       distanceLabel: "दूरी",
       etaLabel: "समय",
       routeSourceLabel: "रूट",
@@ -2904,23 +2916,40 @@
     syncPassengerMovingDriverArrow();
     syncApprovedCustomRoadsOnMap(state.map, "passengerCustomRoadLayers");
 
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        function (pos) {
-          const lat = pos.coords.latitude;
-          const lng = pos.coords.longitude;
-          if (haversineKm(lat, lng, state.booking.drop.lat, state.booking.drop.lng) > 80) {
-            setLocationPoint("drop", lat + 0.012, lng + 0.012, null);
-            reverseGeocode(lat + 0.012, lng + 0.012, "drop");
-          }
-          setLocationPoint("pickup", lat, lng, null);
-          if (state.map) state.map.setView([lat, lng], 15);
-          reverseGeocode(lat, lng, "pickup");
-        },
-        function () {},
-        { enableHighAccuracy: false, timeout: 5000 }
-      );
+    autoDetectCustomerPickupGps(true);
+  }
+
+  function autoDetectCustomerPickupGps(isAuto) {
+    const statusEl = $("pickupGpsStatus");
+    const bannerEl = $("gpsOffPromptBanner");
+    if (!navigator.geolocation) {
+      if (statusEl) statusEl.classList.add("hidden");
+      if (bannerEl) bannerEl.classList.remove("hidden");
+      if (!isAuto) showToast(t("toastGpsUnavailable"));
+      return;
     }
+    if (statusEl) statusEl.classList.remove("hidden");
+    navigator.geolocation.getCurrentPosition(
+      function (pos) {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        if (statusEl) statusEl.classList.add("hidden");
+        if (bannerEl) bannerEl.classList.add("hidden");
+        if (haversineKm(lat, lng, state.booking.drop.lat, state.booking.drop.lng) > 80) {
+          setLocationPoint("drop", lat + 0.012, lng + 0.012, null);
+          reverseGeocode(lat + 0.012, lng + 0.012, "drop");
+        }
+        setLocationPoint("pickup", lat, lng, null);
+        if (state.map) state.map.setView([lat, lng], 16);
+        reverseGeocode(lat, lng, "pickup");
+      },
+      function () {
+        if (statusEl) statusEl.classList.add("hidden");
+        if (bannerEl) bannerEl.classList.remove("hidden");
+        if (!isAuto) showToast(t("toastGpsUnavailable"));
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 }
+    );
   }
 
   function updatePassengerLiveEtaBadge(activeRide, drv) {
@@ -6050,11 +6079,17 @@
     if ($("mapLayerToggleBtn")) $("mapLayerToggleBtn").addEventListener("click", togglePassengerMapLayer);
     if ($("detectGpsBtn")) {
       $("detectGpsBtn").addEventListener("click", function () {
-        detectUserGps(function (lat, lng) {
-          setLocationPoint("pickup", lat, lng, null);
-          if (state.map) state.map.setView([lat, lng], 16);
-          reverseGeocode(lat, lng, "pickup");
-        });
+        autoDetectCustomerPickupGps(false);
+      });
+    }
+    if ($("gpsRetryDetectBtn")) {
+      $("gpsRetryDetectBtn").addEventListener("click", function () {
+        autoDetectCustomerPickupGps(false);
+      });
+    }
+    if ($("gpsBannerDismissBtn") && $("gpsOffPromptBanner")) {
+      $("gpsBannerDismissBtn").addEventListener("click", function () {
+        $("gpsOffPromptBanner").classList.add("hidden");
       });
     }
 
@@ -6159,6 +6194,7 @@
         renderPassengerView();
         setTimeout(function () {
           if (state.map) state.map.invalidateSize();
+          autoDetectCustomerPickupGps(true);
         }, 180);
         showToast(t("toastProfileSaved"));
       });
