@@ -16,7 +16,7 @@
   <link rel="manifest" href="./manifest-driver.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect x='6' y='6' width='180' height='180' rx='38' fill='%2318181B' stroke='%23059669' stroke-width='12'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='82' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect x='6' y='6' width='180' height='180' rx='38' fill='%2318181B' stroke='%23059669' stroke-width='12'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='82' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=31" />
+  <link rel="stylesheet" href="style.css?v=34" />
 </head>
 <body data-app-role="driver">
   <!-- Top Sticky Header (Driver / Captain App Only) -->
@@ -68,18 +68,21 @@
         <!-- Tab 1: Driver Login -->
         <form id="driverLoginForm" class="mt-12">
           <h2 class="card-title" data-i18n="driverLoginTitle">Captain Sign In</h2>
-          <p class="helper-text" data-i18n="driverLoginHint">Enter your registered 10-digit mobile number and 4-digit secret PIN.</p>
+          <p class="helper-text" data-i18n="driverLoginHint">Enter your registered 10-digit mobile number and your password.</p>
           <div class="field-group">
             <label for="loginDriverPhone" class="field-label" data-i18n="driverPhoneLabel">Mobile Number</label>
             <input type="tel" id="loginDriverPhone" class="input" maxlength="10" inputmode="numeric" required data-i18n-placeholder="phonePlaceholder" placeholder="10-digit number" />
           </div>
           <div class="field-group">
-            <label for="loginDriverPin" class="field-label" data-i18n="driverPinLabel">4-Digit Secret PIN</label>
-            <input type="password" id="loginDriverPin" class="input otp-input" maxlength="4" inputmode="numeric" required placeholder="1234" />
+            <label for="loginDriverPin" class="field-label" data-i18n="driverPasswordLabel">Password</label>
+            <div class="password-input-wrap">
+              <input type="password" id="loginDriverPin" class="input" maxlength="20" required autocomplete="current-password" data-i18n-placeholder="passwordPlaceholder" placeholder="Enter password (6-20 chars)" />
+              <button type="button" class="pw-eye-btn" data-toggle-pw="loginDriverPin" aria-label="Show or hide password">👁️</button>
+            </div>
           </div>
-          <button type="submit" class="btn btn-emerald btn-block btn-lg" data-i18n="driverLoginBtn">Login to Captain App</button>
-          <div class="info-banner mt-12" data-i18n="demoDriverLoginHint">
-            Demo Captain Login: 9830011223 (Toto 5-Seat) or 9830077665 (SUV 6-Seat) • PIN: 1234
+          <button type="submit" class="btn btn-emerald btn-block btn-lg" data-i18n="driverLoginBtn">Login to Rider App</button>
+          <div class="forgot-pw-row mt-10">
+            <a href="tel:9239413517" class="btn btn-outline btn-sm btn-block" data-i18n="callAdminResetBtn">📞 Forgot Password? Call Admin (9239413517)</a>
           </div>
         </form>
 
@@ -100,8 +103,11 @@
 
           <div class="row-2col">
             <div class="field-group">
-              <label for="regDriverPin" class="field-label" data-i18n="createPinLabel">Create 4-Digit Login PIN</label>
-              <input type="password" id="regDriverPin" class="input otp-input" maxlength="4" inputmode="numeric" required placeholder="1234" />
+              <label for="regDriverPin" class="field-label" data-i18n="createPasswordLabel">Create Password (6-20 chars)</label>
+              <div class="password-input-wrap">
+                <input type="password" id="regDriverPin" class="input" minlength="6" maxlength="20" required autocomplete="new-password" data-i18n-placeholder="newPasswordPlaceholder" placeholder="Letters &amp; numbers (6-20 chars)" />
+                <button type="button" class="pw-eye-btn" data-toggle-pw="regDriverPin" aria-label="Show or hide password">👁️</button>
+              </div>
             </div>
             <div class="field-group">
               <label for="regDriverVehicleCombo" class="field-label" data-i18n="vehicleAndSeatsLabel">Vehicle Type &amp; Seats</label>
@@ -236,6 +242,7 @@
               <button type="button" id="openAddPlaceBtn" class="btn btn-outline btn-xs" data-i18n="addMissingPlaceBtn">➕ Add Missing Place</button>
               <button type="button" id="driverRecordRoadBtn" class="btn btn-outline btn-xs" data-i18n="recordRoadBtn">🛣️ Record Road</button>
               <button type="button" id="driverToggleRechargeBtn" class="btn btn-outline btn-xs" data-i18n="passRechargeBtn">Pass &amp; Recharge</button>
+              <button type="button" id="driverChangePwBtn" class="btn btn-outline btn-xs" data-i18n="changePasswordBtn">🔑 Change Password</button>
               <button type="button" id="driverQrStickerBtn" class="btn btn-emerald btn-xs" data-i18n="downloadQrStickerBtn">Download Toto QR Sticker (PNG)</button>
             </div>
           </div>
@@ -287,7 +294,7 @@
               <button type="button" id="driverFsRerouteBtn" class="btn btn-charcoal btn-xs fs-action-btn" data-i18n="rerouteBtn">Re-route</button>
               <button type="button" id="driverFsSwitchRouteBtn" class="btn btn-outline btn-xs fs-action-btn" data-i18n="switchRouteBtn">Switch Route</button>
               <a id="driverFsGmapsBtn" href="#" target="_blank" rel="noopener" class="btn btn-emerald btn-xs fs-action-btn" data-i18n="googleMapsShortBtn">Google Maps</a>
-              <a id="driverFsCallBtn" href="tel:" class="btn btn-outline btn-xs fs-action-btn" data-i18n="callShortBtn">Call</a>
+              
             </div>
           </div>
 
@@ -314,7 +321,7 @@
               <div id="dRidePassengerName" class="driver-name">—</div>
               <div id="dRideFareMeta" class="driver-meta">—</div>
             </div>
-            <a id="dCallPassengerBtn" href="tel:" class="btn btn-outline btn-sm" data-i18n="callPassenger">Call Passenger</a>
+            <span class="muted-pill" data-i18n="phoneHiddenBadge">🔒 Phone Hidden</span>
           </div>
 
           <div class="row-2col mt-10">
@@ -498,15 +505,50 @@
   </div>
 
   <!-- Toast Notification -->
+    <!-- Rider Change Password Modal -->
+  <div id="driverChangePwModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="changePwModalTitle">
+    <div class="modal-card">
+      <div class="card-header-row">
+        <h3 id="changePwModalTitle" class="card-title mb-0" data-i18n="changePasswordTitle">Change Password</h3>
+        <button type="button" id="closeChangePwBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+      </div>
+      <div id="drvForcePwBanner" class="sched-ride-banner hidden mt-8" data-i18n="mustChangePwBanner">Admin reset your password. Please set your own new password (6-20 chars) before going online.</div>
+      <form id="driverChangePwForm" class="mt-12">
+        <div id="drvCurPwGroup" class="field-group">
+          <label for="drvCurPwInput" class="field-label" data-i18n="currentPasswordLabel">Current Password</label>
+          <div class="password-input-wrap">
+            <input type="password" id="drvCurPwInput" class="input" maxlength="20" autocomplete="current-password" />
+            <button type="button" class="pw-eye-btn" data-toggle-pw="drvCurPwInput" aria-label="Show or hide password">👁️</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="drvNewPwInput" class="field-label" data-i18n="newPasswordLabel">New Password (6-20 chars)</label>
+          <div class="password-input-wrap">
+            <input type="password" id="drvNewPwInput" class="input" minlength="6" maxlength="20" required autocomplete="new-password" data-i18n-placeholder="newPasswordPlaceholder" placeholder="Letters &amp; numbers (6-20 chars)" />
+            <button type="button" class="pw-eye-btn" data-toggle-pw="drvNewPwInput" aria-label="Show or hide password">👁️</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="drvConfirmPwInput" class="field-label" data-i18n="confirmPasswordLabel">Confirm New Password</label>
+          <div class="password-input-wrap">
+            <input type="password" id="drvConfirmPwInput" class="input" minlength="6" maxlength="20" required autocomplete="new-password" data-i18n-placeholder="confirmPasswordPlaceholder" placeholder="Re-enter new password" />
+            <button type="button" class="pw-eye-btn" data-toggle-pw="drvConfirmPwInput" aria-label="Show or hide password">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-emerald btn-block btn-lg" data-i18n="saveNewPasswordBtn">Save New Password</button>
+      </form>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="app.js?v=31"></script>
+  <script src="app.js?v=34"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=31").catch(function () {});
+        navigator.serviceWorker.register("./sw.js?v=34").catch(function () {});
       });
     }
   </script>

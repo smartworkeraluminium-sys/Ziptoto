@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=31" />
+  <link rel="stylesheet" href="style.css?v=34" />
 </head>
 <body data-app-role="admin">
   <!-- Top Sticky Header (Owner Office / Admin Portal Only) -->
@@ -44,9 +44,12 @@
       <!-- Admin PIN Lock Screen -->
       <div id="adminLockCard" class="card lock-card">
         <h2 class="card-title" data-i18n="adminLockTitle">Admin Panel Locked</h2>
-        <p class="helper-text" data-i18n="adminLockHint">Enter Admin PIN to manage fares, dispatch radius, riders, UTRs, local stops, Google Maps key, and Firebase sync (Default: 1234).</p>
+        <p class="helper-text" data-i18n="adminLockHint">Enter Admin Password to manage fares, dispatch radius, riders, UTRs, local stops, Google Maps key, and Firebase sync.</p>
         <form id="adminPinForm" class="pin-form">
-          <input type="password" id="adminPinInput" class="input otp-input" maxlength="8" inputmode="numeric" placeholder="1234" required />
+          <div class="password-input-wrap" style="flex:1;">
+            <input type="password" id="adminPinInput" class="input" maxlength="20" autocomplete="current-password" data-i18n-placeholder="adminPasswordPlaceholder" placeholder="Enter Admin Password" required />
+            <button type="button" class="pw-eye-btn" data-toggle-pw="adminPinInput" aria-label="Show or hide password">👁️</button>
+          </div>
           <button type="submit" class="btn btn-charcoal" data-i18n="unlockBtn">Unlock</button>
         </form>
       </div>
@@ -379,8 +382,11 @@
                   <input type="text" id="cfgAdminUpi" class="input" placeholder="ziptoto@upi" />
                 </div>
                 <div class="field-group">
-                  <label for="cfgAdminPin" class="field-label" data-i18n="adminPinLabel">Admin PIN</label>
-                  <input type="text" id="cfgAdminPin" class="input" maxlength="8" placeholder="1234" />
+                  <label for="cfgAdminPin" class="field-label" data-i18n="adminPasswordLabel">New Admin Password (6-20 chars)</label>
+                  <div class="password-input-wrap">
+                    <input type="password" id="cfgAdminPin" class="input" maxlength="20" autocomplete="new-password" data-i18n-placeholder="adminNewPasswordPlaceholder" placeholder="Leave blank to keep current" />
+                    <button type="button" class="pw-eye-btn" data-toggle-pw="cfgAdminPin" aria-label="Show or hide password">👁️</button>
+                  </div>
                 </div>
               </div>
               <div class="field-group mb-0">
@@ -457,15 +463,39 @@
   </div>
 
   <!-- Toast Notification -->
+    <!-- Admin Reset Rider Password Modal -->
+  <div id="adminResetPwModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="adminResetPwTitle">
+    <div class="modal-card">
+      <div class="card-header-row">
+        <h3 id="adminResetPwTitle" class="card-title mb-0" data-i18n="adminResetPwTitle">Reset Rider Password</h3>
+        <button type="button" id="closeAdminResetPwBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+      </div>
+      <div id="adminResetTargetInfo" class="driver-meta mt-8">—</div>
+      <form id="adminResetPwForm" class="mt-12">
+        <input type="hidden" id="adminResetDriverId" />
+        <div class="field-group">
+          <label for="adminTempPwInput" class="field-label" data-i18n="tempPasswordLabel">Temporary Password (6-20 chars)</label>
+          <div class="password-input-wrap">
+            <input type="password" id="adminTempPwInput" class="input" minlength="6" maxlength="20" required data-i18n-placeholder="tempPasswordPlaceholder" placeholder="Set temporary password" />
+            <button type="button" class="pw-eye-btn" data-toggle-pw="adminTempPwInput" aria-label="Show or hide password">👁️</button>
+          </div>
+          <button type="button" id="adminGenTempPwBtn" class="btn btn-outline btn-xs mt-8" data-i18n="genTempPwBtn">🎲 Generate Temp Password</button>
+        </div>
+        <p class="helper-text" data-i18n="tempPasswordHint">The Rider will be required to change this temporary password immediately after signing in.</p>
+        <button type="submit" class="btn btn-emerald btn-block mt-10" data-i18n="saveTempPwBtn">Set Temporary Password</button>
+      </form>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="app.js?v=31"></script>
+  <script src="app.js?v=34"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=31").catch(function () {});
+        navigator.serviceWorker.register("./sw.js?v=34").catch(function () {});
       });
     }
   </script>

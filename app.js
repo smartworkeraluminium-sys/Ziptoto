@@ -134,7 +134,7 @@
       utrPlaceholder: "e.g. 434219876543",
       submitUtrBtn: "Submit UTR for Approval",
       adminLockTitle: "Admin Panel Locked",
-      adminLockHint: "Enter Admin PIN to manage fares, dispatch radius, riders, UTRs, local stops, Google Maps key, and Firebase sync (Default: 1234).",
+      adminLockHint: "Enter Admin Password to manage fares, dispatch radius, riders, UTRs, local stops, Google Maps key, and Firebase sync.",
       unlockBtn: "Unlock",
       adminDashboardTitle: "ZipToto Admin Control",
       adminDashboardSub: "Manage fares, riders, UTR approvals & cloud sync",
@@ -312,6 +312,36 @@
       toastScheduledRideBooked: "Scheduled for {time}! Start OTP: {otp}",
       toastDriverArrived: "Marked arrived at pickup! Ask passenger for 4-digit OTP.",
       riderArrivedShareOtp: "📍 Rider has arrived at pickup — Share OTP",
+      driverPasswordLabel: "Password",
+      passwordPlaceholder: "Enter password (6-20 chars)",
+      createPasswordLabel: "Create Password (6-20 chars)",
+      newPasswordPlaceholder: "Letters & numbers (6-20 chars)",
+      confirmPasswordPlaceholder: "Re-enter new password",
+      callAdminResetBtn: "📞 Forgot Password? Call Admin (9239413517)",
+      changePasswordBtn: "🔑 Change Password",
+      changePasswordTitle: "Change Password",
+      mustChangePwBanner: "Admin reset your password. Please set your own new password (6-20 chars) before going online.",
+      currentPasswordLabel: "Current Password",
+      newPasswordLabel: "New Password (6-20 chars)",
+      confirmPasswordLabel: "Confirm New Password",
+      saveNewPasswordBtn: "Save New Password",
+      adminPasswordPlaceholder: "Enter Admin Password",
+      adminPasswordLabel: "New Admin Password (6-20 chars)",
+      adminNewPasswordPlaceholder: "Leave blank to keep current",
+      adminResetPwBtn: "🔑 Reset Password",
+      adminResetPwTitle: "Reset Rider Password",
+      tempPasswordLabel: "Temporary Password (6-20 chars)",
+      tempPasswordPlaceholder: "Set temporary password",
+      genTempPwBtn: "🎲 Generate Temp Password",
+      tempPasswordHint: "The Rider will be required to change this temporary password immediately after signing in.",
+      saveTempPwBtn: "Set Temporary Password",
+      phoneHiddenBadge: "🔒 Phone Hidden",
+      toastWeakPassword: "Use a stronger password (6-20 chars, avoid 1234, 123456, 0000, password).",
+      toastPwMismatch: "New password and confirm password do not match.",
+      toastCurPwWrong: "Current password is incorrect.",
+      toastPwUpdated: "Password updated securely!",
+      toastTempPwSaved: "Temporary password set! Rider must change it on next login.",
+      toastMustChangePwFirst: "Please set your new personal password first before going online.",
       boostFareLabel: "Need faster pickup? Boost fare:",
       toastFareBoosted: "Added +₹{amt} boost! Nearby riders notified.",
       toastSavedPlace: "Saved as your {slot}!",
@@ -559,7 +589,7 @@
       utrPlaceholder: "যেমন: 434219876543",
       submitUtrBtn: "অ্যাপ্রুভালের জন্য UTR জমা দিন",
       adminLockTitle: "অ্যাডমিন প্যানেল লক করা আছে",
-      adminLockHint: "ভাড়া, ডিসপ্যাচ রেডিয়াস, রাইডার, UTR, লোকাল স্টপ এবং Firebase পরিচালনা করতে PIN দিন (ডিফল্ট: 1234)।",
+      adminLockHint: "ভাড়া, ডিসপ্যাচ রেডিয়াস, রাইডার, UTR, লোকাল স্টপ এবং Firebase পরিচালনা করতে অ্যাডমিন পাসওয়ার্ড দিন।",
       unlockBtn: "আনলক করুন",
       adminDashboardTitle: "ZipToto অ্যাডমিন কন্ট্রোল",
       adminDashboardSub: "ভাড়া, রাইডার, UTR অ্যাপ্রুভাল ও ক্লাউড সিঙ্ক",
@@ -737,6 +767,36 @@
       toastScheduledRideBooked: "{time}-এর জন্য বুক হয়েছে! স্টার্ট OTP: {otp}",
       toastDriverArrived: "পিকআপে পৌঁছানো মার্ক হয়েছে! যাত্রীর থেকে 4-সংখ্যার OTP নিন।",
       riderArrivedShareOtp: "📍 রাইডার পিকআপে পৌঁছে গেছেন — OTP দিন",
+      driverPasswordLabel: "পাসওয়ার্ড",
+      passwordPlaceholder: "পাসওয়ার্ড দিন (6-20 অক্ষর)",
+      createPasswordLabel: "পাসওয়ার্ড তৈরি করুন (6-20 অক্ষর)",
+      newPasswordPlaceholder: "অক্ষর ও সংখ্যা (6-20 অক্ষর)",
+      confirmPasswordPlaceholder: "আবার নতুন পাসওয়ার্ড দিন",
+      callAdminResetBtn: "📞 পাসওয়ার্ড ভুলে গেছেন? অ্যাডমিনকে কল করুন (9239413517)",
+      changePasswordBtn: "🔑 পাসওয়ার্ড বদলান",
+      changePasswordTitle: "পাসওয়ার্ড পরিবর্তন করুন",
+      mustChangePwBanner: "অ্যাডমিন আপনার পাসওয়ার্ড রিসেট করেছেন। অনলাইন যাওয়ার আগে নতুন পাসওয়ার্ড (6-20 অক্ষর) সেট করুন।",
+      currentPasswordLabel: "বর্তমান পাসওয়ার্ড",
+      newPasswordLabel: "নতুন পাসওয়ার্ড (6-20 অক্ষর)",
+      confirmPasswordLabel: "নতুন পাসওয়ার্ড নিশ্চিত করুন",
+      saveNewPasswordBtn: "নতুন পাসওয়ার্ড সেভ করুন",
+      adminPasswordPlaceholder: "অ্যাডমিন পাসওয়ার্ড দিন",
+      adminPasswordLabel: "নতুন অ্যাডমিন পাসওয়ার্ড (6-20 অক্ষর)",
+      adminNewPasswordPlaceholder: "একই রাখতে খালি রাখুন",
+      adminResetPwBtn: "🔑 পাসওয়ার্ড রিসেট",
+      adminResetPwTitle: "রাইডার পাসওয়ার্ড রিসেট",
+      tempPasswordLabel: "অস্থায়ী পাসওয়ার্ড (6-20 অক্ষর)",
+      tempPasswordPlaceholder: "অস্থায়ী পাসওয়ার্ড লিখুন",
+      genTempPwBtn: "🎲 অস্থায়ী পাসওয়ার্ড তৈরি করুন",
+      tempPasswordHint: "পরের বার লগইন করার সাথে সাথে রাইডারকে নিজের নতুন পাসওয়ার্ড সেট করতে হবে।",
+      saveTempPwBtn: "অস্থায়ী পাসওয়ার্ড সেট করুন",
+      phoneHiddenBadge: "🔒 নম্বর গোপন",
+      toastWeakPassword: "শক্তিশালী পাসওয়ার্ড দিন (6-20 অক্ষর; 1234, 123456, 0000, password এড়িয়ে চলুন)।",
+      toastPwMismatch: "নতুন পাসওয়ার্ড এবং কনফার্ম পাসওয়ার্ড মেলেনি।",
+      toastCurPwWrong: "বর্তমান পাসওয়ার্ড সঠিক নয়।",
+      toastPwUpdated: "পাসওয়ার্ড নিরাপদে আপডেট হয়েছে!",
+      toastTempPwSaved: "অস্থায়ী পাসওয়ার্ড সেট হয়েছে! রাইডার লগইনের পর এটি বদলাবেন।",
+      toastMustChangePwFirst: "অনলাইন যাওয়ার আগে অনুগ্রহ করে নিজের নতুন পাসওয়ার্ড সেট করুন।",
       boostFareLabel: "দ্রুত রাইড চান? ভাড়া বুস্ট করুন:",
       toastFareBoosted: "+₹{amt} বুস্ট যোগ হয়েছে! কাছের রাইডারদের জানানো হয়েছে।",
       toastSavedPlace: "আপনার {slot} হিসেবে সেভ হয়েছে!",
@@ -984,7 +1044,7 @@
       utrPlaceholder: "जैसे: 434219876543",
       submitUtrBtn: "अप्रूवल के लिए UTR सबमिट करें",
       adminLockTitle: "एडमिन पैनल लॉक है",
-      adminLockHint: "किराया, डिस्पैच रेडियस, राइडर, UTR, लोकल स्टॉप और Firebase मैनेज करने के लिए PIN दर्ज करें (डिफ़ॉल्ट: 1234)।",
+      adminLockHint: "किराया, डिस्पैच रेडियस, राइडर, UTR, लोकल स्टॉप और Firebase मैनेज करने के लिए एडमिन पासवर्ड दर्ज करें।",
       unlockBtn: "अनलॉक करें",
       adminDashboardTitle: "ZipToto एडमिन कंट्रोल",
       adminDashboardSub: "किराया, राइडर, UTR अप्रूवल और क्लाउड सिंक",
@@ -1162,6 +1222,36 @@
       toastScheduledRideBooked: "{time} के लिए शेड्यूल हो गया! स्टार्ट OTP: {otp}",
       toastDriverArrived: "पिकअप पर पहुँचना मार्क हो गया! यात्री से 4-अंकों का OTP लें।",
       riderArrivedShareOtp: "📍 राइडर पिकअप पर पहुँच गए हैं — OTP साझा करें",
+      driverPasswordLabel: "पासवर्ड",
+      passwordPlaceholder: "पासवर्ड दर्ज करें (6-20 अक्षर)",
+      createPasswordLabel: "पासवर्ड बनाएँ (6-20 अक्षर)",
+      newPasswordPlaceholder: "अक्षर व अंक (6-20 अक्षर)",
+      confirmPasswordPlaceholder: "नया पासवर्ड दोबारा लिखें",
+      callAdminResetBtn: "📞 पासवर्ड भूल गए? एडमिन को कॉल करें (9239413517)",
+      changePasswordBtn: "🔑 पासवर्ड बदलें",
+      changePasswordTitle: "पासवर्ड बदलें",
+      mustChangePwBanner: "एडमिन ने आपका पासवर्ड रीसेट किया है। ऑनलाइन जाने से पहले अपना नया पासवर्ड (6-20 अक्षर) सेट करें।",
+      currentPasswordLabel: "वर्तमान पासवर्ड",
+      newPasswordLabel: "नया पासवर्ड (6-20 अक्षर)",
+      confirmPasswordLabel: "नया पासवर्ड कन्फर्म करें",
+      saveNewPasswordBtn: "नया पासवर्ड सेव करें",
+      adminPasswordPlaceholder: "एडमिन पासवर्ड दर्ज करें",
+      adminPasswordLabel: "नया एडमिन पासवर्ड (6-20 अक्षर)",
+      adminNewPasswordPlaceholder: "वर्तमान रखने के लिए खाली छोड़ें",
+      adminResetPwBtn: "🔑 पासवर्ड रीसेट",
+      adminResetPwTitle: "राइडर पासवर्ड रीसेट करें",
+      tempPasswordLabel: "अस्थायी पासवर्ड (6-20 अक्षर)",
+      tempPasswordPlaceholder: "अस्थायी पासवर्ड सेट करें",
+      genTempPwBtn: "🎲 अस्थायी पासवर्ड बनाएँ",
+      tempPasswordHint: "अगले लॉगिन पर राइडर को तुरंत अपना नया व्यक्तिगत पासवर्ड सेट करना होगा।",
+      saveTempPwBtn: "अस्थायी पासवर्ड सेट करें",
+      phoneHiddenBadge: "🔒 नंबर गोपनीय",
+      toastWeakPassword: "मजबूत पासवर्ड चुनें (6-20 अक्षर; 1234, 123456, 0000, password से बचें)।",
+      toastPwMismatch: "नया पासवर्ड और कन्फर्म पासवर्ड मेल नहीं खाते।",
+      toastCurPwWrong: "वर्तमान पासवर्ड गलत है।",
+      toastPwUpdated: "पासवर्ड सुरक्षित रूप से अपडेट हो गया!",
+      toastTempPwSaved: "अस्थायी पासवर्ड सेट हो गया! राइडर अगले लॉगिन पर इसे बदलेंगे।",
+      toastMustChangePwFirst: "ऑनलाइन जाने से पहले कृपया अपना नया पासवर्ड सेट करें।",
       boostFareLabel: "जल्दी राइड चाहिए? किराया बूस्ट करें:",
       toastFareBoosted: "+₹{amt} बूस्ट जोड़ा गया! पास के राइडरों को सूचित किया गया।",
       toastSavedPlace: "आपके {slot} के रूप में सेव हो गया!",
@@ -1823,6 +1913,168 @@
       }
     });
     return { trips: trips, earnings: earnings };
+  }
+
+  // ===================== v3.3 PASSWORD SECURITY & ARRIVAL ALERT =====================
+  const WEAK_PASSWORDS_SET = new Set([
+    "1234", "0000", "1111", "2222", "123456", "654321", "111111", "000000",
+    "12345678", "123456789", "987654", "password", "pass123", "admin123",
+    "ziptoto", "qwerty", "abcdef", "123123"
+  ]);
+
+  function validateStrongPassword(pw) {
+    const s = String(pw || "").trim();
+    if (s.length < 6 || s.length > 20) return false;
+    if (WEAK_PASSWORDS_SET.has(s.toLowerCase())) return false;
+    if (/^(.)\1+$/.test(s)) return false;
+    return true;
+  }
+
+  function fallbackSha256Hex(ascii) {
+    function rightRotate(value, amount) {
+      return (value >>> amount) | (value << (32 - amount));
+    }
+    const maxWord = Math.pow(2, 32);
+    let result = "";
+    const words = [];
+    const asciiBitLength = ascii.length * 8;
+    const hash = [];
+    const k = [];
+    let primeCounter = 0;
+    const isComposite = {};
+    for (let candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += "\x80";
+    while ((ascii.length % 64) - 56) ascii += "\x00";
+    for (let i = 0; i < ascii.length; i++) {
+      const j = ascii.charCodeAt(i);
+      if (j >> 8) return "";
+      words[i >> 2] |= j << (((3 - i) % 4) * 8);
+    }
+    words[words.length] = (asciiBitLength / maxWord) | 0;
+    words[words.length] = asciiBitLength;
+    for (let j = 0; j < words.length;) {
+      const w = words.slice(j, (j += 16));
+      const oldHash = hash.slice(0);
+      for (let i = 0; i < 64; i++) {
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const a = hash[0], e = hash[4];
+        const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+          ((e & hash[5]) ^ (~e & hash[6])) + k[i] +
+          (w[i] = i < 16 ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+            w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+        const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+          ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash.unshift((temp1 + temp2) | 0);
+        hash[4] = (hash[4] + temp1) | 0;
+        hash.pop();
+      }
+      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (let i = 0; i < 8; i++) {
+      for (let j = 3; j + 1; j--) {
+        const b = (hash[i] >> (j * 8)) & 255;
+        result += (b < 16 ? "0" : "") + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  async function hashPasswordSha256(plain) {
+    const str = String(plain || "").trim();
+    try {
+      if (window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") {
+        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+        const hex = Array.from(new Uint8Array(buf))
+          .map(function (b) { return b.toString(16).padStart(2, "0"); })
+          .join("");
+        return "sha256:" + hex;
+      }
+    } catch (_) {}
+    return "sha256:" + fallbackSha256Hex(unescape(encodeURIComponent(str)));
+  }
+
+  async function verifyAccountPassword(entered, storedHash, legacyPin) {
+    const clean = String(entered || "").trim();
+    if (!clean) return false;
+    if (storedHash && String(storedHash).indexOf("sha256:") === 0) {
+      const computed = await hashPasswordSha256(clean);
+      return computed === storedHash;
+    }
+    return clean === String(legacyPin || "1234").trim();
+  }
+
+  function generateTempPassword() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789@#";
+    let out = "Zt";
+    for (let i = 0; i < 6; i++) {
+      out += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return out;
+  }
+
+  function bindPasswordEyeToggles() {
+    document.querySelectorAll("[data-toggle-pw]").forEach(function (btn) {
+      if (btn.dataset.pwBound === "1") return;
+      btn.dataset.pwBound = "1";
+      btn.addEventListener("click", function () {
+        const input = $(btn.dataset.togglePw);
+        if (!input) return;
+        const showing = input.type === "text";
+        input.type = showing ? "password" : "text";
+        btn.textContent = showing ? "👁️" : "🙈";
+      });
+    });
+  }
+
+  function openDriverChangePasswordModal(forced) {
+    const modal = $("driverChangePwModal");
+    if (!modal) return;
+    const isForced = Boolean(forced);
+    if ($("drvForcePwBanner")) $("drvForcePwBanner").classList.toggle("hidden", !isForced);
+    if ($("drvCurPwGroup")) $("drvCurPwGroup").classList.toggle("hidden", isForced);
+    if ($("closeChangePwBtn")) $("closeChangePwBtn").classList.toggle("hidden", isForced);
+    if ($("drvCurPwInput")) {
+      $("drvCurPwInput").required = !isForced;
+      $("drvCurPwInput").value = "";
+    }
+    if ($("drvNewPwInput")) $("drvNewPwInput").value = "";
+    if ($("drvConfirmPwInput")) $("drvConfirmPwInput").value = "";
+    modal.classList.remove("hidden");
+  }
+
+  const arrivedAlertedRideIds = {};
+
+  function triggerCustomerArrivedSound(ride) {
+    if (!ride || !ride.driverArrived || arrivedAlertedRideIds[ride.id]) return;
+    arrivedAlertedRideIds[ride.id] = true;
+    try {
+      const ctx = ensureAudioContext();
+      if (ctx) {
+        [0, 0.32, 0.64].forEach(function (offset) {
+          const now = ctx.currentTime + offset;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.setValueAtTime(1174.66, now + 0.14);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.32, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        });
+      }
+      if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 400]);
+    } catch (_) {}
+    showToast(t("riderArrivedShareOtp"));
   }
 
   function renderQuickMsgBannerEl(el, ride) {
@@ -3783,9 +4035,7 @@
       if ($("driverFsGmapsBtn") && dest) {
         $("driverFsGmapsBtn").href = "https://www.google.com/maps/dir/?api=1&destination=" + dest.lat + "," + dest.lng;
       }
-      if ($("driverFsCallBtn")) {
-        $("driverFsCallBtn").href = "tel:" + (activeRide.passengerPhone || "");
-      }
+      // Customer phone hidden from Rider
     }
   }
 
@@ -4508,8 +4758,9 @@
             }
             if ($("pCallDriverBtn")) $("pCallDriverBtn").href = "tel:" + drv.phone;
             updatePassengerLiveEtaBadge(activeRide, drv);
-            if (activeRide.isScheduled && activeRide.status === "accepted" && activeRide.driverArrived && $("pDriverLiveEtaBadge")) {
-              $("pDriverLiveEtaBadge").textContent = t("riderArrivedShareOtp");
+            if (activeRide.status === "accepted" && activeRide.driverArrived) {
+              if ($("pDriverLiveEtaBadge")) $("pDriverLiveEtaBadge").textContent = t("riderArrivedShareOtp");
+              triggerCustomerArrivedSound(activeRide);
             }
           }
         } else {
@@ -4694,7 +4945,7 @@
         }
         if ($("dRideDrop")) $("dRideDrop").textContent = activeRide.drop.label;
         if ($("dRidePassengerName")) {
-          $("dRidePassengerName").textContent = activeRide.passengerName + " • " + activeRide.passengerPhone;
+          $("dRidePassengerName").textContent = activeRide.passengerName;
         }
         if ($("dRideFareMeta")) {
           $("dRideFareMeta").textContent =
@@ -4702,7 +4953,7 @@
             " (Ride ₹" + activeRide.fare.rideFare + " + Pickup ₹" + activeRide.fare.pickupCharge + ")" +
             " • " + activeRide.paymentMethod.toUpperCase();
         }
-        if ($("dCallPassengerBtn")) $("dCallPassengerBtn").href = "tel:" + activeRide.passengerPhone;
+        // Customer phone hidden from Rider
         if ($("dNavPickupBtn")) {
           $("dNavPickupBtn").href =
             "https://www.google.com/maps/dir/?api=1&destination=" + activeRide.pickup.lat + "," + activeRide.pickup.lng;
@@ -4711,9 +4962,10 @@
           $("dNavDropBtn").href =
             "https://www.google.com/maps/dir/?api=1&destination=" + activeRide.drop.lat + "," + activeRide.drop.lng;
         }
-        const needsArrivedTap = Boolean(activeRide.isScheduled && activeRide.status === "accepted" && !activeRide.driverArrived);
-        if ($("dArrivedAtPickupBox")) $("dArrivedAtPickupBox").classList.toggle("hidden", !needsArrivedTap);
-        if ($("dOtpVerifyBox")) $("dOtpVerifyBox").classList.toggle("hidden", activeRide.status !== "accepted" || needsArrivedTap);
+        const canTapArrived = Boolean(activeRide.status === "accepted" && !activeRide.driverArrived);
+        const gateOtpForSched = Boolean(activeRide.isScheduled && activeRide.status === "accepted" && !activeRide.driverArrived);
+        if ($("dArrivedAtPickupBox")) $("dArrivedAtPickupBox").classList.toggle("hidden", !canTapArrived);
+        if ($("dOtpVerifyBox")) $("dOtpVerifyBox").classList.toggle("hidden", activeRide.status !== "accepted" || gateOtpForSched);
         if ($("dCancelRideWrap")) $("dCancelRideWrap").classList.toggle("hidden", activeRide.status !== "accepted");
         if ($("dCompleteRideBox")) $("dCompleteRideBox").classList.toggle("hidden", activeRide.status !== "in_progress");
         renderQuickMsgBannerEl($("dLastQuickMsgBanner"), activeRide);
@@ -4958,6 +5210,7 @@
               ? '<button type="button" class="btn btn-emerald btn-xs" data-action="approve-driver" data-id="' + escapeHtml(d.id) + '">' + escapeHtml(t("approveKycBtn")) + "</button>"
               : '<button type="button" class="btn btn-outline-danger btn-xs" data-action="suspend-driver" data-id="' + escapeHtml(d.id) + '">' + escapeHtml(t("rejectSuspendBtn")) + "</button>") +
             '<button type="button" class="btn btn-outline btn-xs" data-action="grant-day-pass" data-id="' + escapeHtml(d.id) + '">+1 Day Pass</button>' +
+            '<button type="button" class="btn btn-charcoal btn-xs" data-action="reset-driver-pw" data-id="' + escapeHtml(d.id) + '">' + escapeHtml(t("adminResetPwBtn")) + "</button>" +
             "</div></div>"
           );
         })
@@ -5148,7 +5401,7 @@
     $("cfgWeeklyPass").value = state.config.weeklyPassPrice;
     $("cfgAdminUpi").value = state.config.adminUpiId;
     if ($("cfgSupportContact")) $("cfgSupportContact").value = state.config.supportContact || "";
-    $("cfgAdminPin").value = state.config.adminPin;
+    $("cfgAdminPin").value = "";
   }
 
   function renderCurrentRole() {
@@ -5694,6 +5947,7 @@
   }
 
   function bindCommonEvents() {
+    bindPasswordEyeToggles();
     document.querySelectorAll(".lang-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.lang = btn.dataset.lang;
@@ -5985,18 +6239,17 @@
       });
     });
 
-    // Secure Driver Login (10-digit Mobile + 4-digit PIN with direct Firestore fallback)
+    // Secure Rider Login (10-digit Mobile + SHA-256 Password with backward-compatible legacy PIN support)
     if ($("driverLoginForm")) {
       $("driverLoginForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         const phone = ($("loginDriverPhone").value || "").trim();
-        const pin = ($("loginDriverPin").value || "").trim();
-        let found = state.drivers.find(function (d) {
-          return String(d.phone || "").trim() === phone && String(d.pin || "1234").trim() === pin;
+        const enteredPw = ($("loginDriverPin").value || "").trim();
+        let candidate = state.drivers.find(function (d) {
+          return String(d.phone || "").trim() === phone;
         });
 
-        // If driver is offline / not in memory, perform direct Firestore lookup by phone
-        if (!found && state.firebase.connected && state.firebase.db && phone) {
+        if (!candidate && state.firebase.connected && state.firebase.db && phone) {
           try {
             const qSnap = await state.firebase.db
               .collection("ziptoto_drivers")
@@ -6004,11 +6257,10 @@
               .limit(1)
               .get();
             if (!qSnap.empty) {
-              const cloudDrv = qSnap.docs[0].data();
-              if (cloudDrv && String(cloudDrv.pin || "1234").trim() === pin) {
-                found = cloudDrv;
-                state.firebase.selfDriverDoc = cloudDrv;
-                upsertDriverInState(cloudDrv);
+              candidate = qSnap.docs[0].data();
+              if (candidate) {
+                state.firebase.selfDriverDoc = candidate;
+                upsertDriverInState(candidate);
               }
             }
           } catch (err) {
@@ -6016,17 +6268,21 @@
           }
         }
 
-        if (!found) {
+        const ok = candidate ? await verifyAccountPassword(enteredPw, candidate.passwordHash, candidate.pin) : false;
+        if (!candidate || !ok) {
           showToast(t("toastLoginFailed"));
           return;
         }
-        state.loggedDriverId = found.id;
-        state.firebase.selfDriverDoc = found;
+        state.loggedDriverId = candidate.id;
+        state.firebase.selfDriverDoc = candidate;
         $("driverLoginForm").reset();
         persistAllLocal();
         attachLoggedDriverDocListener();
         renderCurrentRole();
         showToast(t("toastLoginSuccess"));
+        if (candidate.mustChangePassword) {
+          openDriverChangePasswordModal(true);
+        }
       });
     }
 
@@ -6068,11 +6324,16 @@
           return;
         }
         const phone = ($("regDriverPhone").value || "").trim();
-        const pin = ($("regDriverPin").value || "").trim();
-        if (phone.length < 10 || pin.length < 4) {
+        const rawPw = ($("regDriverPin").value || "").trim();
+        if (phone.length < 10) {
           showToast(t("toastLoginFailed"));
           return;
         }
+        if (!validateStrongPassword(rawPw)) {
+          showToast(t("toastWeakPassword"));
+          return;
+        }
+        const pwHash = await hashPasswordSha256(rawPw);
         let exists = state.drivers.some(function (d) { return String(d.phone || "").trim() === phone; });
         if (!exists && state.firebase.connected && state.firebase.db) {
           try {
@@ -6098,7 +6359,9 @@
           id: generateId("drv"),
           name: ($("regDriverName").value || "").trim(),
           phone: phone,
-          pin: pin,
+          pin: "",
+          passwordHash: pwHash,
+          mustChangePassword: false,
           vehicleType: vType,
           seatCapacity: seatCap,
           vehicleNo: ($("regDriverVehicleNo").value || "").trim().toUpperCase(),
@@ -6160,6 +6423,11 @@
       $("driverOnlineToggleBtn").addEventListener("click", function () {
         const drv = getActiveDriver();
         if (!drv) return;
+        if (drv.mustChangePassword) {
+          showToast(t("toastMustChangePwFirst"));
+          openDriverChangePasswordModal(true);
+          return;
+        }
         if (!drv.approved) {
           showToast(t("toastNeedApproval"));
           return;
@@ -6420,6 +6688,56 @@
 
     initScheduleDefaults();
 
+    if ($("driverChangePwBtn")) {
+      $("driverChangePwBtn").addEventListener("click", function () {
+        const drv = getActiveDriver();
+        openDriverChangePasswordModal(Boolean(drv && drv.mustChangePassword));
+      });
+    }
+    if ($("closeChangePwBtn") && $("driverChangePwModal")) {
+      $("closeChangePwBtn").addEventListener("click", function () {
+        const drv = getActiveDriver();
+        if (drv && drv.mustChangePassword) {
+          showToast(t("toastMustChangePwFirst"));
+          return;
+        }
+        $("driverChangePwModal").classList.add("hidden");
+      });
+    }
+    if ($("driverChangePwForm")) {
+      $("driverChangePwForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const drv = getActiveDriver();
+        if (!drv) return;
+        const curPw = ($("drvCurPwInput") && $("drvCurPwInput").value || "").trim();
+        const newPw = ($("drvNewPwInput") && $("drvNewPwInput").value || "").trim();
+        const confPw = ($("drvConfirmPwInput") && $("drvConfirmPwInput").value || "").trim();
+
+        if (!drv.mustChangePassword) {
+          const curOk = await verifyAccountPassword(curPw, drv.passwordHash, drv.pin);
+          if (!curOk) {
+            showToast(t("toastCurPwWrong"));
+            return;
+          }
+        }
+        if (!validateStrongPassword(newPw)) {
+          showToast(t("toastWeakPassword"));
+          return;
+        }
+        if (newPw !== confPw) {
+          showToast(t("toastPwMismatch"));
+          return;
+        }
+        drv.passwordHash = await hashPasswordSha256(newPw);
+        drv.pin = "";
+        drv.mustChangePassword = false;
+        persistAllLocal();
+        syncDocToCloud("ziptoto_drivers", drv.id, drv);
+        if ($("driverChangePwModal")) $("driverChangePwModal").classList.add("hidden");
+        showToast(t("toastPwUpdated"));
+      });
+    }
+
     if ($("dVerifyOtpBtn")) $("dVerifyOtpBtn").addEventListener("click", handleVerifyOtp);
     if ($("dCompleteRideBtn")) $("dCompleteRideBtn").addEventListener("click", handleCompleteRide);
 
@@ -6475,16 +6793,56 @@
 
   function bindAdminEvents() {
     if ($("adminPinForm")) {
-      $("adminPinForm").addEventListener("submit", function (e) {
+      $("adminPinForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         const entered = ($("adminPinInput").value || "").trim();
-        if (entered === String(state.config.adminPin || "1234")) {
+        const ok = await verifyAccountPassword(entered, state.config.adminPasswordHash, state.config.adminPin);
+        if (ok) {
           state.adminUnlocked = true;
           $("adminPinInput").value = "";
           renderAdminView();
         } else {
           showToast(t("toastPinWrong"));
         }
+      });
+    }
+
+    if ($("closeAdminResetPwBtn") && $("adminResetPwModal")) {
+      $("closeAdminResetPwBtn").addEventListener("click", function () {
+        $("adminResetPwModal").classList.add("hidden");
+      });
+    }
+    if ($("adminResetPwModal")) {
+      $("adminResetPwModal").addEventListener("click", function (e) {
+        if (e.target === $("adminResetPwModal")) $("adminResetPwModal").classList.add("hidden");
+      });
+    }
+    if ($("adminGenTempPwBtn") && $("adminTempPwInput")) {
+      $("adminGenTempPwBtn").addEventListener("click", function () {
+        $("adminTempPwInput").value = generateTempPassword();
+        $("adminTempPwInput").type = "text";
+      });
+    }
+    if ($("adminResetPwForm")) {
+      $("adminResetPwForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const drvId = ($("adminResetDriverId") && $("adminResetDriverId").value) || "";
+        const tempPw = ($("adminTempPwInput") && $("adminTempPwInput").value || "").trim();
+        const drv = state.drivers.find(function (d) { return d.id === drvId; });
+        if (!drv) return;
+        if (!validateStrongPassword(tempPw)) {
+          showToast(t("toastWeakPassword"));
+          return;
+        }
+        drv.passwordHash = await hashPasswordSha256(tempPw);
+        drv.pin = "";
+        drv.mustChangePassword = true;
+        drv.online = false;
+        persistAllLocal();
+        syncDocToCloud("ziptoto_drivers", drv.id, drv);
+        if ($("adminResetPwModal")) $("adminResetPwModal").classList.add("hidden");
+        renderCurrentRole();
+        showToast(t("toastTempPwSaved"));
       });
     }
 
@@ -6542,6 +6900,12 @@
           const baseTime = Math.max(Date.now(), drv.passExpiryAt || 0);
           drv.passExpiryAt = baseTime + 86400000;
           showToast(t("toastUtrApproved"));
+        } else if (btn.dataset.action === "reset-driver-pw") {
+          if ($("adminResetDriverId")) $("adminResetDriverId").value = drv.id;
+          if ($("adminResetTargetInfo")) $("adminResetTargetInfo").textContent = drv.name + " • " + drv.phone;
+          if ($("adminTempPwInput")) $("adminTempPwInput").value = "";
+          if ($("adminResetPwModal")) $("adminResetPwModal").classList.remove("hidden");
+          return;
         }
         persistAllLocal();
         syncDocToCloud("ziptoto_drivers", drv.id, drv);
@@ -6699,7 +7063,7 @@
       const markFareDirty = function () { state.adminFareFormDirty = true; };
       $("adminFareForm").addEventListener("input", markFareDirty);
       $("adminFareForm").addEventListener("change", markFareDirty);
-      $("adminFareForm").addEventListener("submit", function (e) {
+      $("adminFareForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         const f = state.config.fares;
         state.config.dispatchRadiusKm = Math.max(0.5, Number($("cfgDispatchRadiusKm").value) || 3);
@@ -6744,7 +7108,16 @@
         state.config.weeklyPassPrice = Number($("cfgWeeklyPass").value) || 0;
         state.config.adminUpiId = ($("cfgAdminUpi").value || "ziptoto@upi").trim();
         if ($("cfgSupportContact")) state.config.supportContact = ($("cfgSupportContact").value || "").trim();
-        state.config.adminPin = ($("cfgAdminPin").value || "1234").trim();
+        const newAdminPw = ($("cfgAdminPin").value || "").trim();
+        if (newAdminPw) {
+          if (!validateStrongPassword(newAdminPw)) {
+            showToast(t("toastWeakPassword"));
+            return;
+          }
+          state.config.adminPasswordHash = await hashPasswordSha256(newAdminPw);
+          state.config.adminPin = "";
+          $("cfgAdminPin").value = "";
+        }
 
         state.adminFareFormDirty = false;
         persistAllLocal();

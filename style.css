@@ -2537,3 +2537,39 @@ body {
   font-size: 0.86rem;
   font-weight: 700;
 }
+
+/* ===================== v3.3 PASSWORD EYE TOGGLE (MATTE UI) ===================== */
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrap .input {
+  width: 100%;
+  padding-right: 42px;
+}
+
+.pw-eye-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #52525B;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 6px 8px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.pw-eye-btn:hover {
+  background: #F4F4F5;
+  color: #18181B;
+}
+
+.forgot-pw-row {
+  text-align: center;
+}
