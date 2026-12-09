@@ -260,6 +260,62 @@
       trackRiderBtn: "📍 Track Rider",
       addMissingPlaceBtn: "➕ Add Missing Place",
       addMissingPlaceTitle: "Add Missing Place / Shop",
+      detectingLiveGps: "Detecting live GPS...",
+      gpsDetectedAreaStatus: "Live GPS detected: {area}",
+      gpsTapMapHint: "Could not lock GPS — allow location or tap your spot on the map.",
+      placeAreaLabel: "Area & District (Auto-detected)",
+      placeAreaPlaceholder: "e.g. Baruipur, South 24 Parganas, West Bengal",
+      toastAllowGpsOrTapMap: "Please allow GPS or tap your exact spot on the map before submitting.",
+      privacyTermsFooterBtn: "Privacy Policy & Terms",
+      openFullPolicyLink: "Full Page",
+      privacyModalTitle: "ZipToto Privacy Policy & Terms",
+      openFullPolicyBtn: "Open Full Privacy Page",
+      closeBtn: "Close",
+      riderAgreeTermsLabel: "I agree to ZipToto Privacy Policy & Rider Terms",
+      readPolicyLink: "(Read)",
+      toastAgreeTermsRequired: "Please agree to ZipToto Privacy Policy & Rider Terms before submitting.",
+      supportContactLabel: "Support & Grievance Contact (Phone / WhatsApp / Email)",
+      supportContactPlaceholder: "e.g. Phone/WhatsApp: +91-98300-00000 • Email: support@ziptoto.in",
+      toastFaresSavedCloud: "Fares & Settings Saved to Cloud!",
+      custWelcomeTitle: "Welcome to ZipToto",
+      custWelcomeSub: "Book local Toto, Bike, Auto & Car rides in seconds. 1-time quick setup.",
+      continueBtn: "Continue",
+      switchLogoutShort: "Switch",
+      savedHomeLabel: "Home",
+      savedShopLabel: "Shop",
+      setHomeShort: "+ Set Home",
+      setShopShort: "+ Set Shop",
+      whereToPromptLabel: "Where to? (Enter Drop Location)",
+      whereToPlaceholder: "Where to? Search bazaar, station, hospital...",
+      bestValueBadge: "Best Value",
+      min2PaxHint: "Min 2 pax",
+      perPersonSuffix: "/ person",
+      bookingForLabel: "Booking For",
+      forMyselfBtn: "For Myself",
+      forSomeoneElseBtn: "Someone Else",
+      otherRiderNameLabel: "Passenger Name",
+      otherRiderNamePlaceholder: "Friend / Family name",
+      otherRiderPhoneLabel: "Passenger Mobile",
+      confirmAndBookBtn: "Confirm & Book",
+      rideNowBtn: "⚡ Ride Now",
+      scheduleLaterBtn: "📅 Schedule Later",
+      schedToday: "Today",
+      schedTomorrow: "Tomorrow",
+      schedPickDate: "Pick Date",
+      schedDateLabel: "Date (up to 7 days)",
+      schedTimeLabel: "Pickup Time",
+      scheduledBadgePrefix: "📅 Scheduled: ",
+      scheduledForLabel: "📅 Scheduled: {time}",
+      upcomingScheduledRideTitle: "📅 Upcoming Scheduled Ride",
+      arrivedAtPickupBtn: "📍 I've Arrived at Pickup",
+      toastScheduleFutureTime: "Please pick a pickup time at least 5 minutes from now (within 7 days).",
+      toastScheduledRideBooked: "Scheduled for {time}! Start OTP: {otp}",
+      toastDriverArrived: "Marked arrived at pickup! Ask passenger for 4-digit OTP.",
+      riderArrivedShareOtp: "📍 Rider has arrived at pickup — Share OTP",
+      boostFareLabel: "Need faster pickup? Boost fare:",
+      toastFareBoosted: "Added +₹{amt} boost! Nearby riders notified.",
+      toastSavedPlace: "Saved as your {slot}!",
+      toastSetPlaceFirst: "Tap '+ Set Home' or '+ Set Shop' to save your current spot first.",
       placeNameLabel: "Place / Shop / Para Name",
       placeNamePlaceholder: "e.g. Ghosh Medical, Purba Para, New Market",
       placeCategoryLabel: "Category",
@@ -629,6 +685,62 @@
       trackRiderBtn: "📍 রাইডার ট্র্যাক করুন",
       addMissingPlaceBtn: "➕ নতুন জায়গা যোগ করুন",
       addMissingPlaceTitle: "নতুন জায়গা / দোকান যোগ করুন",
+      detectingLiveGps: "লাইভ GPS খোঁজা হচ্ছে...",
+      gpsDetectedAreaStatus: "লাইভ GPS পাওয়া গেছে: {area}",
+      gpsTapMapHint: "GPS পাওয়া যায়নি — লোকেশন চালু করুন অথবা ম্যাপে সঠিক জায়গায় ট্যাপ করুন।",
+      placeAreaLabel: "এলাকা ও জেলা (অটো-ডিটেক্টেড)",
+      placeAreaPlaceholder: "যেমন: বারুইপুর, South 24 Parganas, West Bengal",
+      toastAllowGpsOrTapMap: "সাবমিট করার আগে দয়া করে GPS চালু করুন অথবা ম্যাপে আপনার সঠিক জায়গায় ট্যাপ করুন।",
+      privacyTermsFooterBtn: "প্রাইভেসি পলিসি ও শর্তাবলী",
+      openFullPolicyLink: "সম্পূর্ণ পেজ",
+      privacyModalTitle: "ZipToto প্রাইভেসি পলিসি ও শর্তাবলী",
+      openFullPolicyBtn: "সম্পূর্ণ প্রাইভেসি পেজ খুলুন",
+      closeBtn: "বন্ধ করুন",
+      riderAgreeTermsLabel: "আমি ZipToto প্রাইভেসি পলিসি ও রাইডার শর্তাবলীতে সম্মত",
+      readPolicyLink: "(পড়ুন)",
+      toastAgreeTermsRequired: "সাবমিট করার আগে দয়া করে ZipToto প্রাইভেসি পলিসি ও রাইডার শর্তাবলীতে টিক দিন।",
+      supportContactLabel: "সাপোর্ট ও অভিযোগ যোগাযোগ (ফোন / হোয়াটসঅ্যাপ / ইমেইল)",
+      supportContactPlaceholder: "যেমন: ফোন/হোয়াটসঅ্যাপ: +91-98300-00000 • ইমেইল: support@ziptoto.in",
+      toastFaresSavedCloud: "ভাড়া ও সেটিংস ক্লাউডে সেভ হয়েছে!",
+      custWelcomeTitle: "ZipToto-তে স্বাগতম",
+      custWelcomeSub: "কয়েক সেকেন্ডে লোকাল টোটো, বাইক, অটো ও গাড়ি বুক করুন। 1 বার কুইক সেটআপ।",
+      continueBtn: "এগিয়ে যান",
+      switchLogoutShort: "বদলান",
+      savedHomeLabel: "বাড়ি (Home)",
+      savedShopLabel: "দোকান (Shop)",
+      setHomeShort: "+ বাড়ি সেভ",
+      setShopShort: "+ দোকান সেভ",
+      whereToPromptLabel: "কোথায় যাবেন? (ড্রপ লোকেশন লিখুন)",
+      whereToPlaceholder: "কোথায় যাবেন? বাজার, স্টেশন, হাসপাতাল খুঁজুন...",
+      bestValueBadge: "বেস্ট ভ্যালু",
+      min2PaxHint: "কমপক্ষে 2 জন",
+      perPersonSuffix: "/ জন",
+      bookingForLabel: "কার জন্য বুকিং",
+      forMyselfBtn: "নিজের জন্য",
+      forSomeoneElseBtn: "অন্য কারো জন্য",
+      otherRiderNameLabel: "যাত্রীর নাম",
+      otherRiderNamePlaceholder: "বন্ধু বা পরিবারের নাম",
+      otherRiderPhoneLabel: "যাত্রীর মোবাইল",
+      confirmAndBookBtn: "কনফার্ম ও বুক করুন",
+      rideNowBtn: "⚡ এখনই রাইড",
+      scheduleLaterBtn: "📅 পরে শিডিউল করুন",
+      schedToday: "আজ",
+      schedTomorrow: "আগামীকাল",
+      schedPickDate: "তারিখ বাছুন",
+      schedDateLabel: "তারিখ (7 দিন পর্যন্ত)",
+      schedTimeLabel: "পিকআপ সময়",
+      scheduledBadgePrefix: "📅 শিডিউলড: ",
+      scheduledForLabel: "📅 শিডিউলড: {time}",
+      upcomingScheduledRideTitle: "📅 আসন্ন শিডিউলড রাইড",
+      arrivedAtPickupBtn: "📍 আমি পিকআপে পৌঁছে গেছি",
+      toastScheduleFutureTime: "দয়া করে এখন থেকে অন্তত 5 মিনিট পরের সময় বাছুন (7 দিনের মধ্যে)।",
+      toastScheduledRideBooked: "{time}-এর জন্য বুক হয়েছে! স্টার্ট OTP: {otp}",
+      toastDriverArrived: "পিকআপে পৌঁছানো মার্ক হয়েছে! যাত্রীর থেকে 4-সংখ্যার OTP নিন।",
+      riderArrivedShareOtp: "📍 রাইডার পিকআপে পৌঁছে গেছেন — OTP দিন",
+      boostFareLabel: "দ্রুত রাইড চান? ভাড়া বুস্ট করুন:",
+      toastFareBoosted: "+₹{amt} বুস্ট যোগ হয়েছে! কাছের রাইডারদের জানানো হয়েছে।",
+      toastSavedPlace: "আপনার {slot} হিসেবে সেভ হয়েছে!",
+      toastSetPlaceFirst: "আগে '+ বাড়ি সেভ' বা '+ দোকান সেভ' ট্যাপ করে লোকেশন সেভ করুন।",
       placeNameLabel: "জায়গা / দোকান / পাড়ার নাম",
       placeNamePlaceholder: "যেমন: ঘোষ মেডিকেল, পূর্ব পাড়া, নতুন বাজার",
       placeCategoryLabel: "ক্যাটাগরি",
@@ -998,6 +1110,62 @@
       trackRiderBtn: "📍 राइडर ट्रैक करें",
       addMissingPlaceBtn: "➕ नई जगह जोड़ें",
       addMissingPlaceTitle: "नई जगह / दुकान जोड़ें",
+      detectingLiveGps: "लाइव GPS खोजा जा रहा है...",
+      gpsDetectedAreaStatus: "लाइव GPS मिला: {area}",
+      gpsTapMapHint: "GPS नहीं मिला — लोकेशन ऑन करें या मैप पर सही जगह टैप करें।",
+      placeAreaLabel: "क्षेत्र और जिला (ऑटो-डिटेक्टेड)",
+      placeAreaPlaceholder: "जैसे: बारुईपुर, South 24 Parganas, West Bengal",
+      toastAllowGpsOrTapMap: "सबमिट करने से पहले कृपया GPS ऑन करें या मैप पर अपनी सही जगह टैप करें।",
+      privacyTermsFooterBtn: "प्राइवेसी पॉलिसी और नियम",
+      openFullPolicyLink: "पूरा पेज",
+      privacyModalTitle: "ZipToto प्राइवेसी पॉलिसी और नियम",
+      openFullPolicyBtn: "पूरा प्राइवेसी पेज खोलें",
+      closeBtn: "बंद करें",
+      riderAgreeTermsLabel: "मैं ZipToto प्राइवेसी पॉलिसी और राइडर नियमों से सहमत हूं",
+      readPolicyLink: "(पढ़ें)",
+      toastAgreeTermsRequired: "सबमिट करने से पहले कृपया ZipToto प्राइवेसी पॉलिसी और राइडर नियमों पर सहमति दें।",
+      supportContactLabel: "सपोर्ट और शिकायत संपर्क (फोन / व्हाट्सएप / ईमेल)",
+      supportContactPlaceholder: "जैसे: फोन/व्हाट्सएप: +91-98300-00000 • ईमेल: support@ziptoto.in",
+      toastFaresSavedCloud: "किराया और सेटिंग्स क्लाउड में सेव हो गईं!",
+      custWelcomeTitle: "ZipToto में आपका स्वागत है",
+      custWelcomeSub: "कुछ सेकंड में लोकल टोटो, बाइक, ऑटो और कार बुक करें। 1 बार क्विक सेटअप।",
+      continueBtn: "आगे बढ़ें",
+      switchLogoutShort: "बदलें",
+      savedHomeLabel: "घर (Home)",
+      savedShopLabel: "दुकान (Shop)",
+      setHomeShort: "+ घर सेव",
+      setShopShort: "+ दुकान सेव",
+      whereToPromptLabel: "कहां जाना है? (ड्रॉप लोकेशन लिखें)",
+      whereToPlaceholder: "कहां जाना है? बाजार, स्टेशन, अस्पताल खोजें...",
+      bestValueBadge: "बेस्ट वैल्यू",
+      min2PaxHint: "कम से कम 2 यात्री",
+      perPersonSuffix: "/ व्यक्ति",
+      bookingForLabel: "किसके लिए बुकिंग",
+      forMyselfBtn: "खुद के लिए",
+      forSomeoneElseBtn: "किसी और के लिए",
+      otherRiderNameLabel: "यात्री का नाम",
+      otherRiderNamePlaceholder: "दोस्त या परिवार का नाम",
+      otherRiderPhoneLabel: "यात्री का मोबाइल",
+      confirmAndBookBtn: "कन्फर्म और बुक करें",
+      rideNowBtn: "⚡ अभी राइड करें",
+      scheduleLaterBtn: "📅 बाद के लिए शेड्यूल",
+      schedToday: "आज",
+      schedTomorrow: "कल",
+      schedPickDate: "तारीख चुनें",
+      schedDateLabel: "तारीख (7 दिनों तक)",
+      schedTimeLabel: "पिकअप समय",
+      scheduledBadgePrefix: "📅 शेड्यूल्ड: ",
+      scheduledForLabel: "📅 शेड्यूल्ड: {time}",
+      upcomingScheduledRideTitle: "📅 आगामी शेड्यूल्ड राइड",
+      arrivedAtPickupBtn: "📍 मैं पिकअप पर पहुँच गया हूँ",
+      toastScheduleFutureTime: "कृपया अभी से कम से कम 5 मिनट बाद का समय चुनें (7 दिनों के भीतर)।",
+      toastScheduledRideBooked: "{time} के लिए शेड्यूल हो गया! स्टार्ट OTP: {otp}",
+      toastDriverArrived: "पिकअप पर पहुँचना मार्क हो गया! यात्री से 4-अंकों का OTP लें।",
+      riderArrivedShareOtp: "📍 राइडर पिकअप पर पहुँच गए हैं — OTP साझा करें",
+      boostFareLabel: "जल्दी राइड चाहिए? किराया बूस्ट करें:",
+      toastFareBoosted: "+₹{amt} बूस्ट जोड़ा गया! पास के राइडरों को सूचित किया गया।",
+      toastSavedPlace: "आपके {slot} के रूप में सेव हो गया!",
+      toastSetPlaceFirst: "पहले '+ घर सेव' या '+ दुकान सेव' टैप करके लोकेशन सेव करें।",
       placeNameLabel: "जगह / दुकान / पाड़ा का नाम",
       placeNamePlaceholder: "जैसे: घोष मेडिकल, पूर्व पाड़ा, नया बाजार",
       placeCategoryLabel: "श्रेणी (Category)",
@@ -1139,7 +1307,8 @@
     FIREBASE_CFG: "ziptoto_firebase_cfg_v1",
     DRIVER_ALERTS: "ziptoto_driver_alerts_v1",
     SKIPPED_RIDES: "ziptoto_skipped_rides_v1",
-    CUSTOMER_DEVICE_ID: "ziptoto_customer_device_id_v1"
+    CUSTOMER_DEVICE_ID: "ziptoto_customer_device_id_v1",
+    SAVED_PLACES: "ziptoto_saved_places_v1"
   };
 
   const DEFAULT_CENTER = { lat: 22.5762, lng: 88.0127 };
@@ -1182,6 +1351,7 @@
       dailyPassPrice: 10,
       weeklyPassPrice: 60,
       adminUpiId: "ziptoto@upi",
+      supportContact: "Phone / WhatsApp: +91-00000-00000 • Email: support@ziptoto.in",
       adminPin: "1234"
     };
   }
@@ -1307,13 +1477,16 @@
     lang: localStorage.getItem(STORAGE_KEYS.LANG) || "en",
     adminUnlocked: false,
     adminTab: "rides",
+    adminFareFormDirty: false,
     config: mergeConfigDefaults(loadJSON(STORAGE_KEYS.CONFIG, null)),
     drivers: loadJSON(STORAGE_KEYS.DRIVERS, null) || getSeedDrivers(),
     rides: loadJSON(STORAGE_KEYS.RIDES, []),
     recharges: loadJSON(STORAGE_KEYS.RECHARGES, []),
     localStops: loadJSON(STORAGE_KEYS.LOCAL_STOPS, null) || getSeedLocalStops(),
     customRoads: loadJSON(STORAGE_KEYS.CUSTOM_ROADS, []),
-    pendingPlaceCoords: { lat: DEFAULT_CENTER.lat, lng: DEFAULT_CENTER.lng },
+    userPickedMapSpot: false,
+    pendingPlaceCoords: { lat: DEFAULT_CENTER.lat, lng: DEFAULT_CENTER.lng, isRealGps: false },
+    pendingPlaceArea: "",
     roadRecorder: {
       active: false,
       watchId: null,
@@ -1330,6 +1503,9 @@
     pendingKycIdPhoto: "",
     passenger: loadJSON(STORAGE_KEYS.PASSENGER, { name: "", phone: "" }),
     editingPassengerProfile: false,
+    dropSelected: false,
+    bookingFor: "myself",
+    savedPlaces: loadJSON(STORAGE_KEYS.SAVED_PLACES, { home: null, shop: null }),
     customerEditedPickup: false,
     dismissedCancelledRideId: null,
     skippedRideIds: loadJSON(STORAGE_KEYS.SKIPPED_RIDES, {}),
@@ -1346,6 +1522,10 @@
       vehicleSeats: 5,
       paymentMethod: "cash",
       emptyPickupKm: 0.4,
+      isScheduled: false,
+      scheduleDay: "today",
+      scheduledDateStr: "",
+      scheduledTimeStr: "",
       manualPickupKm: false
     },
     mapMode: "pickup",
@@ -1846,8 +2026,114 @@
     return Math.min(8, Math.max(0, Math.round(minKm * 10) / 10));
   }
 
+  function isFutureScheduledRide(ride) {
+    return Boolean(
+      ride &&
+      ride.isScheduled &&
+      typeof ride.scheduledAt === "number" &&
+      ride.scheduledAt - Date.now() > 30 * 60 * 1000
+    );
+  }
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function toLocalDateStr(d) {
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function initScheduleDefaults() {
+    const now = new Date();
+    const plus1h = new Date(now.getTime() + 60 * 60 * 1000);
+    const todayStr = toLocalDateStr(now);
+    const maxDate = new Date(now.getTime() + 7 * 86400000);
+    const maxStr = toLocalDateStr(maxDate);
+
+    if (!state.booking.scheduledDateStr) {
+      state.booking.scheduledDateStr = toLocalDateStr(plus1h);
+      state.booking.scheduleDay = state.booking.scheduledDateStr === todayStr ? "today" : "tomorrow";
+    }
+    if (!state.booking.scheduledTimeStr) {
+      state.booking.scheduledTimeStr = pad2(plus1h.getHours()) + ":" + pad2(plus1h.getMinutes());
+    }
+
+    const dateInput = $("schedDateInput");
+    const timeInput = $("schedTimeInput");
+    if (dateInput) {
+      dateInput.min = todayStr;
+      dateInput.max = maxStr;
+      if (!dateInput.value) dateInput.value = state.booking.scheduledDateStr;
+    }
+    if (timeInput && !timeInput.value) {
+      timeInput.value = state.booking.scheduledTimeStr;
+    }
+    syncScheduleSelectorUI();
+  }
+
+  function getScheduledDateTimeInfo() {
+    const dateVal = ($("schedDateInput") && $("schedDateInput").value) || state.booking.scheduledDateStr;
+    const timeVal = ($("schedTimeInput") && $("schedTimeInput").value) || state.booking.scheduledTimeStr;
+    if (!dateVal || !timeVal) return null;
+
+    const dParts = dateVal.split("-").map(Number);
+    const tParts = timeVal.split(":").map(Number);
+    if (dParts.length !== 3 || tParts.length < 2) return null;
+
+    const dt = new Date(dParts[0], dParts[1] - 1, dParts[2], tParts[0], tParts[1], 0, 0);
+    const ts = dt.getTime();
+    if (!isFinite(ts)) return null;
+
+    const now = new Date();
+    const todayStr = toLocalDateStr(now);
+    const tomStr = toLocalDateStr(new Date(now.getTime() + 86400000));
+
+    let dayLabel = "";
+    if (dateVal === todayStr) {
+      dayLabel = "Today";
+    } else if (dateVal === tomStr) {
+      dayLabel = "Tomorrow";
+    } else {
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      dayLabel = pad2(dt.getDate()) + " " + months[dt.getMonth()];
+    }
+
+    const hrs24 = dt.getHours();
+    const ampm = hrs24 >= 12 ? "PM" : "AM";
+    const hrs12 = hrs24 % 12 === 0 ? 12 : hrs24 % 12;
+    const timeLabel = pad2(hrs12) + ":" + pad2(dt.getMinutes()) + " " + ampm;
+
+    return {
+      timestamp: ts,
+      dateStr: dateVal,
+      timeStr: timeVal,
+      label: dayLabel + ", " + timeLabel
+    };
+  }
+
+  function syncScheduleSelectorUI() {
+    const isSched = Boolean(state.booking.isScheduled);
+    if ($("schedModeNowBtn")) $("schedModeNowBtn").classList.toggle("active", !isSched);
+    if ($("schedModeLaterBtn")) $("schedModeLaterBtn").classList.toggle("active", isSched);
+    if ($("schedulePickerBox")) $("schedulePickerBox").classList.toggle("hidden", !isSched);
+
+    const dayMode = state.booking.scheduleDay || "today";
+    if ($("schedDayTodayBtn")) $("schedDayTodayBtn").classList.toggle("active", dayMode === "today");
+    if ($("schedDayTomorrowBtn")) $("schedDayTomorrowBtn").classList.toggle("active", dayMode === "tomorrow");
+    if ($("schedDayCustomBtn")) $("schedDayCustomBtn").classList.toggle("active", dayMode === "custom");
+
+    const info = getScheduledDateTimeInfo();
+    if ($("schedPreviewBadge") && info) {
+      $("schedPreviewBadge").textContent = t("scheduledForLabel", { time: info.label });
+    }
+  }
+
   function getActiveDispatchRadiusForRide(ride) {
     const maxRadius = getMaxDispatchRadiusKm();
+    if (ride && ride.isScheduled) {
+      // Scheduled rides are immediately visible to nearby Riders within 8 km so they can accept in advance
+      return { radiusKm: Math.max(8, maxRadius), tier: 3, topN: Infinity, expanded: false };
+    }
     if (!state.config.dispatchAutoExpand) {
       return { radiusKm: maxRadius, tier: 3, topN: Infinity, expanded: false };
     }
@@ -2207,6 +2493,9 @@
         if (doc.exists) {
           state.config = mergeConfigDefaults(doc.data());
           saveJSON(STORAGE_KEYS.CONFIG, state.config);
+          if (state.role === "passenger") {
+            renderFareEngine();
+          }
           renderCurrentRole();
         } else {
           syncDocToCloud("ziptoto_config", "main", state.config);
@@ -2426,7 +2715,7 @@
     const drv = activeRide
       ? state.drivers.find(function (d) { return d.id === activeRide.driverId; })
       : null;
-    const mapEl = $("map");
+    const mapEl = $("bookingMap") || $("rideMap");
     if (mapEl && mapEl.scrollIntoView) {
       mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
     }
@@ -2527,6 +2816,12 @@
   function setLocationPoint(type, lat, lng, label) {
     const cleanLat = Number(Number(lat).toFixed(5));
     const cleanLng = Number(Number(lng).toFixed(5));
+    if (
+      Math.abs(cleanLat - DEFAULT_CENTER.lat) > 0.0001 ||
+      Math.abs(cleanLng - DEFAULT_CENTER.lng) > 0.0001
+    ) {
+      state.userPickedMapSpot = true;
+    }
     state.booking[type].lat = cleanLat;
     state.booking[type].lng = cleanLng;
     state.booking[type].label = label || cleanLat + ", " + cleanLng;
@@ -2539,8 +2834,13 @@
         
       }
     } else {
-      if ($("dropInput")) $("dropInput").value = state.booking.drop.label;
+      if ($("dropInput")) $("dropInput").value = "";
+      state.dropSelected = false;
       if (state.dropMarker) state.dropMarker.setLatLng([cleanLat, cleanLng]);
+      if (state.bootComplete) {
+        state.dropSelected = true;
+        if ($("bookingStep2Panel")) $("bookingStep2Panel").classList.remove("hidden");
+      }
     }
     calculateRoadRoute();
   }
@@ -2804,13 +3104,16 @@
     return state.localStops
       .filter(function (st) {
         if (!isApprovedLocalStop(st)) return false;
-        const hay = ((st.name || "") + " " + (st.tag || "")).toLowerCase();
+        const hay = (
+          (st.name || "") + " " + (st.area || "") + " " + (st.subtitle || "") + " " + (st.tag || "")
+        ).toLowerCase();
         return (q1 && hay.indexOf(q1) !== -1) || (q2 && hay.indexOf(q2) !== -1);
       })
       .map(function (st) {
+        const sub = st.area || st.subtitle || st.tag || "";
         return {
           title: st.name,
-          subtitle: st.tag || "",
+          subtitle: sub,
           lat: Number(st.lat),
           lng: Number(st.lng),
           isLocalStop: true
@@ -3345,6 +3648,7 @@
   function startNewRideAlert(entry) {
     if (!entry || !entry.ride) return;
     const r = entry.ride;
+    if (isFutureScheduledRide(r)) return;
     const totalFare = r.fare.rideFare + entry.pickupCharge + (r.fare.nightCharge || 0);
     const summaryText = r.pickup.label + " → " + r.drop.label + " • ₹" + totalFare;
 
@@ -3404,7 +3708,7 @@
     nearbyRequests.forEach(function (entry) {
       if (!state.alertEngine.seenRideIds[entry.ride.id]) {
         state.alertEngine.seenRideIds[entry.ride.id] = true;
-        if (!newestUnseen) newestUnseen = entry;
+        if (!newestUnseen && !isFutureScheduledRide(entry.ride)) newestUnseen = entry;
       }
     });
     if (newestUnseen) {
@@ -3940,12 +4244,55 @@
     if ($("nameCarCard")) $("nameCarCard").textContent = pax >= 5 ? t("vCar6") : t("vCar");
     if ($("badgeCar")) $("badgeCar").textContent = pax >= 5 ? t("capCar6") : t("capCar4");
 
-    // Update vehicle prices
-    if ($("priceTotoReserve")) $("priceTotoReserve").textContent = "₹" + computeVehicleRideFare("toto_reserve", d, 1, pax);
-    if ($("priceTotoShared")) $("priceTotoShared").textContent = "₹" + computeVehicleRideFare("toto_shared", d, Math.min(4, pax), pax);
-    if ($("priceBike")) $("priceBike").textContent = "₹" + computeVehicleRideFare("bike", d, 1, pax);
-    if ($("priceAuto")) $("priceAuto").textContent = "₹" + computeVehicleRideFare("auto", d, 1, pax);
-    if ($("priceCar")) $("priceCar").textContent = "₹" + computeVehicleRideFare("car", d, 1, pax);
+    // Update vehicle prices, per-person fare pills & dynamic "Best Value" badge
+    const vFares = {
+      toto_reserve: computeVehicleRideFare("toto_reserve", d, 1, pax),
+      toto_shared: computeVehicleRideFare("toto_shared", d, Math.min(4, pax), pax),
+      bike: computeVehicleRideFare("bike", d, 1, pax),
+      auto: computeVehicleRideFare("auto", d, 1, pax),
+      car: computeVehicleRideFare("car", d, 1, pax)
+    };
+    if ($("priceTotoReserve")) $("priceTotoReserve").textContent = "₹" + vFares.toto_reserve;
+    if ($("priceTotoShared")) $("priceTotoShared").textContent = "₹" + vFares.toto_shared;
+    if ($("priceBike")) $("priceBike").textContent = "₹" + vFares.bike;
+    if ($("priceAuto")) $("priceAuto").textContent = "₹" + vFares.auto;
+    if ($("priceCar")) $("priceCar").textContent = "₹" + vFares.car;
+
+    const perPaxSuffix = t("perPersonSuffix");
+    const perPaxMap = {
+      toto_reserve: "perPaxTotoReserve",
+      toto_shared: "perPaxTotoShared",
+      bike: "perPaxBike",
+      auto: "perPaxAuto",
+      car: "perPaxCar"
+    };
+    const bestBadgeMap = {
+      toto_reserve: "bestBadgeTotoReserve",
+      toto_shared: "bestBadgeTotoShared",
+      bike: "bestBadgeBike",
+      auto: "bestBadgeAuto",
+      car: "bestBadgeCar"
+    };
+    let bestKey = null;
+    let bestPrice = Infinity;
+    ["bike", "toto_shared", "toto_reserve", "auto", "car"].forEach(function (vk) {
+      const el = $(perPaxMap[vk]);
+      if (el) {
+        el.textContent = "₹" + Math.max(1, Math.round(vFares[vk] / pax)) + " " + perPaxSuffix;
+      }
+      if (isVehicleEligibleForPax(vk, pax)) {
+        // For Toto Reserve with 1 pax, prefer Bike/Shared as Best Value unless Toto Reserve is strictly cheaper
+        const effScore = (vk === "toto_reserve" && pax < 2) ? vFares[vk] + 999 : vFares[vk];
+        if (effScore < bestPrice) {
+          bestPrice = effScore;
+          bestKey = vk;
+        }
+      }
+    });
+    Object.keys(bestBadgeMap).forEach(function (vk) {
+      const bEl = $(bestBadgeMap[vk]);
+      if (bEl) bEl.classList.toggle("hidden", vk !== bestKey);
+    });
 
     // Smart Auto-Filtering & Disabled State with "Max X Seat(s)" notes
     const noteMap = {
@@ -4072,18 +4419,23 @@
     syncPassengerMovingDriverArrow();
     syncApprovedCustomRoadsOnMap(state.map, "passengerCustomRoadLayers");
 
-    // Render One-Time Saved Customer Profile Bar vs Form
+    // 1-Time Customer Login Gate vs Logged-In Workspace
     const hasSavedProfile = Boolean(
       state.passenger && state.passenger.name && state.passenger.phone && state.passenger.phone.length >= 10
     );
-    if ($("passengerSavedProfileBar") && $("passengerProfileFormBox")) {
-      const showCollapsed = hasSavedProfile && !state.editingPassengerProfile;
-      $("passengerSavedProfileBar").classList.toggle("hidden", !showCollapsed);
-      $("passengerProfileFormBox").classList.toggle("hidden", showCollapsed);
-      if (showCollapsed && $("passengerSavedProfileText")) {
-        $("passengerSavedProfileText").textContent = "👤 " + state.passenger.name + " • " + state.passenger.phone;
+    const showGate = !hasSavedProfile || state.editingPassengerProfile;
+    if ($("customerLoginGate") && $("viewPassenger")) {
+      $("customerLoginGate").classList.toggle("hidden", !showGate);
+      $("viewPassenger").classList.toggle("hidden", showGate);
+    }
+    if ($("customerHeaderChip")) {
+      $("customerHeaderChip").classList.toggle("hidden", showGate);
+      if ($("customerHeaderName") && hasSavedProfile) {
+        $("customerHeaderName").textContent = "👤 " + state.passenger.name;
       }
     }
+    if ($("passengerNameInput") && hasSavedProfile) $("passengerNameInput").value = state.passenger.name;
+    if ($("passengerPhoneInput") && hasSavedProfile) $("passengerPhoneInput").value = state.passenger.phone;
 
     const activeRide = state.rides.find(function (r) {
       if (!isOwnCustomerRide(r)) return false;
@@ -4115,6 +4467,18 @@
             activeRide.vehicleSeats
           );
         }
+        const isUpcomingSched = Boolean(activeRide.isScheduled && activeRide.status !== "in_progress" && activeRide.status !== "cancelled_by_driver");
+        if ($("pRideHeading")) {
+          $("pRideHeading").textContent = isUpcomingSched ? t("upcomingScheduledRideTitle") : t("activeRideTitle");
+        }
+        if ($("pScheduledRideBanner")) {
+          if (activeRide.isScheduled && activeRide.scheduledLabel) {
+            $("pScheduledRideBanner").textContent = t("scheduledForLabel", { time: activeRide.scheduledLabel });
+            $("pScheduledRideBanner").classList.remove("hidden");
+          } else {
+            $("pScheduledRideBanner").classList.add("hidden");
+          }
+        }
         if ($("pRidePickupText")) $("pRidePickupText").textContent = activeRide.pickup.label;
         if ($("pRideLandmarkText")) {
           $("pRideLandmarkText").textContent = activeRide.landmark ? "Landmark: " + activeRide.landmark : "";
@@ -4144,6 +4508,9 @@
             }
             if ($("pCallDriverBtn")) $("pCallDriverBtn").href = "tel:" + drv.phone;
             updatePassengerLiveEtaBadge(activeRide, drv);
+            if (activeRide.isScheduled && activeRide.status === "accepted" && activeRide.driverArrived && $("pDriverLiveEtaBadge")) {
+              $("pDriverLiveEtaBadge").textContent = t("riderArrivedShareOtp");
+            }
           }
         } else {
           if ($("pAssignedDriverBox")) $("pAssignedDriverBox").classList.add("hidden");
@@ -4174,9 +4541,16 @@
           $("pNewRideBtn").classList.toggle("hidden", !isDriverCancelled);
         }
         updateSearchingRadarUI(activeRide.status === "pending" ? activeRide : null);
+        // Step 3 Active Ride Focus: collapse booking sheet & Step 2 while keeping live map available
+        if ($("bookingBottomSheet")) $("bookingBottomSheet").classList.add("hidden");
+        if ($("bookingStep2Panel")) $("bookingStep2Panel").classList.add("hidden");
+        if ($("passengerHistoryCard")) $("passengerHistoryCard").classList.add("hidden");
       } else {
         activeCard.classList.add("hidden");
         updateSearchingRadarUI(null);
+        if ($("bookingBottomSheet")) $("bookingBottomSheet").classList.remove("hidden");
+        if ($("bookingStep2Panel")) $("bookingStep2Panel").classList.toggle("hidden", !state.dropSelected);
+        if ($("passengerHistoryCard")) $("passengerHistoryCard").classList.remove("hidden");
       }
     }
 
@@ -4302,6 +4676,18 @@
             activeRide.vehicleSeats
           );
         }
+        const isDrvUpcomingSched = Boolean(activeRide.isScheduled && activeRide.status === "accepted" && !activeRide.driverArrived);
+        if ($("dRideHeading")) {
+          $("dRideHeading").textContent = isDrvUpcomingSched ? t("upcomingScheduledRideTitle") : t("driverCurrentRideTitle");
+        }
+        if ($("dScheduledRideBanner")) {
+          if (activeRide.isScheduled && activeRide.scheduledLabel) {
+            $("dScheduledRideBanner").textContent = t("scheduledForLabel", { time: activeRide.scheduledLabel });
+            $("dScheduledRideBanner").classList.remove("hidden");
+          } else {
+            $("dScheduledRideBanner").classList.add("hidden");
+          }
+        }
         if ($("dRidePickup")) $("dRidePickup").textContent = activeRide.pickup.label;
         if ($("dRideLandmark")) {
           $("dRideLandmark").textContent = activeRide.landmark ? "Landmark: " + activeRide.landmark : "";
@@ -4325,7 +4711,9 @@
           $("dNavDropBtn").href =
             "https://www.google.com/maps/dir/?api=1&destination=" + activeRide.drop.lat + "," + activeRide.drop.lng;
         }
-        if ($("dOtpVerifyBox")) $("dOtpVerifyBox").classList.toggle("hidden", activeRide.status !== "accepted");
+        const needsArrivedTap = Boolean(activeRide.isScheduled && activeRide.status === "accepted" && !activeRide.driverArrived);
+        if ($("dArrivedAtPickupBox")) $("dArrivedAtPickupBox").classList.toggle("hidden", !needsArrivedTap);
+        if ($("dOtpVerifyBox")) $("dOtpVerifyBox").classList.toggle("hidden", activeRide.status !== "accepted" || needsArrivedTap);
         if ($("dCancelRideWrap")) $("dCancelRideWrap").classList.toggle("hidden", activeRide.status !== "accepted");
         if ($("dCompleteRideBox")) $("dCompleteRideBox").classList.toggle("hidden", activeRide.status !== "in_progress");
         renderQuickMsgBannerEl($("dLastQuickMsgBanner"), activeRide);
@@ -4395,8 +4783,12 @@
             const r = entry.ride;
             const totalWithActualPickup =
               r.fare.rideFare + entry.pickupCharge + (r.fare.nightCharge || 0);
+            const schedBadgeHtml = (r.isScheduled && r.scheduledLabel)
+              ? '<div class="sched-ride-badge">' + escapeHtml(t("scheduledForLabel", { time: r.scheduledLabel })) + "</div>"
+              : "";
             return (
               '<div class="list-item">' +
+              schedBadgeHtml +
               '<div class="list-item-top">' +
               '<div><div class="list-item-title">₹' + totalWithActualPickup + " (" + r.distanceKm + " km) • " + r.paymentMethod.toUpperCase() + "</div>" +
               '<div class="capacity-summary-pill">' +
@@ -4622,6 +5014,7 @@
             '<div class="list-item">' +
             '<div class="list-item-top">' +
             '<div><div class="list-item-title">📍 ' + escapeHtml(st.name) + " (" + escapeHtml(st.category || st.tag || "Place") + ")</div>" +
+            ((st.area || st.subtitle) ? '<div class="list-item-sub"><strong>' + escapeHtml(st.area || st.subtitle) + "</strong></div>" : "") +
             '<div class="list-item-sub">' + Number(st.lat).toFixed(5) + ", " + Number(st.lng).toFixed(5) +
             (st.submittedBy ? " • By: " + escapeHtml(st.submittedBy) : "") + "</div></div>" +
             '<span class="status-pill pending">Pending</span>' +
@@ -4665,6 +5058,7 @@
               '<div class="list-item">' +
               '<div class="list-item-top">' +
               '<div><div class="list-item-title">📍 ' + escapeHtml(st.name) + "</div>" +
+              ((st.area || st.subtitle) ? '<div class="list-item-sub"><strong>' + escapeHtml(st.area || st.subtitle) + "</strong></div>" : "") +
               '<div class="list-item-sub">' + (st.tag ? escapeHtml(st.tag) + " • " : "") +
               Number(st.lat).toFixed(5) + ", " + Number(st.lng).toFixed(5) + "</div></div>" +
               '<button type="button" class="btn btn-outline-danger btn-xs" data-action="delete-stop" data-id="' + escapeHtml(st.id) + '">' + escapeHtml(t("deleteBtn")) + "</button>" +
@@ -4702,8 +5096,17 @@
   }
 
   function populateAdminFareForm() {
-    if ($("cfgGoogleMapsKey")) $("cfgGoogleMapsKey").value = state.config.googleMapsApiKey || "";
-    if (!$("cfgTotoResBase")) return;
+    if ($("cfgGoogleMapsKey") && document.activeElement !== $("cfgGoogleMapsKey")) {
+      $("cfgGoogleMapsKey").value = state.config.googleMapsApiKey || "";
+    }
+    const fareForm = $("adminFareForm");
+    if (!fareForm || !$("cfgTotoResBase")) return;
+    if (
+      state.adminFareFormDirty ||
+      (document.activeElement && fareForm.contains(document.activeElement))
+    ) {
+      return;
+    }
     const f = state.config.fares;
     const c6 = f.car_6 || { base: 120, baseKm: 4, perKm: 18 };
     if ($("cfgDispatchRadiusKm")) $("cfgDispatchRadiusKm").value = state.config.dispatchRadiusKm || 3;
@@ -4744,6 +5147,7 @@
     $("cfgDailyPass").value = state.config.dailyPassPrice;
     $("cfgWeeklyPass").value = state.config.weeklyPassPrice;
     $("cfgAdminUpi").value = state.config.adminUpiId;
+    if ($("cfgSupportContact")) $("cfgSupportContact").value = state.config.supportContact || "";
     $("cfgAdminPin").value = state.config.adminPin;
   }
 
@@ -5021,8 +5425,13 @@
   }
 
   function handleBookRide() {
-    const pName = ($("passengerNameInput").value || state.passenger.name || "").trim();
-    const pPhone = ($("passengerPhoneInput").value || state.passenger.phone || "").trim();
+    const baseName = (state.passenger.name || ($("passengerNameInput") && $("passengerNameInput").value) || "").trim();
+    const basePhone = (state.passenger.phone || ($("passengerPhoneInput") && $("passengerPhoneInput").value) || "").trim();
+    const isOther = state.bookingFor === "other";
+    const otherName = ($("otherRiderNameInput") && $("otherRiderNameInput").value || "").trim();
+    const otherPhone = ($("otherRiderPhoneInput") && $("otherRiderPhoneInput").value || "").trim();
+    const pName = (isOther && otherName) ? otherName : baseName;
+    const pPhone = (isOther && otherPhone.length >= 10) ? otherPhone : basePhone;
     const landmark = ($("landmarkInput").value || "").trim();
     const pickupText = ($("pickupInput").value || "").trim();
     const dropText = ($("dropInput").value || "").trim();
@@ -5037,11 +5446,27 @@
       setPassengerCount(pax);
     }
 
-    state.passenger.name = pName;
-    state.passenger.phone = pPhone;
+    if (!isOther) {
+      state.passenger.name = pName;
+      state.passenger.phone = pPhone;
+    }
     state.editingPassengerProfile = false;
     state.booking.pickup.label = pickupText;
     state.booking.drop.label = dropText;
+
+    let isScheduled = Boolean(state.booking.isScheduled);
+    let scheduledAt = null;
+    let scheduledLabel = "";
+    if (isScheduled) {
+      const schedInfo = getScheduledDateTimeInfo();
+      const nowMs = Date.now();
+      if (!schedInfo || schedInfo.timestamp < nowMs + 5 * 60 * 1000 || schedInfo.timestamp > nowMs + 8 * 86400000) {
+        showToast(t("toastScheduleFutureTime"));
+        return;
+      }
+      scheduledAt = schedInfo.timestamp;
+      scheduledLabel = schedInfo.label;
+    }
 
     const vehicleSeats = getVehicleSeatsForBooking(state.booking.vehicle, pax);
     const fare = computeFullFareBreakdown(
@@ -5072,14 +5497,24 @@
       otp: generateOtp(),
       status: "pending",
       driverId: null,
+      isScheduled: isScheduled,
+      scheduledAt: scheduledAt,
+      scheduledLabel: scheduledLabel,
+      driverArrived: false,
       createdAt: Date.now()
     };
 
     state.rides.unshift(ride);
+    state.booking.isScheduled = false;
+    syncScheduleSelectorUI();
     persistAllLocal();
     syncDocToCloud("ziptoto_rides", ride.id, ride);
     renderCurrentRole();
-    showToast(t("toastRideBooked", { otp: ride.otp }));
+    showToast(
+      isScheduled
+        ? t("toastScheduledRideBooked", { time: scheduledLabel, otp: ride.otp })
+        : t("toastRideBooked", { otp: ride.otp })
+    );
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -5397,6 +5832,93 @@
     }
 
     if ($("bookRideBtn")) $("bookRideBtn").addEventListener("click", handleBookRide);
+
+    // 1-Time Customer Login Gate Submit & Header Switch/Logout Chip
+    if ($("customerGateForm")) {
+      $("customerGateForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = ($("custGateNameInput").value || "").trim();
+        const phone = ($("custGatePhoneInput").value || "").trim().replace(/\D/g, "");
+        if (!name || phone.length < 10) {
+          showToast(t("toastFillFields"));
+          return;
+        }
+        state.passenger = { name: name, phone: phone.slice(0, 10) };
+        state.editingPassengerProfile = false;
+        persistAllLocal();
+        renderPassengerView();
+        setTimeout(function () {
+          if (state.map) state.map.invalidateSize();
+        }, 180);
+        showToast(t("toastProfileSaved"));
+      });
+    }
+
+    if ($("customerHeaderChip")) {
+      $("customerHeaderChip").addEventListener("click", function () {
+        if ($("custGateNameInput")) $("custGateNameInput").value = state.passenger.name || "";
+        if ($("custGatePhoneInput")) $("custGatePhoneInput").value = state.passenger.phone || "";
+        state.editingPassengerProfile = true;
+        renderPassengerView();
+      });
+    }
+
+    // Saved Places (Home / Shop) Quick Chips
+    function applySavedPlace(slot) {
+      const saved = state.savedPlaces && state.savedPlaces[slot];
+      if (!saved || typeof saved.lat !== "number") {
+        showToast(t("toastSetPlaceFirst"));
+        return;
+      }
+      setLocationPoint("drop", saved.lat, saved.lng, saved.label);
+      if (state.map) state.map.setView([saved.lat, saved.lng], 15);
+    }
+
+    function saveCurrentAsPlace(slot) {
+      const src = state.booking.pickup;
+      if (!src || typeof src.lat !== "number") return;
+      state.savedPlaces[slot] = { lat: src.lat, lng: src.lng, label: src.label || (slot === "home" ? "Home" : "Shop") };
+      saveJSON(STORAGE_KEYS.SAVED_PLACES, state.savedPlaces);
+      showToast(t("toastSavedPlace", { slot: slot === "home" ? t("savedHomeLabel") : t("savedShopLabel") }));
+    }
+
+    if ($("savedPlaceHomeBtn")) $("savedPlaceHomeBtn").addEventListener("click", function () { applySavedPlace("home"); });
+    if ($("savedPlaceShopBtn")) $("savedPlaceShopBtn").addEventListener("click", function () { applySavedPlace("shop"); });
+    if ($("saveCurrentHomeBtn")) $("saveCurrentHomeBtn").addEventListener("click", function () { saveCurrentAsPlace("home"); });
+    if ($("saveCurrentShopBtn")) $("saveCurrentShopBtn").addEventListener("click", function () { saveCurrentAsPlace("shop"); });
+
+    // For Myself / Someone Else Toggle
+    document.querySelectorAll("[data-book-for]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.bookingFor = btn.dataset.bookFor === "other" ? "other" : "myself";
+        document.querySelectorAll("[data-book-for]").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        if ($("bookForOtherFields")) {
+          $("bookForOtherFields").classList.toggle("hidden", state.bookingFor !== "other");
+        }
+      });
+    });
+
+    // Live Searching Radar Fare Boost (+₹10 / +₹20)
+    ["boostRide10Btn", "boostRide20Btn"].forEach(function (btnId) {
+      if ($(btnId)) {
+        $(btnId).addEventListener("click", function () {
+          const amt = Number($(btnId).dataset.boost) || 10;
+          const activeRide = state.rides.find(function (r) {
+            return isOwnCustomerRide(r) && r.status === "pending";
+          });
+          if (!activeRide || !activeRide.fare) return;
+          activeRide.fare.boostAmount = (Number(activeRide.fare.boostAmount) || 0) + amt;
+          activeRide.fare.rideFare = (Number(activeRide.fare.rideFare) || 0) + amt;
+          activeRide.fare.totalFare = (Number(activeRide.fare.totalFare) || 0) + amt;
+          persistAllLocal();
+          syncDocToCloud("ziptoto_rides", activeRide.id, activeRide);
+          renderPassengerView();
+          showToast(t("toastFareBoosted", { amt: amt }));
+        });
+      }
+    });
     if ($("pTrackDriverBtn")) $("pTrackDriverBtn").addEventListener("click", handleTrackRiderOnMap);
 
     if ($("pCancelRideBtn")) {
@@ -5541,6 +6063,10 @@
     if ($("driverRegForm")) {
       $("driverRegForm").addEventListener("submit", async function (e) {
         e.preventDefault();
+        if ($("regAgreeTermsCheck") && !$("regAgreeTermsCheck").checked) {
+          showToast(t("toastAgreeTermsRequired"));
+          return;
+        }
         const phone = ($("regDriverPhone").value || "").trim();
         const pin = ($("regDriverPin").value || "").trim();
         if (phone.length < 10 || pin.length < 4) {
@@ -5825,6 +6351,75 @@
       });
     }
 
+    if ($("dArrivedAtPickupBtn")) {
+      $("dArrivedAtPickupBtn").addEventListener("click", function () {
+        const drv = getActiveDriver();
+        if (!drv) return;
+        const activeRide = state.rides.find(function (r) {
+          return r.driverId === drv.id && r.status === "accepted";
+        });
+        if (!activeRide) return;
+        activeRide.driverArrived = true;
+        activeRide.arrivedAt = Date.now();
+        persistAllLocal();
+        syncDocToCloud("ziptoto_rides", activeRide.id, activeRide);
+        renderCurrentRole();
+        showToast(t("toastDriverArrived"));
+      });
+    }
+
+    document.querySelectorAll("[data-sched-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.booking.isScheduled = btn.dataset.schedMode === "later";
+        if (state.booking.isScheduled) {
+          initScheduleDefaults();
+        }
+        syncScheduleSelectorUI();
+      });
+    });
+
+    document.querySelectorAll("[data-sched-day]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const day = btn.dataset.schedDay;
+        state.booking.scheduleDay = day;
+        const now = new Date();
+        if (day === "today") {
+          state.booking.scheduledDateStr = toLocalDateStr(now);
+          if ($("schedDateInput")) $("schedDateInput").value = state.booking.scheduledDateStr;
+        } else if (day === "tomorrow") {
+          state.booking.scheduledDateStr = toLocalDateStr(new Date(now.getTime() + 86400000));
+          if ($("schedDateInput")) $("schedDateInput").value = state.booking.scheduledDateStr;
+        } else if ($("schedDateInput")) {
+          $("schedDateInput").focus();
+          if (typeof $("schedDateInput").showPicker === "function") {
+            try { $("schedDateInput").showPicker(); } catch (_) {}
+          }
+        }
+        syncScheduleSelectorUI();
+      });
+    });
+
+    if ($("schedDateInput")) {
+      $("schedDateInput").addEventListener("change", function () {
+        const val = $("schedDateInput").value;
+        state.booking.scheduledDateStr = val;
+        const now = new Date();
+        const todayStr = toLocalDateStr(now);
+        const tomStr = toLocalDateStr(new Date(now.getTime() + 86400000));
+        state.booking.scheduleDay = val === todayStr ? "today" : (val === tomStr ? "tomorrow" : "custom");
+        syncScheduleSelectorUI();
+      });
+    }
+
+    if ($("schedTimeInput")) {
+      $("schedTimeInput").addEventListener("change", function () {
+        state.booking.scheduledTimeStr = $("schedTimeInput").value;
+        syncScheduleSelectorUI();
+      });
+    }
+
+    initScheduleDefaults();
+
     if ($("dVerifyOtpBtn")) $("dVerifyOtpBtn").addEventListener("click", handleVerifyOtp);
     if ($("dCompleteRideBtn")) $("dCompleteRideBtn").addEventListener("click", handleCompleteRide);
 
@@ -6101,6 +6696,9 @@
     if ($("adminApprovedRoadsList")) $("adminApprovedRoadsList").addEventListener("click", handleAdminCommunityAction);
 
     if ($("adminFareForm")) {
+      const markFareDirty = function () { state.adminFareFormDirty = true; };
+      $("adminFareForm").addEventListener("input", markFareDirty);
+      $("adminFareForm").addEventListener("change", markFareDirty);
       $("adminFareForm").addEventListener("submit", function (e) {
         e.preventDefault();
         const f = state.config.fares;
@@ -6145,12 +6743,14 @@
         state.config.dailyPassPrice = Number($("cfgDailyPass").value) || 0;
         state.config.weeklyPassPrice = Number($("cfgWeeklyPass").value) || 0;
         state.config.adminUpiId = ($("cfgAdminUpi").value || "ziptoto@upi").trim();
+        if ($("cfgSupportContact")) state.config.supportContact = ($("cfgSupportContact").value || "").trim();
         state.config.adminPin = ($("cfgAdminPin").value || "1234").trim();
 
+        state.adminFareFormDirty = false;
         persistAllLocal();
         syncDocToCloud("ziptoto_config", "main", state.config);
         renderCurrentRole();
-        showToast(t("toastSettingsSaved"));
+        showToast(t("toastFaresSavedCloud"));
       });
     }
 
@@ -6230,6 +6830,7 @@
       bindPassengerEvents();
       renderCurrentRole();
       initPassengerMap();
+      state.bootComplete = true;
 
       // Auto-detect customer's real GPS once on page load (if permitted) so pickup starts near them
       if (navigator.geolocation && !getActivePassengerRide()) {
@@ -6265,6 +6866,7 @@
     }
 
     bindCommunityContributionEvents();
+    bindPrivacyModalEvents();
 
     const savedFb = loadJSON(STORAGE_KEYS.FIREBASE_CFG, null) || EMBEDDED_FIREBASE_CONFIG;
     if (savedFb) {
@@ -6276,15 +6878,64 @@
   }
 
   // ===================== 15. COMMUNITY MAP CONTRIBUTIONS (PLACES & VILLAGE ROADS) =====================
-  function updateAddPlaceCoordsUI(lat, lng) {
+  async function reverseGeocodePlaceArea(lat, lng) {
+    try {
+      const url =
+        "https://nominatim.openstreetmap.org/reverse?format=json&addressdetails=1&lat=" +
+        encodeURIComponent(lat) +
+        "&lon=" +
+        encodeURIComponent(lng);
+      const res = await fetch(url, { headers: { Accept: "application/json" } });
+      if (!res.ok) return "";
+      const data = await res.json();
+      const addr = (data && data.address) || {};
+      const localPart =
+        addr.village ||
+        addr.hamlet ||
+        addr.suburb ||
+        addr.neighbourhood ||
+        addr.town ||
+        addr.city ||
+        "";
+      const districtPart = addr.state_district || addr.county || "";
+      const statePart = addr.state || "";
+      const parts = [];
+      [localPart, districtPart, statePart].forEach(function (part) {
+        const clean = String(part || "").trim();
+        if (clean && parts.indexOf(clean) === -1) parts.push(clean);
+      });
+      const areaText = parts.join(", ");
+      state.pendingPlaceArea = areaText;
+      if ($("addPlaceAreaInput") && areaText) {
+        $("addPlaceAreaInput").value = areaText;
+      }
+      if ($("addPlaceGpsStatus") && areaText) {
+        $("addPlaceGpsStatus").textContent = t("gpsDetectedAreaStatus", { area: areaText });
+      }
+      return areaText;
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function updateAddPlaceCoordsUI(lat, lng, isRealGps) {
     state.pendingPlaceCoords = {
       lat: Number(Number(lat).toFixed(5)),
-      lng: Number(Number(lng).toFixed(5))
+      lng: Number(Number(lng).toFixed(5)),
+      isRealGps: Boolean(isRealGps)
     };
     if ($("addPlaceCoordsText")) {
       $("addPlaceCoordsText").textContent =
         "📍 " + state.pendingPlaceCoords.lat.toFixed(5) + ", " + state.pendingPlaceCoords.lng.toFixed(5);
     }
+    reverseGeocodePlaceArea(state.pendingPlaceCoords.lat, state.pendingPlaceCoords.lng);
+  }
+
+  function isAtDefaultCenter(lat, lng) {
+    return (
+      Math.abs(Number(lat) - DEFAULT_CENTER.lat) < 0.0001 &&
+      Math.abs(Number(lng) - DEFAULT_CENTER.lng) < 0.0001
+    );
   }
 
   function openAddPlaceModal() {
@@ -6292,19 +6943,58 @@
     if (!modal) return;
     let initLat = DEFAULT_CENTER.lat;
     let initLng = DEFAULT_CENTER.lng;
+    let initReal = false;
     if (state.role === "passenger" && state.booking && state.booking.pickup) {
       initLat = state.booking.pickup.lat;
       initLng = state.booking.pickup.lng;
+      initReal = state.userPickedMapSpot && !isAtDefaultCenter(initLat, initLng);
     } else if (state.role === "driver") {
       const drv = getActiveDriver();
       if (drv && typeof drv.lat === "number" && typeof drv.lng === "number") {
         initLat = drv.lat;
         initLng = drv.lng;
+        initReal = !isAtDefaultCenter(initLat, initLng);
       }
     }
-    updateAddPlaceCoordsUI(initLat, initLng);
+    state.pendingPlaceArea = "";
+    if ($("addPlaceAreaInput")) $("addPlaceAreaInput").value = "";
+    state.pendingPlaceCoords = {
+      lat: Number(Number(initLat).toFixed(5)),
+      lng: Number(Number(initLng).toFixed(5)),
+      isRealGps: initReal
+    };
+    if ($("addPlaceCoordsText")) {
+      $("addPlaceCoordsText").textContent =
+        "📍 " + state.pendingPlaceCoords.lat.toFixed(5) + ", " + state.pendingPlaceCoords.lng.toFixed(5);
+    }
+    if ($("addPlaceGpsStatus")) {
+      $("addPlaceGpsStatus").textContent = t("detectingLiveGps");
+    }
     modal.classList.remove("hidden");
     if ($("addPlaceNameInput")) $("addPlaceNameInput").focus();
+
+    // Auto-fetch high-accuracy live GPS on modal open
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          const lat = Number(pos.coords.latitude.toFixed(5));
+          const lng = Number(pos.coords.longitude.toFixed(5));
+          updateAddPlaceCoordsUI(lat, lng, true);
+        },
+        function () {
+          if (!isAtDefaultCenter(initLat, initLng)) {
+            reverseGeocodePlaceArea(initLat, initLng);
+          } else if ($("addPlaceGpsStatus")) {
+            $("addPlaceGpsStatus").textContent = t("gpsTapMapHint");
+          }
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    } else if (!isAtDefaultCenter(initLat, initLng)) {
+      reverseGeocodePlaceArea(initLat, initLng);
+    } else if ($("addPlaceGpsStatus")) {
+      $("addPlaceGpsStatus").textContent = t("gpsTapMapHint");
+    }
   }
 
   function closeAddPlaceModal() {
@@ -6418,8 +7108,9 @@
     }
     if ($("addPlaceUseGpsBtn")) {
       $("addPlaceUseGpsBtn").addEventListener("click", function () {
+        if ($("addPlaceGpsStatus")) $("addPlaceGpsStatus").textContent = t("detectingLiveGps");
         detectUserGps(function (lat, lng) {
-          updateAddPlaceCoordsUI(lat, lng);
+          updateAddPlaceCoordsUI(lat, lng, true);
         });
       });
     }
@@ -6428,7 +7119,19 @@
         e.preventDefault();
         const name = ($("addPlaceNameInput").value || "").trim();
         const category = ($("addPlaceCategorySelect").value || "Landmark").trim();
+        const areaText = (($("addPlaceAreaInput") && $("addPlaceAreaInput").value) || state.pendingPlaceArea || "").trim();
         if (!name) return;
+
+        // Guard against submitting unverified DEFAULT_CENTER coordinates
+        if (
+          isAtDefaultCenter(state.pendingPlaceCoords.lat, state.pendingPlaceCoords.lng) &&
+          !state.pendingPlaceCoords.isRealGps &&
+          !state.userPickedMapSpot
+        ) {
+          showToast(t("toastAllowGpsOrTapMap"));
+          return;
+        }
+
         let submittedBy = "Customer";
         if (state.role === "driver") {
           const drv = getActiveDriver();
@@ -6439,8 +7142,10 @@
         const stop = {
           id: generateId("stop"),
           name: name,
-          tag: category,
+          tag: areaText ? category + " • " + areaText : category,
           category: category,
+          area: areaText,
+          subtitle: areaText,
           lat: state.pendingPlaceCoords.lat,
           lng: state.pendingPlaceCoords.lng,
           status: "pending",
@@ -6457,6 +7162,154 @@
     }
     if ($("driverRecordRoadBtn")) {
       $("driverRecordRoadBtn").addEventListener("click", toggleRiderRoadRecording);
+    }
+  }
+
+  // ===================== 16. ORIGINAL ZIPTOTO PRIVACY POLICY & TERMS (EN / BN / HI) =====================
+  const ZIPTOTO_LEGAL = {
+    en: {
+      updated: "Effective Date: 2026 • ZipToto Local Ride Platform",
+      sections: [
+        {
+          title: "1. Information We Collect",
+          body: "For Customers: Name, 10-digit mobile number, pickup and drop locations, live GPS coordinates during booking, and saved or community-submitted local places. For Riders: Name, mobile number, vehicle type/number, seat capacity, KYC selfie and ID photo, and live GPS location collected strictly when Go Online or an active trip is turned on."
+        },
+        {
+          title: "2. How We Use Information",
+          body: "We use your information strictly to match nearby riders, calculate transparent local fares and shortest routes, enable live trip tracking, power emergency SOS sharing, prevent fraud, and verify community-submitted local places and village roads. ZipToto does NOT sell your personal data to anyone and does NOT use your data for targeted advertising."
+        },
+        {
+          title: "3. Information Sharing & Storage",
+          body: "Only during an active ride, ZipToto shares the Customer's pickup point, drop point, and contact number with the assigned Rider, and shares the Rider's name, vehicle details, and live location with the Customer. Ride and profile data are stored securely using Google Firebase, while maps and local route calculations use OpenStreetMap and OSRM. Information may be disclosed only when legally required by Indian law or government authorities."
+        },
+        {
+          title: "4. Rider & Customer Terms",
+          body: "ZipToto is a local ride-booking technology platform operating on a 0% commission model. Riders operate independently and are solely responsible for holding valid driving licenses, vehicle documents, insurance, and following all local traffic rules. Users must be 18 years or older, or accompanied by an adult. Rider daily or weekly 0% pass recharges are verified via UTR, apply only to the registered Rider account, and are non-transferable once activated."
+        },
+        {
+          title: "5. Data Retention, Account Deletion & User Rights",
+          body: "We retain ride and KYC records only as long as necessary to operate the service and meet safety or legal obligations. Customers and Riders may request correction or complete deletion of their account, profile, or KYC data, or withdraw consent at any time by contacting ZipToto Support."
+        },
+        {
+          title: "6. Support & Grievance Contact",
+          body: "For account deletion, privacy questions, trip disputes, or grievance redressal, please reach our ZipToto Support & Grievance Desk:"
+        }
+      ]
+    },
+    bn: {
+      updated: "কার্যকর তারিখ: 2026 • ZipToto লোকাল রাইড প্ল্যাটফর্ম",
+      sections: [
+        {
+          title: "1. আমরা কী তথ্য সংগ্রহ করি",
+          body: "কাস্টমারদের জন্য: নাম, 10 সংখ্যার মোবাইল নম্বর, পিকআপ ও ড্রপ লোকেশন, বুকিংয়ের সময় লাইভ GPS এবং সেভ করা বা কমিউনিটি থেকে পাঠানো লোকাল জায়গা। রাইডারদের জন্য: নাম, মোবাইল নম্বর, গাড়ির ধরন ও নম্বর, সিট সংখ্যা, KYC সেলফি ও আইডি ফটো এবং শুধুমাত্র Go Online বা অ্যাক্টিভ ট্রিপ চালু থাকলে লাইভ GPS লোকেশন।"
+        },
+        {
+          title: "2. আমরা কীভাবে তথ্য ব্যবহার করি",
+          body: "কাছাকাছি রাইডার ম্যাচ করা, স্বচ্ছ ভাড়া ও সবচেয়ে ছোট রুট নির্ণয়, লাইভ ট্রিপ ট্র্যাকিং, জরুরি SOS শেয়ারিং, প্রতারণা প্রতিরোধ এবং লোকাল জায়গা ও গ্রামের রাস্তা যাচাই করার জন্যই এই তথ্য ব্যবহার করা হয়। ZipToto কখনোই ইউজারের ব্যক্তিগত তথ্য বিক্রি করে না এবং টার্গেটেড বিজ্ঞাপনের জন্য ব্যবহার করে না।"
+        },
+        {
+          title: "3. তথ্য শেয়ারিং ও সংরক্ষণ",
+          body: "শুধুমাত্র অ্যাক্টিভ রাইড চলাকালীন কাস্টমারের পিকআপ/ড্রপ ও ফোন নম্বর নির্ধারিত রাইডারের সাথে এবং রাইডারের নাম, গাড়ির তথ্য ও লাইভ লোকেশন কাস্টমারের সাথে শেয়ার করা হয়। তথ্য নিরাপদে Google Firebase-এ সংরক্ষিত হয় এবং ম্যাপ ও রুটের জন্য OpenStreetMap ও OSRM ব্যবহৃত হয়। ভারতীয় আইন বা সরকারি কর্তৃপক্ষের বৈধ নির্দেশ ছাড়া কোনো তথ্য তৃতীয় পক্ষকে দেওয়া হয় না।"
+        },
+        {
+          title: "4. রাইডার ও কাস্টমার শর্তাবলী",
+          body: "ZipToto একটি 0% কমিশন লোকাল রাইড-বুকিং প্রযুক্তি প্ল্যাটফর্ম। বৈধ ড্রাইভিং লাইসেন্স, গাড়ির কাগজপত্র, ইনস্যুরেন্স এবং ট্রাফিক আইন মেনে চলার সম্পূর্ণ দায়িত্ব রাইডারের। ইউজারদের বয়স 18 বছর বা তার বেশি হতে হবে, অথবা অভিভাবকের সাথে থাকতে হবে। রাইডারদের দৈনিক বা সাপ্তাহিক 0% পাস রিচার্জ UTR যাচাইয়ের পর চালু হয় এবং তা অন্য অ্যাকাউন্টে হস্তান্তরযোগ্য নয়।"
+        },
+        {
+          title: "5. তথ্য সংরক্ষণ, অ্যাকাউন্ট ডিলিট ও ইউজারের অধিকার",
+          body: "সার্ভিস পরিচালনা ও নিরাপত্তার প্রয়োজনেই কেবল রাইড ও KYC তথ্য সংরক্ষণ করা হয়। যেকোনো কাস্টমার বা রাইডার যেকোনো সময় ZipToto সাপোর্টে যোগাযোগ করে নিজের অ্যাকাউন্ট বা KYC তথ্য মুছে ফেলা, সংশোধন করা বা সম্মতি প্রত্যাহার করার অনুরোধ করতে পারেন।"
+        },
+        {
+          title: "6. সাপোর্ট ও অভিযোগ যোগাযোগ",
+          body: "অ্যাকাউন্ট ডিলিট, প্রাইভেসি সংক্রান্ত প্রশ্ন বা যেকোনো অভিযোগের জন্য ZipToto সাপোর্ট ও গ্রিভান্স ডেস্কে যোগাযোগ করুন:"
+        }
+      ]
+    },
+    hi: {
+      updated: "प्रभावी तिथि: 2026 • ZipToto लोकल राइड प्लेटफॉर्म",
+      sections: [
+        {
+          title: "1. हम कौन सी जानकारी एकत्र करते हैं",
+          body: "ग्राहकों के लिए: नाम, 10 अंकों का मोबाइल नंबर, पिकअप और ड्रॉप लोकेशन, बुकिंग के दौरान लाइव GPS, और सेव या सबमिट की गई लोकल जगहें। राइडरों के लिए: नाम, मोबाइल नंबर, वाहन का प्रकार और नंबर, सीट क्षमता, KYC सेल्फी और आईडी फोटो, तथा केवल Go Online या एक्टिव ट्रिप चालू होने पर लाइव GPS लोकेशन।"
+        },
+        {
+          title: "2. हम जानकारी का उपयोग कैसे करते हैं",
+          body: "जानकारी का उपयोग केवल पास के राइडर से मैच करने, सही किराया और सबसे छोटा रूट निकालने, लाइव ट्रिप ट्रैकिंग, आपातकालीन SOS शेयरिंग, धोखाधड़ी रोकने और लोकल जगहों व गांव के रास्तों को सत्यापित करने के लिए किया जाता है। ZipToto आपका व्यक्तिगत डेटा कभी नहीं बेचता और न ही टारगेटेड विज्ञापनों के लिए उपयोग करता है।"
+        },
+        {
+          title: "3. जानकारी साझा करना और स्टोरेज",
+          body: "केवल एक्टिव राइड के दौरान ग्राहक का पिकअप/ड्रॉप और मोबाइल नंबर असाइन किए गए राइडर के साथ, और राइडर का नाम, वाहन विवरण व लाइव लोकेशन ग्राहक के साथ साझा किया जाता है। डेटा सुरक्षित रूप से Google Firebase में स्टोर होता है तथा मैप व रूटिंग के लिए OpenStreetMap और OSRM का उपयोग होता है। भारतीय कानून या सरकारी आदेश के अलावा कोई जानकारी साझा नहीं की जाती।"
+        },
+        {
+          title: "4. राइडर और ग्राहक नियम",
+          body: "ZipToto 0% कमीशन मॉडल पर आधारित एक लोकल राइड-बुकिंग टेक्नोलॉजी प्लेटफॉर्म है। वैध ड्राइविंग लाइसेंस, वाहन के कागजात, बीमा और ट्रैफिक नियमों का पालन करने की पूरी जिम्मेदारी राइडर की है। उपयोगकर्ता की आयु 18 वर्ष या उससे अधिक होनी चाहिए, या वयस्क के साथ होना चाहिए। राइडर के दैनिक/साप्ताहिक 0% पास रिचार्ज UTR सत्यापन के बाद सक्रिय होते हैं और गैर-हस्तांतरणीय हैं।"
+        },
+        {
+          title: "5. डेटा रिटेंशन, अकाउंट डिलीट और यूजर अधिकार",
+          body: "हम राइड और KYC रिकॉर्ड केवल सेवा संचालन और सुरक्षा आवश्यकताओं के लिए रखते हैं। कोई भी ग्राहक या राइडर किसी भी समय ZipToto सपोर्ट से संपर्क करके अपना अकाउंट या KYC डेटा हटाने, सुधारने या सहमति वापस लेने का अनुरोध कर सकता है।"
+        },
+        {
+          title: "6. सपोर्ट और शिकायत संपर्क",
+          body: "अकाउंट डिलीट करने, प्राइवेसी से जुड़े सवालों या किसी भी शिकायत के लिए कृपया ZipToto सपोर्ट और शिकायत डेस्क से संपर्क करें:"
+        }
+      ]
+    }
+  };
+
+  function renderPrivacyModalContent() {
+    const bodyEl = $("privacyModalBody");
+    if (!bodyEl) return;
+    const langKey = ZIPTOTO_LEGAL[state.lang] ? state.lang : "en";
+    const doc = ZIPTOTO_LEGAL[langKey];
+    const contactVal = (state.config && state.config.supportContact) || "Phone / WhatsApp: +91-00000-00000 • Email: support@ziptoto.in";
+    bodyEl.innerHTML =
+      '<div class="helper-text mb-8">' + escapeHtml(doc.updated) + "</div>" +
+      doc.sections
+        .map(function (sec, idx) {
+          const extra =
+            idx === doc.sections.length - 1
+              ? '<div class="legal-contact-box">' + escapeHtml(contactVal) + "</div>"
+              : "";
+          return (
+            '<div class="legal-section">' +
+            "<h4>" + escapeHtml(sec.title) + "</h4>" +
+            "<p>" + escapeHtml(sec.body) + "</p>" +
+            extra +
+            "</div>"
+          );
+        })
+        .join("");
+  }
+
+  function openPrivacyModal() {
+    renderPrivacyModalContent();
+    if ($("privacyTermsModal")) $("privacyTermsModal").classList.remove("hidden");
+  }
+
+  function closePrivacyModal() {
+    if ($("privacyTermsModal")) $("privacyTermsModal").classList.add("hidden");
+  }
+
+  function bindPrivacyModalEvents() {
+    if ($("openPrivacyModalBtn")) {
+      $("openPrivacyModalBtn").addEventListener("click", openPrivacyModal);
+    }
+    if ($("regReadTermsBtn")) {
+      $("regReadTermsBtn").addEventListener("click", function (e) {
+        e.preventDefault();
+        openPrivacyModal();
+      });
+    }
+    if ($("closePrivacyModalBtn")) {
+      $("closePrivacyModalBtn").addEventListener("click", closePrivacyModal);
+    }
+    if ($("closePrivacyModalBottomBtn")) {
+      $("closePrivacyModalBottomBtn").addEventListener("click", closePrivacyModal);
+    }
+    if ($("privacyTermsModal")) {
+      $("privacyTermsModal").addEventListener("click", function (e) {
+        if (e.target === $("privacyTermsModal")) closePrivacyModal();
+      });
     }
   }
 

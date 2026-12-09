@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ZipToto — Privacy Policy &amp; Terms of Service</title>
+  <meta name="theme-color" content="#059669" />
+  <link rel="stylesheet" href="style.css?v=31" />
+</head>
+<body data-app-role="legal">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">ZT</div>
+        <div>
+          <div class="brand-title">ZipToto <span class="role-pill">Legal</span></div>
+          <div class="brand-sub" id="privacyHeaderSub">Privacy Policy &amp; Terms of Service</div>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <div class="lang-switch" role="group" aria-label="Language Selector">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+        </div>
+        <a href="index.html" class="btn btn-outline btn-xs" id="privacyBackBtn">← ZipToto</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="privacy-page-wrap">
+    <div class="card">
+      <div class="privacy-meta-bar">
+        <div>
+          <h1 id="privacyPageTitle" class="card-title mb-0">ZipToto Privacy Policy &amp; Terms of Service</h1>
+          <div id="privacyEffectiveDate" class="helper-text mt-4">Effective Date: 2026 • ZipToto Local Ride Platform</div>
+        </div>
+        <span class="verified-chip">0% Commission • Local Rides</span>
+      </div>
+      <div id="privacyPageContent" class="mt-10"></div>
+    </div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const EMBEDDED_FIREBASE_CONFIG = {
+        apiKey: "AIzaSyBYBRTvmuf3mHuP1kveMv104idLAhJys2-M",
+        authDomain: "nisha-creations.firebaseapp.com",
+        databaseURL: "https://nisha-creations-default-rtdb.firebaseio.com",
+        projectId: "nisha-creations",
+        storageBucket: "nisha-creations.firebasestorage.app",
+        messagingSenderId: "726716735582",
+        appId: "1:726716735582:web:a477dcd273501e5d7dd4cf"
+      };
+
+      const LEGAL_DOCS = {
+        en: {
+          title: "ZipToto Privacy Policy & Terms of Service",
+          sub: "Privacy Policy & Terms of Service",
+          back: "← ZipToto",
+          updated: "Effective Date: 2026 • ZipToto Local Ride Platform",
+          sections: [
+            {
+              title: "1. Information We Collect",
+              body: "For Customers: Name, 10-digit mobile number, pickup and drop locations, live GPS coordinates during booking, and saved or community-submitted local places. For Riders: Name, mobile number, vehicle type/number, seat capacity, KYC selfie and ID photo, and live GPS location collected strictly when Go Online or an active trip is turned on."
+            },
+            {
+              title: "2. How We Use Information",
+              body: "We use your information strictly to match nearby riders, calculate transparent local fares and shortest routes, enable live trip tracking, power emergency SOS sharing, prevent fraud, and verify community-submitted local places and village roads. ZipToto does NOT sell your personal data to anyone and does NOT use your data for targeted advertising."
+            },
+            {
+              title: "3. Information Sharing & Storage",
+              body: "Only during an active ride, ZipToto shares the Customer's pickup point, drop point, and contact number with the assigned Rider, and shares the Rider's name, vehicle details, and live location with the Customer. Ride and profile data are stored securely using Google Firebase, while maps and local route calculations use OpenStreetMap and OSRM. Information may be disclosed only when legally required by Indian law or government authorities."
+            },
+            {
+              title: "4. Rider & Customer Terms",
+              body: "ZipToto is a local ride-booking technology platform operating on a 0% commission model. Riders operate independently and are solely responsible for holding valid driving licenses, vehicle documents, insurance, and following all local traffic rules. Users must be 18 years or older, or accompanied by an adult. Rider daily or weekly 0% pass recharges are verified via UTR, apply only to the registered Rider account, and are non-transferable once activated."
+            },
+            {
+              title: "5. Data Retention, Account Deletion & User Rights",
+              body: "We retain ride and KYC records only as long as necessary to operate the service and meet safety or legal obligations. Customers and Riders may request correction or complete deletion of their account, profile, or KYC data, or withdraw consent at any time by contacting ZipToto Support."
+            },
+            {
+              title: "6. Support & Grievance Contact",
+              body: "For account deletion, privacy questions, trip disputes, or grievance redressal, please reach our ZipToto Support & Grievance Desk:"
+            }
+          ]
+        },
+        bn: {
+          title: "ZipToto প্রাইভেসি পলিসি ও পরিষেবার শর্তাবলী",
+          sub: "প্রাইভেসি পলিসি ও শর্তাবলী",
+          back: "← ZipToto",
+          updated: "কার্যকর তারিখ: 2026 • ZipToto লোকাল রাইড প্ল্যাটফর্ম",
+          sections: [
+            {
+              title: "1. আমরা কী তথ্য সংগ্রহ করি",
+              body: "কাস্টমারদের জন্য: নাম, 10 সংখ্যার মোবাইল নম্বর, পিকআপ ও ড্রপ লোকেশন, বুকিংয়ের সময় লাইভ GPS এবং সেভ করা বা কমিউনিটি থেকে পাঠানো লোকাল জায়গা। রাইডারদের জন্য: নাম, মোবাইল নম্বর, গাড়ির ধরন ও নম্বর, সিট সংখ্যা, KYC সেলফি ও আইডি ফটো এবং শুধুমাত্র Go Online বা অ্যাক্টিভ ট্রিপ চালু থাকলে লাইভ GPS লোকেশন।"
+            },
+            {
+              title: "2. আমরা কীভাবে তথ্য ব্যবহার করি",
+              body: "কাছাকাছি রাইডার ম্যাচ করা, স্বচ্ছ ভাড়া ও সবচেয়ে ছোট রুট নির্ণয়, লাইভ ট্রিপ ট্র্যাকিং, জরুরি SOS শেয়ারিং, প্রতারণা প্রতিরোধ এবং লোকাল জায়গা ও গ্রামের রাস্তা যাচাই করার জন্যই এই তথ্য ব্যবহার করা হয়। ZipToto কখনোই ইউজারের ব্যক্তিগত তথ্য বিক্রি করে না এবং টার্গেটেড বিজ্ঞাপনের জন্য ব্যবহার করে না।"
+            },
+            {
+              title: "3. তথ্য শেয়ারিং ও সংরক্ষণ",
+              body: "শুধুমাত্র অ্যাক্টিভ রাইড চলাকালীন কাস্টমারের পিকআপ/ড্রপ ও ফোন নম্বর নির্ধারিত রাইডারের সাথে এবং রাইডারের নাম, গাড়ির তথ্য ও লাইভ লোকেশন কাস্টমারের সাথে শেয়ার করা হয়। তথ্য নিরাপদে Google Firebase-এ সংরক্ষিত হয় এবং ম্যাপ ও রুটের জন্য OpenStreetMap ও OSRM ব্যবহৃত হয়। ভারতীয় আইন বা সরকারি কর্তৃপক্ষের বৈধ নির্দেশ ছাড়া কোনো তথ্য তৃতীয় পক্ষকে দেওয়া হয় না।"
+            },
+            {
+              title: "4. রাইডার ও কাস্টমার শর্তাবলী",
+              body: "ZipToto একটি 0% কমিশন লোকাল রাইড-বুকিং প্রযুক্তি প্ল্যাটফর্ম। বৈধ ড্রাইভিং লাইসেন্স, গাড়ির কাগজপত্র, ইনস্যুরেন্স এবং ট্রাফিক আইন মেনে চলার সম্পূর্ণ দায়িত্ব রাইডারের। ইউজারদের বয়স 18 বছর বা তার বেশি হতে হবে, অথবা অভিভাবকের সাথে থাকতে হবে। রাইডারদের দৈনিক বা সাপ্তাহিক 0% পাস রিচার্জ UTR যাচাইয়ের পর চালু হয় এবং তা অন্য অ্যাকাউন্টে হস্তান্তরযোগ্য নয়।"
+            },
+            {
+              title: "5. তথ্য সংরক্ষণ, অ্যাকাউন্ট ডিলিট ও ইউজারের অধিকার",
+              body: "সার্ভিস পরিচালনা ও নিরাপত্তার প্রয়োজনেই কেবল রাইড ও KYC তথ্য সংরক্ষণ করা হয়। যেকোনো কাস্টমার বা রাইডার যেকোনো সময় ZipToto সাপোর্টে যোগাযোগ করে নিজের অ্যাকাউন্ট বা KYC তথ্য মুছে ফেলা, সংশোধন করা বা সম্মতি প্রত্যাহার করার অনুরোধ করতে পারেন।"
+            },
+            {
+              title: "6. সাপোর্ট ও অভিযোগ যোগাযোগ",
+              body: "অ্যাকাউন্ট ডিলিট, প্রাইভেসি সংক্রান্ত প্রশ্ন বা যেকোনো অভিযোগের জন্য ZipToto সাপোর্ট ও গ্রিভান্স ডেস্কে যোগাযোগ করুন:"
+            }
+          ]
+        },
+        hi: {
+          title: "ZipToto प्राइवेसी पॉलिसी और सेवा की शर्तें",
+          sub: "प्राइवेसी पॉलिसी और नियम",
+          back: "← ZipToto",
+          updated: "प्रभावी तिथि: 2026 • ZipToto लोकल राइड प्लेटफॉर्म",
+          sections: [
+            {
+              title: "1. हम कौन सी जानकारी एकत्र करते हैं",
+              body: "ग्राहकों के लिए: नाम, 10 अंकों का मोबाइल नंबर, पिकअप और ड्रॉप लोकेशन, बुकिंग के दौरान लाइव GPS, और सेव या सबमिट की गई लोकल जगहें। राइडरों के लिए: नाम, मोबाइल नंबर, वाहन का प्रकार और नंबर, सीट क्षमता, KYC सेल्फी और आईडी फोटो, तथा केवल Go Online या एक्टिव ट्रिप चालू होने पर लाइव GPS लोकेशन।"
+            },
+            {
+              title: "2. हम जानकारी का उपयोग कैसे करते हैं",
+              body: "जानकारी का उपयोग केवल पास के राइडर से मैच करने, सही किराया और सबसे छोटा रूट निकालने, लाइव ट्रिप ट्रैकिंग, आपातकालीन SOS शेयरिंग, धोखाधड़ी रोकने और लोकल जगहों व गांव के रास्तों को सत्यापित करने के लिए किया जाता है। ZipToto आपका व्यक्तिगत डेटा कभी नहीं बेचता और न ही टारगेटेड विज्ञापनों के लिए उपयोग करता है।"
+            },
+            {
+              title: "3. जानकारी साझा करना और स्टोरेज",
+              body: "केवल एक्टिव राइड के दौरान ग्राहक का पिकअप/ड्रॉप और मोबाइल नंबर असाइन किए गए राइडर के साथ, और राइडर का नाम, वाहन विवरण व लाइव लोकेशन ग्राहक के साथ साझा किया जाता है। डेटा सुरक्षित रूप से Google Firebase में स्टोर होता है तथा मैप व रूटिंग के लिए OpenStreetMap और OSRM का उपयोग होता है। भारतीय कानून या सरकारी आदेश के अलावा कोई जानकारी साझा नहीं की जाती।"
+            },
+            {
+              title: "4. राइडर और ग्राहक नियम",
+              body: "ZipToto 0% कमीशन मॉडल पर आधारित एक लोकल राइड-बुकिंग टेक्नोलॉजी प्लेटफॉर्म है। वैध ड्राइविंग लाइसेंस, वाहन के कागजात, बीमा और ट्रैफिक नियमों का पालन करने की पूरी जिम्मेदारी राइडर की है। उपयोगकर्ता की आयु 18 वर्ष या उससे अधिक होनी चाहिए, या वयस्क के साथ होना चाहिए। राइडर के दैनिक/साप्ताहिक 0% पास रिचार्ज UTR सत्यापन के बाद सक्रिय होते हैं और गैर-हस्तांतरणीय हैं।"
+            },
+            {
+              title: "5. डेटा रिटेंशन, अकाउंट डिलीट और यूजर अधिकार",
+              body: "हम राइड और KYC रिकॉर्ड केवल सेवा संचालन और सुरक्षा आवश्यकताओं के लिए रखते हैं। कोई भी ग्राहक या राइडर किसी भी समय ZipToto सपोर्ट से संपर्क करके अपना अकाउंट या KYC डेटा हटाने, सुधारने या सहमति वापस लेने का अनुरोध कर सकता है।"
+            },
+            {
+              title: "6. सपोर्ट और शिकायत संपर्क",
+              body: "अकाउंट डिलीट करने, प्राइवेसी से जुड़े सवालों या किसी भी शिकायत के लिए कृपया ZipToto सपोर्ट और शिकायत डेस्क से संपर्क करें:"
+            }
+          ]
+        }
+      };
+
+      let currentLang = localStorage.getItem("ziptoto_lang_v1") || "en";
+      if (!LEGAL_DOCS[currentLang]) currentLang = "en";
+
+      let supportContact = "Phone / WhatsApp: +91-00000-00000 • Email: support@ziptoto.in";
+      try {
+        const localCfg = JSON.parse(localStorage.getItem("ziptoto_config_v1") || "null");
+        if (localCfg && localCfg.supportContact) supportContact = localCfg.supportContact;
+      } catch (_) {}
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function render() {
+        const doc = LEGAL_DOCS[currentLang] || LEGAL_DOCS.en;
+        document.getElementById("privacyPageTitle").textContent = doc.title;
+        document.getElementById("privacyHeaderSub").textContent = doc.sub;
+        document.getElementById("privacyBackBtn").textContent = doc.back;
+        document.getElementById("privacyEffectiveDate").textContent = doc.updated;
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.lang === currentLang);
+        });
+        document.getElementById("privacyPageContent").innerHTML = doc.sections
+          .map(function (sec, idx) {
+            const extra =
+              idx === doc.sections.length - 1
+                ? '<div class="legal-contact-box">' + esc(supportContact) + "</div>"
+                : "";
+            return (
+              '<section class="legal-section">' +
+              "<h4>" + esc(sec.title) + "</h4>" +
+              "<p>" + esc(sec.body) + "</p>" +
+              extra +
+              "</section>"
+            );
+          })
+          .join("");
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentLang = btn.dataset.lang;
+          try { localStorage.setItem("ziptoto_lang_v1", currentLang); } catch (_) {}
+          render();
+        });
+      });
+
+      render();
+
+      // Fetch live Admin supportContact from Firebase ziptoto_config/main
+      try {
+        if (window.firebase) {
+          const app =
+            window.firebase.apps && window.firebase.apps.length
+              ? window.firebase.apps[0]
+              : window.firebase.initializeApp(EMBEDDED_FIREBASE_CONFIG);
+          app.firestore().collection("ziptoto_config").doc("main").get().then(function (doc) {
+            if (doc.exists && doc.data() && doc.data().supportContact) {
+              supportContact = doc.data().supportContact;
+              render();
+            }
+          }).catch(function () {});
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

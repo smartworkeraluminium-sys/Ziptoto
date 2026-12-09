@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=25" />
+  <link rel="stylesheet" href="style.css?v=31" />
 </head>
 <body data-app-role="admin">
   <!-- Top Sticky Header (Owner Office / Admin Portal Only) -->
@@ -179,13 +179,13 @@
         <!-- Admin Tab: Fares, Nearby Dispatch & Pass Settings -->
         <div id="adminPaneFares" class="card admin-pane hidden">
           <h3 class="sub-title" data-i18n="fareSettingsTitle">Door-to-Door Fare, Dispatch &amp; Pickup Charge Engine</h3>
-          <form id="adminFareForm">
+          <form id="adminFareForm" novalidate>
             <div class="settings-section">
               <div class="settings-heading" data-i18n="smartDispatchHeading">Nearby-Only Smart Ride Dispatch</div>
               <div class="row-2col">
                 <div class="field-group">
                   <label for="cfgDispatchRadiusKm" class="field-label" data-i18n="dispatchRadiusLabel">Nearby Dispatch Radius (km)</label>
-                  <input type="number" id="cfgDispatchRadiusKm" class="input" min="0.5" max="25" step="0.5" />
+                  <input type="number" id="cfgDispatchRadiusKm" class="input" min="0.5" max="25" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgDispatchAutoExpand" class="field-label" data-i18n="dispatchExpandLabel">Auto-Expand 2x After 30s</label>
@@ -202,25 +202,25 @@
               <div class="row-3col">
                 <div class="field-group">
                   <label for="cfgTotoResBaseKm" class="field-label" data-i18n="baseKmLabel">Base km</label>
-                  <input type="number" id="cfgTotoResBaseKm" class="input" min="0.5" step="0.5" />
+                  <input type="number" id="cfgTotoResBaseKm" class="input" min="0.5" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgTotoResBase" class="field-label" data-i18n="baseFareLabel">Base ₹</label>
-                  <input type="number" id="cfgTotoResBase" class="input" min="0" step="1" />
+                  <input type="number" id="cfgTotoResBase" class="input" min="0" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgTotoResPerKm" class="field-label" data-i18n="extraPerKmLabel">Extra ₹/km</label>
-                  <input type="number" id="cfgTotoResPerKm" class="input" min="0" step="1" />
+                  <input type="number" id="cfgTotoResPerKm" class="input" min="0" step="any" />
                 </div>
               </div>
               <div class="row-2col">
                 <div class="field-group">
                   <label for="cfgTotoResMidKm" class="field-label" data-i18n="midKmLabel">Mid km</label>
-                  <input type="number" id="cfgTotoResMidKm" class="input" min="1" step="0.5" />
+                  <input type="number" id="cfgTotoResMidKm" class="input" min="1" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgTotoResMid" class="field-label" data-i18n="midFareLabel">Mid ₹</label>
-                  <input type="number" id="cfgTotoResMid" class="input" min="0" step="1" />
+                  <input type="number" id="cfgTotoResMid" class="input" min="0" step="any" />
                 </div>
               </div>
             </div>
@@ -230,25 +230,25 @@
               <div class="row-3col">
                 <div class="field-group">
                   <label for="cfgTotoShBaseKm" class="field-label" data-i18n="baseKmLabel">Base km</label>
-                  <input type="number" id="cfgTotoShBaseKm" class="input" min="0.5" step="0.5" />
+                  <input type="number" id="cfgTotoShBaseKm" class="input" min="0.5" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgTotoShBase" class="field-label" data-i18n="baseFareLabel">Base ₹</label>
-                  <input type="number" id="cfgTotoShBase" class="input" min="0" step="1" />
+                  <input type="number" id="cfgTotoShBase" class="input" min="0" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgTotoShPerKm" class="field-label" data-i18n="extraPerKmLabel">Extra ₹/km</label>
-                  <input type="number" id="cfgTotoShPerKm" class="input" min="0" step="1" />
+                  <input type="number" id="cfgTotoShPerKm" class="input" min="0" step="any" />
                 </div>
               </div>
               <div class="row-2col">
                 <div class="field-group">
                   <label for="cfgTotoShMidKm" class="field-label" data-i18n="midKmLabel">Mid km</label>
-                  <input type="number" id="cfgTotoShMidKm" class="input" min="1" step="0.5" />
+                  <input type="number" id="cfgTotoShMidKm" class="input" min="1" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgTotoShMid" class="field-label" data-i18n="midFareLabel">Mid ₹</label>
-                  <input type="number" id="cfgTotoShMid" class="input" min="0" step="1" />
+                  <input type="number" id="cfgTotoShMid" class="input" min="0" step="any" />
                 </div>
               </div>
             </div>
@@ -260,15 +260,15 @@
               <div class="row-3col">
                 <div class="field-group">
                   <label for="cfgBikeBaseKm" class="field-label" data-i18n="baseKmLabel">Base km</label>
-                  <input type="number" id="cfgBikeBaseKm" class="input" min="0.5" step="0.5" />
+                  <input type="number" id="cfgBikeBaseKm" class="input" min="0.5" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgBikeBase" class="field-label" data-i18n="baseFareLabel">Base ₹</label>
-                  <input type="number" id="cfgBikeBase" class="input" min="0" step="1" />
+                  <input type="number" id="cfgBikeBase" class="input" min="0" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgBikePerKm" class="field-label" data-i18n="extraPerKmLabel">Extra ₹/km</label>
-                  <input type="number" id="cfgBikePerKm" class="input" min="0" step="1" />
+                  <input type="number" id="cfgBikePerKm" class="input" min="0" step="any" />
                 </div>
               </div>
 
@@ -276,15 +276,15 @@
               <div class="row-3col">
                 <div class="field-group">
                   <label for="cfgAutoBaseKm" class="field-label" data-i18n="baseKmLabel">Base km</label>
-                  <input type="number" id="cfgAutoBaseKm" class="input" min="0.5" step="0.5" />
+                  <input type="number" id="cfgAutoBaseKm" class="input" min="0.5" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgAutoBase" class="field-label" data-i18n="baseFareLabel">Base ₹</label>
-                  <input type="number" id="cfgAutoBase" class="input" min="0" step="1" />
+                  <input type="number" id="cfgAutoBase" class="input" min="0" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgAutoPerKm" class="field-label" data-i18n="extraPerKmLabel">Extra ₹/km</label>
-                  <input type="number" id="cfgAutoPerKm" class="input" min="0" step="1" />
+                  <input type="number" id="cfgAutoPerKm" class="input" min="0" step="any" />
                 </div>
               </div>
 
@@ -292,15 +292,15 @@
               <div class="row-3col">
                 <div class="field-group">
                   <label for="cfgCarBaseKm" class="field-label" data-i18n="baseKmLabel">Base km</label>
-                  <input type="number" id="cfgCarBaseKm" class="input" min="0.5" step="0.5" />
+                  <input type="number" id="cfgCarBaseKm" class="input" min="0.5" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgCarBase" class="field-label" data-i18n="baseFareLabel">Base ₹</label>
-                  <input type="number" id="cfgCarBase" class="input" min="0" step="1" />
+                  <input type="number" id="cfgCarBase" class="input" min="0" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgCarPerKm" class="field-label" data-i18n="extraPerKmLabel">Extra ₹/km</label>
-                  <input type="number" id="cfgCarPerKm" class="input" min="0" step="1" />
+                  <input type="number" id="cfgCarPerKm" class="input" min="0" step="any" />
                 </div>
               </div>
 
@@ -308,15 +308,15 @@
               <div class="row-3col">
                 <div class="field-group">
                   <label for="cfgCar6BaseKm" class="field-label" data-i18n="baseKmLabel">Base km</label>
-                  <input type="number" id="cfgCar6BaseKm" class="input" min="0.5" step="0.5" />
+                  <input type="number" id="cfgCar6BaseKm" class="input" min="0.5" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgCar6Base" class="field-label" data-i18n="baseFareLabel">Base ₹</label>
-                  <input type="number" id="cfgCar6Base" class="input" min="0" step="1" />
+                  <input type="number" id="cfgCar6Base" class="input" min="0" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgCar6PerKm" class="field-label" data-i18n="extraPerKmLabel">Extra ₹/km</label>
-                  <input type="number" id="cfgCar6PerKm" class="input" min="0" step="1" />
+                  <input type="number" id="cfgCar6PerKm" class="input" min="0" step="any" />
                 </div>
               </div>
             </div>
@@ -326,11 +326,11 @@
               <div class="row-2col">
                 <div class="field-group">
                   <label for="cfgPickupFreeKm" class="field-label" data-i18n="pickupFreeKmLabel">Free Pickup Radius (km)</label>
-                  <input type="number" id="cfgPickupFreeKm" class="input" min="0" step="0.5" />
+                  <input type="number" id="cfgPickupFreeKm" class="input" min="0" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgPickupPerKm" class="field-label" data-i18n="pickupRateLabel">Extra Pickup Charge (₹/km)</label>
-                  <input type="number" id="cfgPickupPerKm" class="input" min="0" step="1" />
+                  <input type="number" id="cfgPickupPerKm" class="input" min="0" step="any" />
                 </div>
               </div>
               <div class="row-2col">
@@ -343,7 +343,7 @@
                 </div>
                 <div class="field-group">
                   <label for="cfgNightAmount" class="field-label" data-i18n="nightAmountLabel">Night Surcharge (₹)</label>
-                  <input type="number" id="cfgNightAmount" class="input" min="0" step="1" />
+                  <input type="number" id="cfgNightAmount" class="input" min="0" step="any" />
                 </div>
               </div>
             </div>
@@ -360,17 +360,17 @@
                 </div>
                 <div class="field-group">
                   <label for="cfgWalletPerRide" class="field-label" data-i18n="walletFeeLabel">Wallet Fee / Ride (₹)</label>
-                  <input type="number" id="cfgWalletPerRide" class="input" min="0" step="1" />
+                  <input type="number" id="cfgWalletPerRide" class="input" min="0" step="any" />
                 </div>
               </div>
               <div class="row-2col">
                 <div class="field-group">
                   <label for="cfgDailyPass" class="field-label" data-i18n="dailyPassPriceLabel">Daily Pass (₹)</label>
-                  <input type="number" id="cfgDailyPass" class="input" min="0" step="1" />
+                  <input type="number" id="cfgDailyPass" class="input" min="0" step="any" />
                 </div>
                 <div class="field-group">
                   <label for="cfgWeeklyPass" class="field-label" data-i18n="weeklyPassPriceLabel">Weekly Pass (₹)</label>
-                  <input type="number" id="cfgWeeklyPass" class="input" min="0" step="1" />
+                  <input type="number" id="cfgWeeklyPass" class="input" min="0" step="any" />
                 </div>
               </div>
               <div class="row-2col">
@@ -382,6 +382,10 @@
                   <label for="cfgAdminPin" class="field-label" data-i18n="adminPinLabel">Admin PIN</label>
                   <input type="text" id="cfgAdminPin" class="input" maxlength="8" placeholder="1234" />
                 </div>
+              </div>
+              <div class="field-group mb-0">
+                <label for="cfgSupportContact" class="field-label" data-i18n="supportContactLabel">Support &amp; Grievance Contact (Phone / WhatsApp / Email)</label>
+                <input type="text" id="cfgSupportContact" class="input" data-i18n-placeholder="supportContactPlaceholder" placeholder="e.g. Phone/WhatsApp: +91-98300-00000 • Email: support@ziptoto.in" />
               </div>
             </div>
 
@@ -457,11 +461,11 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="app.js?v=25"></script>
+  <script src="app.js?v=31"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=25").catch(function () {});
+        navigator.serviceWorker.register("./sw.js?v=31").catch(function () {});
       });
     }
   </script>

@@ -2119,3 +2119,421 @@ body {
 .mt-14 {
   margin-top: 14px;
 }
+
+/* ==================== PRIVACY POLICY, TERMS MODAL & FOOTER (MATTE, ZERO GRADIENTS) ==================== */
+.app-legal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 12px 28px;
+  font-size: 13px;
+  color: #52525B;
+}
+
+.legal-footer-link {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  color: #3F3F46;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.legal-footer-link:hover {
+  color: #059669;
+}
+
+.legal-footer-dot {
+  color: #A1A1AA;
+}
+
+.modal-card-lg {
+  max-width: 640px;
+  width: 94vw;
+}
+
+.legal-modal-scroll {
+  max-height: 62vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.legal-section {
+  padding: 12px 0;
+  border-bottom: 1px solid #E4E4E7;
+}
+
+.legal-section:last-child {
+  border-bottom: none;
+}
+
+.legal-section h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #18181B;
+}
+
+.legal-section p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #3F3F46;
+}
+
+.legal-contact-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background-color: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #065F46;
+}
+
+.terms-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  background-color: #F4F4F5;
+  border: 1px solid #E4E4E7;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #18181B;
+  cursor: pointer;
+}
+
+.terms-check-row input[type="checkbox"] {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  accent-color: #059669;
+  flex-shrink: 0;
+}
+
+.inline-link-btn {
+  background: none;
+  border: none;
+  padding: 0 2px;
+  color: #059669;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.privacy-page-wrap {
+  max-width: 780px;
+  margin: 18px auto 36px;
+  padding: 0 14px;
+}
+
+.privacy-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E4E4E7;
+}
+
+/* ==================== v3.0 MAP-FIRST CUSTOMER PORTAL (MATTE, ZERO GRADIENTS) ==================== */
+.cust-header-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: #F4F4F5;
+  border: 1px solid #D4D4D8;
+  color: #18181B;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cust-header-chip:hover {
+  border-color: #059669;
+  color: #059669;
+}
+
+.cust-chip-sep {
+  color: #A1A1AA;
+}
+
+.cust-login-gate {
+  max-width: 440px;
+  margin: 24px auto;
+}
+
+.cust-login-card {
+  padding: 24px 20px;
+}
+
+.cust-login-brand {
+  text-align: center;
+}
+
+.cust-login-logo {
+  width: 56px;
+  height: 56px;
+  font-size: 22px;
+  border-radius: 16px;
+  margin: 0 auto 12px;
+}
+
+.cust-login-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #18181B;
+}
+
+.cust-login-sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #52525B;
+  line-height: 1.5;
+}
+
+.cust-gate-lang-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.map-first-card {
+  padding: 10px;
+}
+
+.ride-map-hero {
+  height: 55vh !important;
+  min-height: 310px;
+  max-height: 490px;
+}
+
+.bottom-sheet-card {
+  border-top: 3px solid #059669;
+  border-radius: 18px 18px 14px 14px;
+  margin-top: -6px;
+  position: relative;
+  z-index: 5;
+}
+
+.sheet-handle {
+  width: 42px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: #D4D4D8;
+  margin: 0 auto 12px;
+}
+
+.saved-places-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.saved-place-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background-color: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.saved-place-set-btn {
+  background: none;
+  border: 1px dashed #D4D4D8;
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #52525B;
+  cursor: pointer;
+}
+
+.where-to-box {
+  padding: 12px;
+  background-color: #F4F4F5;
+  border: 1px solid #D4D4D8;
+  border-radius: 12px;
+}
+
+.where-to-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #18181B;
+}
+
+.input-where-to {
+  background-color: #FFFFFF;
+  font-weight: 600;
+}
+
+.vehicle-name-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.best-value-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: #059669;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.min-pax-hint-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background-color: #F4F4F5;
+  border: 1px solid #D4D4D8;
+  color: #52525B;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.per-pax-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: #ECFDF5;
+  color: #065F46;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.book-for-box {
+  padding: 10px 12px;
+  background-color: #F4F4F5;
+  border: 1px solid #E4E4E7;
+  border-radius: 10px;
+}
+
+.radar-boost-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #D1FAE5;
+}
+
+.radar-boost-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #065F46;
+}
+
+/* ===================== v3.1 RIDE NOW VS SCHEDULE LATER (MATTE UI) ===================== */
+.schedule-selector-wrap {
+  margin-bottom: 12px;
+}
+
+.schedule-mode-toggle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.schedule-mode-toggle .seg-btn {
+  width: 100%;
+  justify-content: center;
+  font-weight: 700;
+  padding: 9px 10px;
+}
+
+.schedule-picker-box {
+  margin-top: 10px;
+  padding: 12px;
+  background: #F4F4F5;
+  border: 1px solid #E4E4E7;
+  border-radius: 12px;
+}
+
+.sched-day-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.sched-day-pill {
+  padding: 7px 8px;
+  border-radius: 9px;
+  border: 1px solid #D4D4D8;
+  background: #FFFFFF;
+  color: #18181B;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+.sched-day-pill.active {
+  background: #18181B;
+  color: #FFFFFF;
+  border-color: #18181B;
+}
+
+.sched-preview-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.sched-ride-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.sched-ride-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  margin-top: 8px;
+  border-radius: 10px;
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+  font-size: 0.86rem;
+  font-weight: 700;
+}

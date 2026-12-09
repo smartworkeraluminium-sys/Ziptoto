@@ -16,20 +16,25 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=25" />
+  <link rel="stylesheet" href="style.css?v=31" />
 </head>
 <body data-app-role="passenger">
-  <!-- Top Sticky Header (Customer App Only — Zero Driver/Admin Tabs) -->
+  <!-- Top Sticky Header -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">ZT</div>
         <div class="brand-text">
-          <div class="brand-title">ZipToto <span class="version-pill">v2.5</span></div>
+          <div class="brand-title">ZipToto <span class="version-pill">v3.0</span></div>
           <div class="brand-sub" data-i18n="brandSubtitle">Local Door-to-Door Rides</div>
         </div>
       </div>
       <div class="header-right">
+        <button type="button" id="customerHeaderChip" class="cust-header-chip hidden" title="Switch or Edit Account">
+          <span id="customerHeaderName">👤 —</span>
+          <span class="cust-chip-sep">•</span>
+          <span data-i18n="switchLogoutShort">Switch</span>
+        </button>
         <span id="syncStatusBadge" class="sync-badge offline" title="Storage Mode">Local Demo</span>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
@@ -57,8 +62,41 @@
         <button type="button" id="pwaInstallDismissBtn" class="btn btn-ghost btn-xs" aria-label="Dismiss">✕</button>
       </div>
     </div>
+
+    <!-- ==================== 1-TIME CUSTOMER WELCOME & QUICK LOGIN GATE ==================== -->
+    <section id="customerLoginGate" class="cust-login-gate hidden">
+      <div class="card cust-login-card">
+        <div class="cust-login-brand">
+          <div class="brand-mark cust-login-logo" aria-hidden="true">ZT</div>
+          <h1 class="cust-login-title" data-i18n="custWelcomeTitle">Welcome to ZipToto</h1>
+          <p class="cust-login-sub" data-i18n="custWelcomeSub">Book local Toto, Bike, Auto &amp; Car rides in seconds. 1-time quick setup.</p>
+        </div>
+
+        <div class="cust-gate-lang-row">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+            <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+          </div>
+        </div>
+
+        <form id="customerGateForm" class="mt-12">
+          <div class="field-group">
+            <label for="custGateNameInput" class="field-label" data-i18n="passengerNameLabel">Your Name</label>
+            <input type="text" id="custGateNameInput" class="input" required data-i18n-placeholder="passengerNamePlaceholder" placeholder="Enter your name" />
+          </div>
+          <div class="field-group">
+            <label for="custGatePhoneInput" class="field-label" data-i18n="passengerPhoneLabel">Mobile Number</label>
+            <input type="tel" id="custGatePhoneInput" class="input" maxlength="10" inputmode="numeric" required data-i18n-placeholder="phonePlaceholder" placeholder="10-digit number" />
+          </div>
+          <button type="submit" id="custGateSubmitBtn" class="btn btn-emerald btn-block btn-lg" data-i18n="continueBtn">Continue</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== LOGGED-IN CUSTOMER WORKSPACE ==================== -->
     <section id="viewPassenger" class="role-view active">
-      <!-- Active Ride Card -->
+      <!-- STEP 3: Active Ride Card (Focused Mode when Ride is Pending / Accepted / In Progress) -->
       <div id="passengerActiveRideCard" class="card active-ride-card hidden">
         <div class="card-header-row">
           <div>
@@ -72,6 +110,8 @@
         </div>
 
         <div id="pRideCapacityPill" class="capacity-summary-pill">👥 1 Passenger • Toto Reserve (5 Seats)</div>
+
+        <div id="pScheduledRideBanner" class="sched-ride-banner hidden">📅 Scheduled: —</div>
 
         <div class="ride-route-summary">
           <div class="route-point">
@@ -111,7 +151,7 @@
           </div>
         </div>
 
-        <!-- Live Searching Radar UI (Pending State Only — Calm Matte, Zero Gradients) -->
+        <!-- Live Searching Radar UI + Quick Fare Boost (+₹10 / +₹20) -->
         <div id="pWaitingDriverNotice" class="searching-radar-card">
           <div class="radar-head">
             <div class="radar-left">
@@ -126,9 +166,16 @@
             </div>
             <span id="pRadarTimerBadge" class="radar-timer-pill">00:00</span>
           </div>
+          <div class="radar-boost-row mt-10">
+            <span class="radar-boost-label" data-i18n="boostFareLabel">Need faster pickup? Boost fare:</span>
+            <div class="inline-actions">
+              <button type="button" id="boostRide10Btn" class="btn btn-outline btn-xs" data-boost="10">+₹10</button>
+              <button type="button" id="boostRide20Btn" class="btn btn-emerald btn-xs" data-boost="20">+₹20</button>
+            </div>
+          </div>
         </div>
 
-        <!-- Driver Cancelled Reason Banner -->
+        <!-- Rider Cancelled Reason Banner -->
         <div id="pCancelReasonBanner" class="cancel-reason-banner hidden"></div>
 
         <!-- 1-Tap Quick Messages (Passenger -> Rider) -->
@@ -163,9 +210,9 @@
         </div>
       </div>
 
-      <!-- Map & Location Booking Flow (100% Free Leaflet + Esri Satellite — Zero Google API Cost) -->
+      <!-- STEP 1: Map-First Hero View (Always Visible for Live Map & Tracking) -->
       <div id="passengerBookingFlow">
-        <div class="card map-card">
+        <div class="card map-card map-first-card">
           <div class="map-toolbar">
             <div class="map-mode-group" role="group">
               <button type="button" id="mapModePickupBtn" class="chip-btn active" data-i18n="tapSetPickup">Tap: Pickup</button>
@@ -178,7 +225,7 @@
             </div>
           </div>
 
-          <div id="rideMap" class="ride-map" aria-label="Interactive Ride Map"></div>
+          <div id="rideMap" class="ride-map ride-map-hero" aria-label="Interactive Ride Map"></div>
 
           <div class="map-metrics-bar">
             <div class="metric-item">
@@ -198,11 +245,11 @@
           </div>
         </div>
 
-        <!-- Address, 3-Layer Hyper-Local Village Search & Landmark Inputs -->
-        <div class="card">
-          <h2 class="card-title" data-i18n="whereToTitle">Pickup &amp; Drop Location</h2>
+        <!-- Clean Matte Bottom Sheet Card (Step 1: Pickup + Saved Places + Prominent Where To?) -->
+        <div id="bookingBottomSheet" class="card bottom-sheet-card">
+          <div class="sheet-handle" aria-hidden="true"></div>
 
-          <div class="field-group autocomplete-wrap">
+          <div class="field-group autocomplete-wrap mb-10">
             <label for="pickupInput" class="field-label">
               <span class="dot emerald inline-dot"></span>
               <span data-i18n="pickupLabel">Pickup Location</span>
@@ -214,36 +261,39 @@
             <div id="pickupSuggestions" class="suggestions-list hidden"></div>
           </div>
 
-          <div class="field-group">
-            <label for="landmarkInput" class="field-label" data-i18n="landmarkLabel">Nearby Landmark / Para / House Details</label>
-            <input type="text" id="landmarkInput" class="input" data-i18n-placeholder="landmarkPlaceholder" placeholder="e.g. Near Kali Mandir, Chatterjee Para, Green Gate" />
+          <!-- Saved Places Quick Chips (Home / Shop) -->
+          <div class="saved-places-row">
+            <button type="button" id="savedPlaceHomeBtn" class="saved-place-chip" data-saved-slot="home">🏠 <span data-i18n="savedHomeLabel">Home</span></button>
+            <button type="button" id="savedPlaceShopBtn" class="saved-place-chip" data-saved-slot="shop">🏪 <span data-i18n="savedShopLabel">Shop</span></button>
+            <button type="button" id="saveCurrentHomeBtn" class="saved-place-set-btn" data-i18n="setHomeShort">+ Set Home</button>
+            <button type="button" id="saveCurrentShopBtn" class="saved-place-set-btn" data-i18n="setShopShort">+ Set Shop</button>
           </div>
 
-          <div class="field-group autocomplete-wrap">
-            <label for="dropInput" class="field-label">
+          <!-- Prominent "Where to?" Drop Location Input -->
+          <div class="field-group autocomplete-wrap where-to-box mt-10 mb-0">
+            <label for="dropInput" class="field-label where-to-label">
               <span class="dot charcoal inline-dot"></span>
-              <span data-i18n="dropLabel">Drop Location</span>
+              <span data-i18n="whereToPromptLabel">Where to? (Enter Drop Location)</span>
             </label>
             <div class="input-with-btn">
-              <input type="text" id="dropInput" class="input" data-i18n-placeholder="dropPlaceholder" placeholder="Search bazaar, hospital, station or tap map..." autocomplete="off" />
-              <button type="button" id="searchDropBtn" class="btn btn-outline btn-xs" data-i18n="searchBtn">Search</button>
+              <input type="text" id="dropInput" class="input input-where-to" data-i18n-placeholder="whereToPlaceholder" placeholder="Where to? Search bazaar, station, hospital..." autocomplete="off" />
+              <button type="button" id="searchDropBtn" class="btn btn-charcoal btn-sm" data-i18n="searchBtn">Search</button>
             </div>
             <div id="dropSuggestions" class="suggestions-list hidden"></div>
           </div>
 
           <!-- Quick-Tap Local Villages, Shops & Stands Chips -->
-          <div id="quickLocalStopsWrap" class="quick-stops-wrap">
+          <div id="quickLocalStopsWrap" class="quick-stops-wrap mt-10">
             <div class="quick-stops-label" data-i18n="quickLocalStopsTitle">Popular Local Villages &amp; Stands (Tap for Drop)</div>
             <div id="quickLocalStopsChips" class="quick-stops-chips"></div>
           </div>
 
-          <!-- One-Time Saved Customer Profile Badge -->
+          <!-- Hidden compatibility profile bar/form (kept intact for profile edits) -->
           <div id="passengerSavedProfileBar" class="saved-profile-bar hidden mt-10">
             <span id="passengerSavedProfileText" class="saved-profile-text">👤 —</span>
             <button type="button" id="editPassengerProfileBtn" class="btn btn-outline btn-xs" data-i18n="editBtn">Edit</button>
           </div>
-
-          <div id="passengerProfileFormBox" class="mt-10">
+          <div id="passengerProfileFormBox" class="hidden mt-10">
             <div class="row-2col">
               <div class="field-group">
                 <label for="passengerNameInput" class="field-label" data-i18n="passengerNameLabel">Your Name</label>
@@ -258,162 +308,242 @@
           </div>
         </div>
 
-        <!-- Smart Passenger Count (1-6) & Vehicle Capacity Selection -->
-        <div class="card">
-          <!-- How Many Passengers? (1-6) Pill Selector -->
-          <div class="pax-selector-box">
-            <div class="pax-selector-head">
-              <span class="pax-title" data-i18n="howManyPaxLabel">How many passengers?</span>
-              <span id="paxCountSelectedPill" class="muted-pill">👥 1 Passenger</span>
+        <!-- ==================== STEP 2: REVEALED AUTOMATICALLY ONCE DROP IS SELECTED ==================== -->
+        <div id="bookingStep2Panel" class="step2-panel hidden">
+          <!-- Passenger Count (1-6) & Smart Recommended Vehicle List -->
+          <div class="card">
+            <div class="pax-selector-box">
+              <div class="pax-selector-head">
+                <span class="pax-title" data-i18n="howManyPaxLabel">How many passengers?</span>
+                <span id="paxCountSelectedPill" class="muted-pill">👥 1 Passenger</span>
+              </div>
+              <div id="paxPillRow" class="pax-pill-row" role="group" aria-label="Passenger Count">
+                <button type="button" class="pax-pill active" data-pax="1">1</button>
+                <button type="button" class="pax-pill" data-pax="2">2</button>
+                <button type="button" class="pax-pill" data-pax="3">3</button>
+                <button type="button" class="pax-pill" data-pax="4">4</button>
+                <button type="button" class="pax-pill" data-pax="5">5</button>
+                <button type="button" class="pax-pill" data-pax="6">6</button>
+              </div>
             </div>
-            <div id="paxPillRow" class="pax-pill-row" role="group" aria-label="Passenger Count">
-              <button type="button" class="pax-pill active" data-pax="1">1</button>
-              <button type="button" class="pax-pill" data-pax="2">2</button>
-              <button type="button" class="pax-pill" data-pax="3">3</button>
-              <button type="button" class="pax-pill" data-pax="4">4</button>
-              <button type="button" class="pax-pill" data-pax="5">5</button>
-              <button type="button" class="pax-pill" data-pax="6">6</button>
+
+            <div class="card-header-row mt-12">
+              <h2 class="card-title mb-0" data-i18n="chooseVehicleTitle">Choose Vehicle</h2>
+              <span id="onlineDriversCountBadge" class="nearby-drivers-pill">0 Riders within 8 km</span>
+            </div>
+
+            <div id="vehicleGrid" class="vehicle-grid">
+              <button type="button" class="vehicle-card" data-vehicle="bike">
+                <div class="vehicle-top">
+                  <span class="vehicle-name-wrap">
+                    <span class="vehicle-name" data-i18n="vBike">Bike</span>
+                    <span id="bestBadgeBike" class="best-value-badge hidden" data-i18n="bestValueBadge">Best Value</span>
+                  </span>
+                  <span class="vehicle-price" id="priceBike">₹15</span>
+                </div>
+                <div class="vehicle-seat-row">
+                  <span class="seat-cap-badge" id="badgeBike" data-i18n="capBike">1 Seat (Solo — 1 Person)</span>
+                  <span class="per-pax-pill" id="perPaxBike">₹15 / person</span>
+                  <span class="max-seat-note hidden" id="noteBike"></span>
+                </div>
+              </button>
+
+              <button type="button" class="vehicle-card" data-vehicle="toto_shared">
+                <div class="vehicle-top">
+                  <span class="vehicle-name-wrap">
+                    <span class="vehicle-name" data-i18n="vTotoShared">Toto Shared</span>
+                    <span id="bestBadgeTotoShared" class="best-value-badge hidden" data-i18n="bestValueBadge">Best Value</span>
+                  </span>
+                  <span class="vehicle-price" id="priceTotoShared">₹15</span>
+                </div>
+                <div class="vehicle-seat-row">
+                  <span class="seat-cap-badge" id="badgeTotoShared" data-i18n="capTotoShared">Per Seat (Book 1-4 Seats)</span>
+                  <span class="per-pax-pill" id="perPaxTotoShared">₹15 / person</span>
+                  <span class="max-seat-note hidden" id="noteTotoShared"></span>
+                </div>
+              </button>
+
+              <button type="button" class="vehicle-card active" data-vehicle="toto_reserve">
+                <div class="vehicle-top">
+                  <span class="vehicle-name-wrap">
+                    <span class="vehicle-name" data-i18n="vTotoReserve">Toto Reserve</span>
+                    <span class="min-pax-hint-badge" data-i18n="min2PaxHint">Min 2 pax</span>
+                    <span id="bestBadgeTotoReserve" class="best-value-badge hidden" data-i18n="bestValueBadge">Best Value</span>
+                  </span>
+                  <span class="vehicle-price" id="priceTotoReserve">₹30</span>
+                </div>
+                <div class="vehicle-seat-row">
+                  <span class="seat-cap-badge" id="badgeTotoReserve" data-i18n="capTotoReserve">5-Seater Full Toto (1-5 Persons)</span>
+                  <span class="per-pax-pill" id="perPaxTotoReserve">₹30 / person</span>
+                  <span class="max-seat-note hidden" id="noteTotoReserve"></span>
+                </div>
+              </button>
+
+              <button type="button" class="vehicle-card" data-vehicle="auto">
+                <div class="vehicle-top">
+                  <span class="vehicle-name-wrap">
+                    <span class="vehicle-name" data-i18n="vAuto">Auto</span>
+                    <span id="bestBadgeAuto" class="best-value-badge hidden" data-i18n="bestValueBadge">Best Value</span>
+                  </span>
+                  <span class="vehicle-price" id="priceAuto">₹40</span>
+                </div>
+                <div class="vehicle-seat-row">
+                  <span class="seat-cap-badge" id="badgeAuto" data-i18n="capAuto">4-Seater Auto (1-4 Persons)</span>
+                  <span class="per-pax-pill" id="perPaxAuto">₹40 / person</span>
+                  <span class="max-seat-note hidden" id="noteAuto"></span>
+                </div>
+              </button>
+
+              <button type="button" class="vehicle-card" data-vehicle="car">
+                <div class="vehicle-top">
+                  <span class="vehicle-name-wrap">
+                    <span class="vehicle-name" id="nameCarCard" data-i18n="vCar">Car</span>
+                    <span id="bestBadgeCar" class="best-value-badge hidden" data-i18n="bestValueBadge">Best Value</span>
+                  </span>
+                  <span class="vehicle-price" id="priceCar">₹80</span>
+                </div>
+                <div class="vehicle-seat-row">
+                  <span class="seat-cap-badge" id="badgeCar" data-i18n="capCar4">4-Seater Car (1-4 Persons)</span>
+                  <span class="per-pax-pill" id="perPaxCar">₹80 / person</span>
+                  <span class="max-seat-note hidden" id="noteCar"></span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Shared Seat Quantity Stepper -->
+            <div id="seatQtyRow" class="seat-qty-row hidden">
+              <span class="field-label mb-0" data-i18n="seatQtyLabel">Number of Seats (1-4)</span>
+              <div class="stepper">
+                <button type="button" id="seatMinusBtn" class="stepper-btn" aria-label="Decrease seats">−</button>
+                <span id="seatQtyValue" class="stepper-val">1</span>
+                <button type="button" id="seatPlusBtn" class="stepper-btn" aria-label="Increase seats">+</button>
+              </div>
+            </div>
+
+            <!-- Booking For: Myself / Someone Else Toggle + Optional Landmark -->
+            <div class="book-for-box mt-12">
+              <div class="payment-mode-row mb-0">
+                <span class="field-label mb-0" data-i18n="bookingForLabel">Booking For</span>
+                <div class="segmented">
+                  <button type="button" id="bookForMyselfBtn" class="seg-btn active" data-book-for="myself" data-i18n="forMyselfBtn">For Myself</button>
+                  <button type="button" id="bookForOtherBtn" class="seg-btn" data-book-for="other" data-i18n="forSomeoneElseBtn">Someone Else</button>
+                </div>
+              </div>
+              <div id="bookForOtherFields" class="row-2col mt-10 hidden">
+                <div class="field-group mb-0">
+                  <label for="otherRiderNameInput" class="field-label" data-i18n="otherRiderNameLabel">Passenger Name</label>
+                  <input type="text" id="otherRiderNameInput" class="input" data-i18n-placeholder="otherRiderNamePlaceholder" placeholder="Friend / Family name" />
+                </div>
+                <div class="field-group mb-0">
+                  <label for="otherRiderPhoneInput" class="field-label" data-i18n="otherRiderPhoneLabel">Passenger Mobile</label>
+                  <input type="tel" id="otherRiderPhoneInput" class="input" maxlength="10" inputmode="numeric" data-i18n-placeholder="phonePlaceholder" placeholder="10-digit number" />
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group mt-10 mb-0">
+              <label for="landmarkInput" class="field-label" data-i18n="landmarkLabel">Nearby Landmark / Para / House Details</label>
+              <input type="text" id="landmarkInput" class="input" data-i18n-placeholder="landmarkPlaceholder" placeholder="e.g. Near Kali Mandir, Chatterjee Para, Green Gate" />
+            </div>
+
+            <div class="pickup-distance-box mt-10">
+              <div class="pickup-distance-head">
+                <span class="field-label mb-0" data-i18n="emptyPickupLabel">Nearest Rider Pickup Distance</span>
+                <strong id="emptyPickupKmLabel">0.8 km</strong>
+              </div>
+              <div class="pickup-distance-sub mb-0" id="emptyPickupHint" data-i18n="emptyPickupAutoHint">
+                Calculated automatically from nearest online rider (Free up to 1 km)
+              </div>
             </div>
           </div>
 
-          <div class="card-header-row mt-12">
-            <h2 class="card-title mb-0" data-i18n="chooseVehicleTitle">Choose Vehicle</h2>
-            <span id="onlineDriversCountBadge" class="nearby-drivers-pill">0 Riders within 3 km</span>
-          </div>
-
-          <div id="vehicleGrid" class="vehicle-grid">
-            <button type="button" class="vehicle-card active" data-vehicle="toto_reserve">
-              <div class="vehicle-top">
-                <span class="vehicle-name" data-i18n="vTotoReserve">Toto Reserve</span>
-                <span class="vehicle-price" id="priceTotoReserve">₹30</span>
-              </div>
-              <div class="vehicle-seat-row">
-                <span class="seat-cap-badge" id="badgeTotoReserve" data-i18n="capTotoReserve">5-Seater Full Toto (1-5 Persons)</span>
-                <span class="max-seat-note hidden" id="noteTotoReserve"></span>
-              </div>
-            </button>
-
-            <button type="button" class="vehicle-card" data-vehicle="toto_shared">
-              <div class="vehicle-top">
-                <span class="vehicle-name" data-i18n="vTotoShared">Toto Shared</span>
-                <span class="vehicle-price" id="priceTotoShared">₹15</span>
-              </div>
-              <div class="vehicle-seat-row">
-                <span class="seat-cap-badge" id="badgeTotoShared" data-i18n="capTotoShared">Per Seat (Book 1-4 Seats)</span>
-                <span class="max-seat-note hidden" id="noteTotoShared"></span>
-              </div>
-            </button>
-
-            <button type="button" class="vehicle-card" data-vehicle="bike">
-              <div class="vehicle-top">
-                <span class="vehicle-name" data-i18n="vBike">Bike</span>
-                <span class="vehicle-price" id="priceBike">₹15</span>
-              </div>
-              <div class="vehicle-seat-row">
-                <span class="seat-cap-badge" id="badgeBike" data-i18n="capBike">1 Seat (Solo — 1 Person)</span>
-                <span class="max-seat-note hidden" id="noteBike"></span>
-              </div>
-            </button>
-
-            <button type="button" class="vehicle-card" data-vehicle="auto">
-              <div class="vehicle-top">
-                <span class="vehicle-name" data-i18n="vAuto">Auto</span>
-                <span class="vehicle-price" id="priceAuto">₹40</span>
-              </div>
-              <div class="vehicle-seat-row">
-                <span class="seat-cap-badge" id="badgeAuto" data-i18n="capAuto">4-Seater Auto (1-4 Persons)</span>
-                <span class="max-seat-note hidden" id="noteAuto"></span>
-              </div>
-            </button>
-
-            <button type="button" class="vehicle-card" data-vehicle="car">
-              <div class="vehicle-top">
-                <span class="vehicle-name" id="nameCarCard" data-i18n="vCar">Car</span>
-                <span class="vehicle-price" id="priceCar">₹80</span>
-              </div>
-              <div class="vehicle-seat-row">
-                <span class="seat-cap-badge" id="badgeCar" data-i18n="capCar4">4-Seater Car (1-4 Persons)</span>
-                <span class="max-seat-note hidden" id="noteCar"></span>
-              </div>
-            </button>
-          </div>
-
-          <!-- Shared Seat Quantity Stepper (Synced with Passenger Count 1-4) -->
-          <div id="seatQtyRow" class="seat-qty-row hidden">
-            <span class="field-label mb-0" data-i18n="seatQtyLabel">Number of Seats (1-4)</span>
-            <div class="stepper">
-              <button type="button" id="seatMinusBtn" class="stepper-btn" aria-label="Decrease seats">−</button>
-              <span id="seatQtyValue" class="stepper-val">1</span>
-              <button type="button" id="seatPlusBtn" class="stepper-btn" aria-label="Increase seats">+</button>
+          <!-- Transparent Fare Breakdown, Payment & Bold Confirm & Book -->
+          <div class="card fare-card">
+            <div class="card-header-row">
+              <h2 class="card-title mb-0" data-i18n="fareBreakdownTitle">Transparent Fare Breakdown</h2>
+              <span id="nightChargeBadge" class="night-badge hidden" data-i18n="nightActiveBadge">Night Charge Active</span>
             </div>
-          </div>
 
-          <!-- Automatic Empty Pickup Distance Info (No Manual Demo Slider on Customer Screen) -->
-          <div class="pickup-distance-box">
-            <div class="pickup-distance-head">
-              <span class="field-label mb-0" data-i18n="emptyPickupLabel">Nearest Rider Pickup Distance</span>
-              <strong id="emptyPickupKmLabel">0.8 km</strong>
+            <div id="fbCapacitySummary" class="capacity-summary-pill mt-10">👥 1 Passenger • Toto Reserve (5 Seats)</div>
+
+            <div class="fare-rows">
+              <div class="fare-row">
+                <span data-i18n="rideFareLabel">Ride Fare</span>
+                <span id="fbRideFare">₹30</span>
+              </div>
+              <div class="fare-row">
+                <span id="fbPickupLabel" data-i18n="homePickupChargeLabel">Home Pickup Charge</span>
+                <span id="fbPickupCharge">₹0</span>
+              </div>
+              <div class="fare-row hidden" id="fbNightRow">
+                <span data-i18n="nightChargeLabel">Night Charge (9 PM - 5 AM)</span>
+                <span id="fbNightCharge">₹0</span>
+              </div>
+              <div class="fare-row total">
+                <span data-i18n="totalFareLabel">Total Fare</span>
+                <span id="fbTotalFare">₹30</span>
+              </div>
             </div>
-            <div class="pickup-distance-sub mb-0" id="emptyPickupHint" data-i18n="emptyPickupAutoHint">
-              Calculated automatically from nearest online rider (Free up to 1 km)
+
+            <div class="fare-equation" id="fbEquationText">
+              Ride Fare: ₹30 + Home Pickup Charge: ₹0 = Total: ₹30
             </div>
+
+            <div class="payment-mode-row">
+              <span class="field-label mb-0" data-i18n="paymentMethodLabel">Pay Rider Directly</span>
+              <div class="segmented">
+                <button type="button" id="payCashBtn" class="seg-btn active" data-pay="cash" data-i18n="payCash">Cash</button>
+                <button type="button" id="payUpiBtn" class="seg-btn" data-pay="upi" data-i18n="payUpi">UPI</button>
+              </div>
+            </div>
+
+                        <!-- Ride Now vs Schedule Later Selector -->
+            <div id="scheduleSelectorWrap" class="schedule-selector-wrap">
+              <div class="segmented schedule-mode-toggle">
+                <button type="button" id="schedModeNowBtn" class="seg-btn active" data-sched-mode="now" data-i18n="rideNowBtn">⚡ Ride Now</button>
+                <button type="button" id="schedModeLaterBtn" class="seg-btn" data-sched-mode="later" data-i18n="scheduleLaterBtn">📅 Schedule Later</button>
+              </div>
+
+              <div id="schedulePickerBox" class="schedule-picker-box hidden">
+                <div class="sched-day-pills">
+                  <button type="button" id="schedDayTodayBtn" class="sched-day-pill active" data-sched-day="today" data-i18n="schedToday">Today</button>
+                  <button type="button" id="schedDayTomorrowBtn" class="sched-day-pill" data-sched-day="tomorrow" data-i18n="schedTomorrow">Tomorrow</button>
+                  <button type="button" id="schedDayCustomBtn" class="sched-day-pill" data-sched-day="custom" data-i18n="schedPickDate">Pick Date</button>
+                </div>
+                <div class="row-2col mt-8">
+                  <div class="field-group mb-0">
+                    <label for="schedDateInput" class="field-label" data-i18n="schedDateLabel">Date (up to 7 days)</label>
+                    <input type="date" id="schedDateInput" class="input" />
+                  </div>
+                  <div class="field-group mb-0">
+                    <label for="schedTimeInput" class="field-label" data-i18n="schedTimeLabel">Pickup Time</label>
+                    <input type="time" id="schedTimeInput" class="input" />
+                  </div>
+                </div>
+                <div id="schedPreviewBadge" class="sched-preview-badge mt-8">📅 Scheduled: —</div>
+              </div>
+            </div>
+
+            <button type="button" id="bookRideBtn" class="btn btn-emerald btn-block btn-lg" data-i18n="confirmAndBookBtn">
+              Confirm &amp; Book
+            </button>
           </div>
         </div>
 
-        <!-- Transparent Fare Breakdown & Confirm -->
-        <div class="card fare-card">
-          <div class="card-header-row">
-            <h2 class="card-title mb-0" data-i18n="fareBreakdownTitle">Transparent Fare Breakdown</h2>
-            <span id="nightChargeBadge" class="night-badge hidden" data-i18n="nightActiveBadge">Night Charge Active</span>
-          </div>
-
-          <div id="fbCapacitySummary" class="capacity-summary-pill mt-10">👥 1 Passenger • Toto Reserve (5 Seats)</div>
-
-          <div class="fare-rows">
-            <div class="fare-row">
-              <span data-i18n="rideFareLabel">Ride Fare</span>
-              <span id="fbRideFare">₹30</span>
-            </div>
-            <div class="fare-row">
-              <span id="fbPickupLabel" data-i18n="homePickupChargeLabel">Home Pickup Charge</span>
-              <span id="fbPickupCharge">₹0</span>
-            </div>
-            <div class="fare-row hidden" id="fbNightRow">
-              <span data-i18n="nightChargeLabel">Night Charge (9 PM - 5 AM)</span>
-              <span id="fbNightCharge">₹0</span>
-            </div>
-            <div class="fare-row total">
-              <span data-i18n="totalFareLabel">Total Fare</span>
-              <span id="fbTotalFare">₹30</span>
-            </div>
-          </div>
-
-          <div class="fare-equation" id="fbEquationText">
-            Ride Fare: ₹30 + Home Pickup Charge: ₹0 = Total: ₹30
-          </div>
-
-          <div class="payment-mode-row">
-            <span class="field-label mb-0" data-i18n="paymentMethodLabel">Pay Rider Directly</span>
-            <div class="segmented">
-              <button type="button" id="payCashBtn" class="seg-btn active" data-pay="cash" data-i18n="payCash">Cash</button>
-              <button type="button" id="payUpiBtn" class="seg-btn" data-pay="upi" data-i18n="payUpi">UPI</button>
-            </div>
-          </div>
-
-          <button type="button" id="bookRideBtn" class="btn btn-emerald btn-block btn-lg" data-i18n="confirmBookingBtn">
-            Book Ride Now
-          </button>
-        </div>
-
-        <!-- Recent Passenger Rides -->
-        <div class="card">
+        <!-- Recent Passenger Rides (Hidden during Active Ride focus) -->
+        <div id="passengerHistoryCard" class="card">
           <h2 class="card-title" data-i18n="recentRidesTitle">Recent Rides</h2>
           <div id="passengerHistoryList" class="stack-list"></div>
         </div>
       </div>
     </section>
-  </main>
 
+    <footer class="app-legal-footer">
+      <button type="button" id="openPrivacyModalBtn" class="legal-footer-link" data-i18n="privacyTermsFooterBtn">Privacy Policy &amp; Terms</button>
+      <span class="legal-footer-dot">•</span>
+      <a href="privacy.html" target="_blank" rel="noopener" class="legal-footer-link" data-i18n="openFullPolicyLink">Full Page</a>
+    </footer>
+  </main>
 
   <!-- Community Map Contribution: Add Missing Place / Shop Modal -->
   <div id="addPlaceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="addPlaceModalTitle">
@@ -426,10 +556,15 @@
         <span id="addPlaceCoordsText" class="muted-pill">📍 0.00000, 0.00000</span>
         <button type="button" id="addPlaceUseGpsBtn" class="btn btn-outline btn-xs" data-i18n="detectGps">Use GPS</button>
       </div>
-      <form id="addPlaceForm" class="mt-12">
+      <div id="addPlaceGpsStatus" class="helper-text mt-6" data-i18n="detectingLiveGps">Detecting live GPS...</div>
+      <form id="addPlaceForm" class="mt-10">
         <div class="field-group">
           <label for="addPlaceNameInput" class="field-label" data-i18n="placeNameLabel">Place / Shop / Para Name</label>
           <input type="text" id="addPlaceNameInput" class="input" required data-i18n-placeholder="placeNamePlaceholder" placeholder="e.g. Ghosh Medical, Purba Para, New Market" />
+        </div>
+        <div class="field-group">
+          <label for="addPlaceAreaInput" class="field-label" data-i18n="placeAreaLabel">Area &amp; District (Auto-detected)</label>
+          <input type="text" id="addPlaceAreaInput" class="input" data-i18n-placeholder="placeAreaPlaceholder" placeholder="e.g. Baruipur, South 24 Parganas, West Bengal" />
         </div>
         <div class="field-group">
           <label for="addPlaceCategorySelect" class="field-label" data-i18n="placeCategoryLabel">Category</label>
@@ -446,15 +581,30 @@
     </div>
   </div>
 
+  <!-- Privacy Policy & Terms of Service Modal (3-Language, Scrollable Matte) -->
+  <div id="privacyTermsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="modal-card modal-card-lg">
+      <div class="card-header-row">
+        <h3 id="privacyModalTitle" class="card-title mb-0" data-i18n="privacyModalTitle">ZipToto Privacy Policy &amp; Terms</h3>
+        <button type="button" id="closePrivacyModalBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+      </div>
+      <div id="privacyModalBody" class="legal-modal-scroll mt-10"></div>
+      <div class="inline-actions mt-12">
+        <a href="privacy.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-i18n="openFullPolicyBtn">Open Full Privacy Page</a>
+        <button type="button" id="closePrivacyModalBottomBtn" class="btn btn-charcoal btn-sm" data-i18n="closeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=25"></script>
+  <script src="app.js?v=31"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=25").catch(function () {});
+        navigator.serviceWorker.register("./sw.js?v=31").catch(function () {});
       });
     }
   </script>
