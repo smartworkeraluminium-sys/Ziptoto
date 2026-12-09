@@ -330,6 +330,15 @@
       installNowBtn: "Install Now",
       installManualGuide: "Tap Browser Menu (⋮) → Add to Home Screen / Install App",
       toastAppInstalled: "ZipToto App installed on your home screen!",
+      radarSearchingTitle: "Searching for nearby drivers...",
+      radarStage1: "Searching nearest drivers (within 2 km)...",
+      radarStage2: "Expanding search to 5 km...",
+      radarStage3: "Checking drivers up to {km} km away...",
+      toastRideAlreadyTaken: "Ride already taken by another driver.",
+      toastGpsEnablePrompt: "Please turn on GPS/Location and tap 'Update My GPS' to receive nearby rides.",
+      syncCloudError: "Cloud Error (Check Rules)",
+      toastCloudPermError: "Firebase permission denied. Check Firestore Security Rules.",
+      toastCloudNetError: "Firebase sync error. Check internet or Firestore rules.",
       syncLocal: "Local Demo",
       syncCloud: "Firebase Live"
     },
@@ -647,6 +656,15 @@
       installNowBtn: "ইনস্টল করুন",
       installManualGuide: "ব্রাউজার মেনু (⋮) → Add to Home Screen / Install App ট্যাপ করুন",
       toastAppInstalled: "ZipToto অ্যাপ হোম স্ক্রিনে ইনস্টল হয়েছে!",
+      radarSearchingTitle: "কাছাকাছি ড্রাইভার খোঁজা হচ্ছে...",
+      radarStage1: "সবচেয়ে কাছের ড্রাইভার খোঁজা হচ্ছে (2 km-এর মধ্যে)...",
+      radarStage2: "সার্চ 5 km পর্যন্ত বাড়ানো হচ্ছে...",
+      radarStage3: "{km} km দূর পর্যন্ত ড্রাইভার খোঁজা হচ্ছে...",
+      toastRideAlreadyTaken: "রাইডটি ইতিমধ্যে অন্য ড্রাইভার নিয়ে নিয়েছেন।",
+      toastGpsEnablePrompt: "অনুগ্রহ করে ফোনের GPS চালু করুন এবং কাছের রাইড পেতে 'আমার GPS আপডেট' ট্যাপ করুন।",
+      syncCloudError: "ক্লাউড এরর (Rules দেখুন)",
+      toastCloudPermError: "Firebase পারমিশন এরর। Firestore Security Rules যাচাই করুন।",
+      toastCloudNetError: "Firebase সিঙ্ক এরর। ইন্টারনেট বা Firestore Rules দেখুন।",
       syncLocal: "লোকাল ডেমো",
       syncCloud: "Firebase লাইভ"
     },
@@ -964,6 +982,15 @@
       installNowBtn: "इंस्टॉल करें",
       installManualGuide: "ब्राउज़र मेन्यू (⋮) → Add to Home Screen / Install App टैप करें",
       toastAppInstalled: "ZipToto ऐप होम स्क्रीन पर इंस्टॉल हो गया!",
+      radarSearchingTitle: "नज़दीकी ड्राइवर खोजे जा रहे हैं...",
+      radarStage1: "सबसे नज़दीकी ड्राइवर खोजे जा रहे हैं (2 km के भीतर)...",
+      radarStage2: "खोज 5 km तक बढ़ाई जा रही है...",
+      radarStage3: "{km} km दूर तक ड्राइवर देखे जा रहे हैं...",
+      toastRideAlreadyTaken: "यह राइड किसी अन्य ड्राइवर ने पहले ही ले ली है।",
+      toastGpsEnablePrompt: "कृपया फ़ोन का GPS चालू करें और नज़दीकी राइड पाने हेतु 'मेरा GPS अपडेट करें' टैप करें।",
+      syncCloudError: "क्लाउड एरर (Rules जांचें)",
+      toastCloudPermError: "Firebase अनुमति अस्वीकृत। Firestore Security Rules जांचें।",
+      toastCloudNetError: "Firebase सिंक एरर। इंटरनेट या Firestore Rules जांचें।",
       syncLocal: "लोकल डेमो",
       syncCloud: "Firebase लाइव"
     }
@@ -1016,7 +1043,7 @@
       pickupPerKm: 5,
       nightChargeEnabled: true,
       nightChargeAmount: 10,
-      dispatchRadiusKm: 3,
+      dispatchRadiusKm: 8,
       dispatchAutoExpand: true,
       googleMapsApiKey: "",
       billingMode: "pass",
@@ -1202,6 +1229,8 @@
       watchId: null,
       startedAt: 0,
       lastSyncAt: 0,
+      lastSyncedLat: null,
+      lastSyncedLng: null,
       timerInterval: null,
       wakeLock: null
     },
@@ -1213,10 +1242,15 @@
       ringingRideId: null,
       seenRideIds: {}
     },
+    radarInterval: null,
     firebase: {
       connected: false,
+      hasError: false,
+      lastErrorToastAt: 0,
       db: null,
-      unsubs: []
+      unsubs: [],
+      selfDriverUnsub: null,
+      selfDriverDoc: null
     }
   };
 
@@ -1579,8 +1613,13 @@
     return Number(drv && drv.seatCapacity) || getDefaultSeatsForDriverType(drv && drv.vehicleType);
   }
 
+  function getMaxDispatchRadiusKm() {
+    return Math.max(8, Number(state.config.dispatchRadiusKm) || 8);
+  }
+
   function getNearbyOnlineDriversForVehicle(pickupLat, pickupLng, rideVehicle, minSeatsNeeded) {
-    const radiusKm = Math.max(0.5, Number(state.config.dispatchRadiusKm) || 3);
+    // Check full max radius (8 km+) on index.html so customers see drivers 4-8 km away
+    const radiusKm = getMaxDispatchRadiusKm();
     const targetCat = rideVehicleToDriverCategory(rideVehicle);
     const needed = Math.max(1, Number(minSeatsNeeded) || 1);
     return state.drivers.filter(function (d) {
@@ -1620,15 +1659,25 @@
   }
 
   function getActiveDispatchRadiusForRide(ride) {
-    const baseRadius = Math.max(0.5, Number(state.config.dispatchRadiusKm) || 3);
-    if (!state.config.dispatchAutoExpand) return { radiusKm: baseRadius, expanded: false };
-    const ageMs = Date.now() - (ride.createdAt || Date.now());
-    if (ageMs >= 30000) return { radiusKm: baseRadius * 2, expanded: true };
-    return { radiusKm: baseRadius, expanded: false };
+    const maxRadius = getMaxDispatchRadiusKm();
+    if (!state.config.dispatchAutoExpand) {
+      return { radiusKm: maxRadius, tier: 3, topN: Infinity, expanded: false };
+    }
+    const ageSec = Math.max(0, (Date.now() - (ride.createdAt || Date.now())) / 1000);
+    if (ageSec < 10) {
+      // Tier 1 (0-10s): 2 km, prioritize 2 closest eligible online & approved drivers
+      return { radiusKm: 2, tier: 1, topN: 2, expanded: false };
+    }
+    if (ageSec < 20) {
+      // Tier 2 (10-20s): Expand to 5 km for all eligible drivers
+      return { radiusKm: 5, tier: 2, topN: Infinity, expanded: true };
+    }
+    // Tier 3 (20s+): Expand to 8 km (or dispatchRadiusKm if larger)
+    return { radiusKm: maxRadius, tier: 3, topN: Infinity, expanded: true };
   }
 
   function getFilteredNearbyRequestsForDriver(drv) {
-    if (!drv || !drv.online) return [];
+    if (!drv || !drv.online || !drv.approved) return [];
     const dLat = typeof drv.lat === "number" ? drv.lat : DEFAULT_CENTER.lat;
     const dLng = typeof drv.lng === "number" ? drv.lng : DEFAULT_CENTER.lng;
     const drvSeats = getDriverSeatCapacity(drv);
@@ -1637,21 +1686,46 @@
     state.rides.forEach(function (r) {
       if (r.status !== "pending") return;
       if (state.skippedRideIds[drv.id + "::" + r.id]) return;
-      if (rideVehicleToDriverCategory(r.vehicle) !== drv.vehicleType) return;
+      const reqCat = rideVehicleToDriverCategory(r.vehicle);
+      if (reqCat !== drv.vehicleType) return;
       const ridePax = Number(r.passengers) || 1;
-      // Only dispatch to drivers whose vehicle seat capacity can fit the requested passenger count
       if (drvSeats < ridePax) return;
 
       const distKm = Math.round(haversineKm(dLat, dLng, r.pickup.lat, r.pickup.lng) * 10) / 10;
       const disp = getActiveDispatchRadiusForRide(r);
-      if (distKm <= disp.radiusKm) {
-        matched.push({
-          ride: r,
-          distKm: distKm,
-          pickupCharge: computeEmptyPickupCharge(distKm),
-          expanded: disp.expanded
-        });
+      if (distKm > disp.radiusKm) return;
+
+      // Tier 1 (0-10s): Prioritize the 2 closest eligible online & approved drivers first
+      if (disp.topN < Infinity) {
+        const rankedIds = state.drivers
+          .filter(function (cand) {
+            if (!cand.approved || !cand.online) return false;
+            if (cand.vehicleType !== reqCat) return false;
+            if (getDriverSeatCapacity(cand) < ridePax) return false;
+            const cLat = typeof cand.lat === "number" ? cand.lat : DEFAULT_CENTER.lat;
+            const cLng = typeof cand.lng === "number" ? cand.lng : DEFAULT_CENTER.lng;
+            return haversineKm(cLat, cLng, r.pickup.lat, r.pickup.lng) <= disp.radiusKm;
+          })
+          .map(function (cand) {
+            const cLat = typeof cand.lat === "number" ? cand.lat : DEFAULT_CENTER.lat;
+            const cLng = typeof cand.lng === "number" ? cand.lng : DEFAULT_CENTER.lng;
+            return { id: cand.id, d: haversineKm(cLat, cLng, r.pickup.lat, r.pickup.lng) };
+          })
+          .sort(function (a, b) { return a.d - b.d; })
+          .slice(0, disp.topN)
+          .map(function (x) { return x.id; });
+
+        if (rankedIds.indexOf(drv.id) === -1) return;
       }
+
+      matched.push({
+        ride: r,
+        distKm: distKm,
+        pickupCharge: computeEmptyPickupCharge(distKm),
+        expanded: disp.expanded,
+        tier: disp.tier,
+        tierRadiusKm: disp.radiusKm
+      });
     });
 
     matched.sort(function (a, b) { return a.distKm - b.distKm; });
@@ -1716,18 +1790,54 @@
     else localStorage.removeItem(STORAGE_KEYS.LOGGED_DRIVER_ID);
   }
 
+  function handleFirebaseError(err) {
+    state.firebase.hasError = true;
+    updateSyncStatusUI();
+    const now = Date.now();
+    if (now - (state.firebase.lastErrorToastAt || 0) > 6000) {
+      state.firebase.lastErrorToastAt = now;
+      const code = (err && (err.code || err.message || "")).toString().toLowerCase();
+      if (code.indexOf("permission-denied") !== -1) {
+        showToast(t("toastCloudPermError"));
+      } else {
+        showToast(t("toastCloudNetError"));
+      }
+    }
+  }
+
+  function clearFirebaseError() {
+    if (state.firebase.hasError) {
+      state.firebase.hasError = false;
+      updateSyncStatusUI();
+    }
+  }
+
   function syncDocToCloud(collectionName, docId, data) {
     if (!state.firebase.connected || !state.firebase.db) return;
     try {
-      state.firebase.db.collection(collectionName).doc(String(docId)).set(data, { merge: true });
-    } catch (_) {}
+      state.firebase.db
+        .collection(collectionName)
+        .doc(String(docId))
+        .set(data, { merge: true })
+        .then(clearFirebaseError)
+        .catch(handleFirebaseError);
+    } catch (err) {
+      handleFirebaseError(err);
+    }
   }
 
   function deleteDocFromCloud(collectionName, docId) {
     if (!state.firebase.connected || !state.firebase.db) return;
     try {
-      state.firebase.db.collection(collectionName).doc(String(docId)).delete();
-    } catch (_) {}
+      state.firebase.db
+        .collection(collectionName)
+        .doc(String(docId))
+        .delete()
+        .then(clearFirebaseError)
+        .catch(handleFirebaseError);
+    } catch (err) {
+      handleFirebaseError(err);
+    }
   }
 
   function loadScriptOnce(src) {
@@ -1754,7 +1864,42 @@
     });
   }
 
+  function upsertDriverInState(drvData) {
+    if (!drvData || !drvData.id) return;
+    const idx = state.drivers.findIndex(function (d) { return d.id === drvData.id; });
+    if (idx >= 0) state.drivers[idx] = drvData;
+    else state.drivers.unshift(drvData);
+  }
+
+  function detachLoggedDriverDocListener() {
+    if (state.firebase.selfDriverUnsub) {
+      try { state.firebase.selfDriverUnsub(); } catch (_) {}
+      state.firebase.selfDriverUnsub = null;
+    }
+    state.firebase.selfDriverDoc = null;
+  }
+
+  function attachLoggedDriverDocListener() {
+    detachLoggedDriverDocListener();
+    if (state.role !== "driver") return;
+    if (!state.firebase.connected || !state.firebase.db || !state.loggedDriverId) return;
+    state.firebase.selfDriverUnsub = state.firebase.db
+      .collection("ziptoto_drivers")
+      .doc(String(state.loggedDriverId))
+      .onSnapshot(function (doc) {
+        clearFirebaseError();
+        if (doc.exists) {
+          const drvData = doc.data();
+          state.firebase.selfDriverDoc = drvData;
+          upsertDriverInState(drvData);
+          saveJSON(STORAGE_KEYS.DRIVERS, state.drivers);
+          renderCurrentRole();
+        }
+      }, handleFirebaseError);
+  }
+
   function detachFirebaseListeners() {
+    detachLoggedDriverDocListener();
     state.firebase.unsubs.forEach(function (fn) {
       try { fn(); } catch (_) {}
     });
@@ -1785,37 +1930,76 @@
       state.firebase.connected = true;
       updateSyncStatusUI();
 
-      const uRides = db.collection("ziptoto_rides").onSnapshot(function (snap) {
-        const list = [];
-        snap.forEach(function (doc) { list.push(doc.data()); });
-        list.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
-        state.rides = list;
-        saveJSON(STORAGE_KEYS.RIDES, state.rides);
-        renderCurrentRole();
-      });
+      // 1. Optimized Rides Query (No Composite Index Needed: latest 100 on index/driver, latest 200 on admin)
+      const uRides = db
+        .collection("ziptoto_rides")
+        .orderBy("createdAt", "desc")
+        .limit(state.role === "admin" ? 200 : 100)
+        .onSnapshot(function (snap) {
+          clearFirebaseError();
+          const list = [];
+          snap.forEach(function (doc) { list.push(doc.data()); });
+          list.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+          state.rides = list;
+          saveJSON(STORAGE_KEYS.RIDES, state.rides);
+          renderCurrentRole();
+        }, handleFirebaseError);
 
-      const uDrivers = db.collection("ziptoto_drivers").onSnapshot(function (snap) {
-        if (snap.empty) {
+      // 2. Role-Optimized Drivers Query
+      let driversQuery;
+      if (state.role === "admin") {
+        driversQuery = db.collection("ziptoto_drivers").orderBy("createdAt", "desc").limit(200);
+      } else {
+        // Customer (index.html) & Driver (driver.html): listen only to online drivers
+        driversQuery = db.collection("ziptoto_drivers").where("online", "==", true).limit(200);
+      }
+
+      const uDrivers = driversQuery.onSnapshot(function (snap) {
+        clearFirebaseError();
+        if (snap.empty && state.role === "admin") {
           state.drivers.forEach(function (d) { syncDocToCloud("ziptoto_drivers", d.id, d); });
           return;
         }
         const list = [];
         snap.forEach(function (doc) { list.push(doc.data()); });
+
+        // On driver.html, preserve the logged-in driver's own doc in state even when offline
+        if (state.role === "driver" && state.loggedDriverId) {
+          const hasSelf = list.some(function (d) { return d.id === state.loggedDriverId; });
+          if (!hasSelf) {
+            const selfDrv = state.firebase.selfDriverDoc ||
+              state.drivers.find(function (d) { return d.id === state.loggedDriverId; });
+            if (selfDrv) list.unshift(selfDrv);
+          }
+        }
+
         state.drivers = list;
         saveJSON(STORAGE_KEYS.DRIVERS, state.drivers);
         renderCurrentRole();
-      });
+      }, handleFirebaseError);
 
-      const uRecharges = db.collection("ziptoto_recharges").onSnapshot(function (snap) {
-        const list = [];
-        snap.forEach(function (doc) { list.push(doc.data()); });
-        list.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
-        state.recharges = list;
-        saveJSON(STORAGE_KEYS.RECHARGES, state.recharges);
-        renderCurrentRole();
-      });
+      // On driver.html, keep the logged-in driver's own document synced even when offline
+      if (state.role === "driver" && state.loggedDriverId) {
+        attachLoggedDriverDocListener();
+      }
+
+      // 3. Optimized Recharges Query (Latest 50 records)
+      const uRecharges = db
+        .collection("ziptoto_recharges")
+        .orderBy("createdAt", "desc")
+        .limit(50)
+        .onSnapshot(function (snap) {
+          clearFirebaseError();
+          const list = [];
+          snap.forEach(function (doc) { list.push(doc.data()); });
+          list.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+          state.recharges = list;
+          saveJSON(STORAGE_KEYS.RECHARGES, state.recharges);
+          renderCurrentRole();
+        }, handleFirebaseError);
 
       const uStops = db.collection("ziptoto_local_stops").onSnapshot(function (snap) {
+        clearFirebaseError();
         if (snap.empty) {
           state.localStops.forEach(function (st) { syncDocToCloud("ziptoto_local_stops", st.id, st); });
           return;
@@ -1825,9 +2009,10 @@
         state.localStops = list;
         saveJSON(STORAGE_KEYS.LOCAL_STOPS, state.localStops);
         renderCurrentRole();
-      });
+      }, handleFirebaseError);
 
       const uConfig = db.collection("ziptoto_config").doc("main").onSnapshot(function (doc) {
+        clearFirebaseError();
         if (doc.exists) {
           state.config = mergeConfigDefaults(doc.data());
           saveJSON(STORAGE_KEYS.CONFIG, state.config);
@@ -1835,7 +2020,7 @@
         } else {
           syncDocToCloud("ziptoto_config", "main", state.config);
         }
-      });
+      }, handleFirebaseError);
 
       state.firebase.unsubs = [uRides, uDrivers, uRecharges, uStops, uConfig];
       if (!silent) showToast(t("toastFirebaseConnected"));
@@ -1851,15 +2036,24 @@
   function updateSyncStatusUI() {
     const badge = $("syncStatusBadge");
     if (badge) {
-      badge.textContent = state.firebase.connected ? t("syncCloud") : t("syncLocal");
-      badge.classList.toggle("online", state.firebase.connected);
-      badge.classList.toggle("offline", !state.firebase.connected);
+      if (state.firebase.hasError) {
+        badge.textContent = t("syncCloudError");
+        badge.classList.remove("online", "offline");
+        badge.classList.add("error");
+      } else {
+        badge.textContent = state.firebase.connected ? t("syncCloud") : t("syncLocal");
+        badge.classList.remove("error");
+        badge.classList.toggle("online", state.firebase.connected);
+        badge.classList.toggle("offline", !state.firebase.connected);
+      }
     }
     const msg = $("firebaseStatusMsg");
     if (msg) {
-      msg.textContent = state.firebase.connected
-        ? "Mode: Firebase Firestore Live Sync (ziptoto_rides, ziptoto_drivers, ziptoto_recharges, ziptoto_local_stops)"
-        : "Mode: LocalStorage Offline Demo (Cross-Page Sync Enabled)";
+      msg.textContent = state.firebase.hasError
+        ? "Error: Firebase Cloud Sync failed (Check Firestore Security Rules or Network)"
+        : state.firebase.connected
+          ? "Mode: Firebase Firestore Live Sync (ziptoto_rides, ziptoto_drivers, ziptoto_recharges, ziptoto_local_stops)"
+          : "Mode: LocalStorage Offline Demo (Cross-Page Sync Enabled)";
     }
   }
 
@@ -2605,6 +2799,9 @@
         state.gpsTracker.timerInterval = null;
       }
       state.gpsTracker.startedAt = 0;
+      state.gpsTracker.lastSyncAt = 0;
+      state.gpsTracker.lastSyncedLat = null;
+      state.gpsTracker.lastSyncedLng = null;
       releaseScreenWakeLock();
       if (bar) bar.classList.add("hidden");
       return;
@@ -2646,8 +2843,18 @@
           updateDriverNavArrowPosition(drv);
 
           const now = Date.now();
-          if (now - state.gpsTracker.lastSyncAt >= 5000) {
+          const elapsedMs = now - (state.gpsTracker.lastSyncAt || 0);
+          const hasPriorSync =
+            typeof state.gpsTracker.lastSyncedLat === "number" &&
+            typeof state.gpsTracker.lastSyncedLng === "number";
+          const movedKm = hasPriorSync
+            ? haversineKm(state.gpsTracker.lastSyncedLat, state.gpsTracker.lastSyncedLng, newLat, newLng)
+            : Infinity;
+          // Smart GPS Write Throttling: sync only if >= 10s elapsed AND moved >= 25 meters (0.025 km)
+          if (elapsedMs >= 10000 && movedKm >= 0.025) {
             state.gpsTracker.lastSyncAt = now;
+            state.gpsTracker.lastSyncedLat = newLat;
+            state.gpsTracker.lastSyncedLng = newLng;
             persistAllLocal();
             syncDocToCloud("ziptoto_drivers", drv.id, drv);
           }
@@ -3324,7 +3531,7 @@
       });
     }
 
-    const radiusKm = Number(state.config.dispatchRadiusKm) || 3;
+    const radiusKm = getMaxDispatchRadiusKm();
     const nearby = getNearbyOnlineDriversForVehicle(
       state.booking.pickup.lat,
       state.booking.pickup.lng,
@@ -3337,6 +3544,47 @@
         vehicle: getShortVehicleGroupLabel(state.booking.vehicle),
         km: radiusKm
       });
+    }
+  }
+
+  function updateSearchingRadarUI(pendingRide) {
+    if (!pendingRide || pendingRide.status !== "pending") {
+      if (state.radarInterval) {
+        clearInterval(state.radarInterval);
+        state.radarInterval = null;
+      }
+      return;
+    }
+
+    function tickRadar() {
+      const elapsedSec = Math.max(0, Math.floor((Date.now() - (pendingRide.createdAt || Date.now())) / 1000));
+      const mm = String(Math.floor(elapsedSec / 60)).padStart(2, "0");
+      const ss = String(elapsedSec % 60).padStart(2, "0");
+      if ($("pRadarTimerBadge")) $("pRadarTimerBadge").textContent = mm + ":" + ss;
+
+      const stageEl = $("pRadarStageText");
+      if (stageEl) {
+        if (elapsedSec < 10) {
+          stageEl.textContent = t("radarStage1");
+        } else if (elapsedSec < 20) {
+          stageEl.textContent = t("radarStage2");
+        } else {
+          stageEl.textContent = t("radarStage3", { km: getMaxDispatchRadiusKm() });
+        }
+      }
+    }
+
+    tickRadar();
+    if (!state.radarInterval) {
+      state.radarInterval = setInterval(function () {
+        const cur = state.rides.find(function (r) { return r.id === pendingRide.id && r.status === "pending"; });
+        if (!cur) {
+          clearInterval(state.radarInterval);
+          state.radarInterval = null;
+          return;
+        }
+        tickRadar();
+      }, 1000);
     }
   }
 
@@ -3444,8 +3692,10 @@
         if ($("pNewRideBtn")) {
           $("pNewRideBtn").classList.toggle("hidden", !isDriverCancelled);
         }
+        updateSearchingRadarUI(activeRide.status === "pending" ? activeRide : null);
       } else {
         activeCard.classList.add("hidden");
+        updateSearchingRadarUI(null);
       }
     }
 
@@ -3606,7 +3856,7 @@
       }
     }
 
-    const radiusKm = Number(state.config.dispatchRadiusKm) || 3;
+    const radiusKm = getMaxDispatchRadiusKm();
     if ($("driverDispatchRadiusHint")) {
       $("driverDispatchRadiusHint").textContent = t("dispatchRadiusHint", {
         vehicle: getShortVehicleGroupLabel(drv.vehicleType),
@@ -4278,7 +4528,7 @@
     }
   }
 
-  function handleDriverAcceptRide(rideId) {
+  async function handleDriverAcceptRide(rideId) {
     const drv = getActiveDriver();
     if (!drv) return;
     if (!drv.approved) {
@@ -4294,17 +4544,21 @@
     const ride = state.rides.find(function (r) {
       return r.id === rideId && r.status === "pending";
     });
-    if (!ride) return;
+    if (!ride) {
+      stopNewRideAlert(true);
+      showToast(t("toastRideAlreadyTaken"));
+      renderCurrentRole();
+      return;
+    }
 
     stopNewRideAlert(true);
-    ride.status = "accepted";
-    ride.driverId = drv.id;
-    ride.acceptedAt = Date.now();
+    const acceptedAt = Date.now();
+    let actualEmptyKm = ride.emptyPickupKm || 0;
+    let updatedFare = ride.fare;
 
     if (typeof drv.lat === "number" && typeof drv.lng === "number") {
-      const actualEmptyKm = Math.round(haversineKm(drv.lat, drv.lng, ride.pickup.lat, ride.pickup.lng) * 10) / 10;
-      ride.emptyPickupKm = actualEmptyKm;
-      ride.fare = computeFullFareBreakdown(
+      actualEmptyKm = Math.round(haversineKm(drv.lat, drv.lng, ride.pickup.lat, ride.pickup.lng) * 10) / 10;
+      updatedFare = computeFullFareBreakdown(
         ride.vehicle,
         ride.distanceKm,
         ride.seats,
@@ -4313,8 +4567,51 @@
       );
     }
 
+    // Use Firestore Transaction to prevent double-booking when cloud sync is connected
+    if (state.firebase.connected && state.firebase.db) {
+      const rideRef = state.firebase.db.collection("ziptoto_rides").doc(String(ride.id));
+      try {
+        await state.firebase.db.runTransaction(async function (tx) {
+          const snap = await tx.get(rideRef);
+          if (!snap.exists || snap.data().status !== "pending") {
+            throw new Error("ALREADY_TAKEN");
+          }
+          tx.update(rideRef, {
+            status: "accepted",
+            driverId: drv.id,
+            driverName: drv.name,
+            driverPhone: drv.phone,
+            vehicleNo: drv.vehicleNo,
+            acceptedAt: acceptedAt,
+            emptyPickupKm: actualEmptyKm,
+            fare: updatedFare
+          });
+        });
+        clearFirebaseError();
+      } catch (err) {
+        if (err && err.message === "ALREADY_TAKEN") {
+          showToast(t("toastRideAlreadyTaken"));
+          renderCurrentRole();
+          return;
+        }
+        handleFirebaseError(err);
+        return;
+      }
+    }
+
+    ride.status = "accepted";
+    ride.driverId = drv.id;
+    ride.driverName = drv.name;
+    ride.driverPhone = drv.phone;
+    ride.vehicleNo = drv.vehicleNo;
+    ride.acceptedAt = acceptedAt;
+    ride.emptyPickupKm = actualEmptyKm;
+    ride.fare = updatedFare;
+
     persistAllLocal();
-    syncDocToCloud("ziptoto_rides", ride.id, ride);
+    if (!state.firebase.connected) {
+      syncDocToCloud("ziptoto_rides", ride.id, ride);
+    }
     renderCurrentRole();
     showToast(t("toastRideAccepted"));
   }
@@ -4574,22 +4871,46 @@
       });
     });
 
-    // Secure Driver Login (10-digit Mobile + 4-digit PIN)
+    // Secure Driver Login (10-digit Mobile + 4-digit PIN with direct Firestore fallback)
     if ($("driverLoginForm")) {
-      $("driverLoginForm").addEventListener("submit", function (e) {
+      $("driverLoginForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         const phone = ($("loginDriverPhone").value || "").trim();
         const pin = ($("loginDriverPin").value || "").trim();
-        const found = state.drivers.find(function (d) {
+        let found = state.drivers.find(function (d) {
           return String(d.phone || "").trim() === phone && String(d.pin || "1234").trim() === pin;
         });
+
+        // If driver is offline / not in memory, perform direct Firestore lookup by phone
+        if (!found && state.firebase.connected && state.firebase.db && phone) {
+          try {
+            const qSnap = await state.firebase.db
+              .collection("ziptoto_drivers")
+              .where("phone", "==", phone)
+              .limit(1)
+              .get();
+            if (!qSnap.empty) {
+              const cloudDrv = qSnap.docs[0].data();
+              if (cloudDrv && String(cloudDrv.pin || "1234").trim() === pin) {
+                found = cloudDrv;
+                state.firebase.selfDriverDoc = cloudDrv;
+                upsertDriverInState(cloudDrv);
+              }
+            }
+          } catch (err) {
+            handleFirebaseError(err);
+          }
+        }
+
         if (!found) {
           showToast(t("toastLoginFailed"));
           return;
         }
         state.loggedDriverId = found.id;
+        state.firebase.selfDriverDoc = found;
         $("driverLoginForm").reset();
         persistAllLocal();
+        attachLoggedDriverDocListener();
         renderCurrentRole();
         showToast(t("toastLoginSuccess"));
       });
@@ -4626,7 +4947,7 @@
 
     // New Captain Registration + Basic KYC
     if ($("driverRegForm")) {
-      $("driverRegForm").addEventListener("submit", function (e) {
+      $("driverRegForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         const phone = ($("regDriverPhone").value || "").trim();
         const pin = ($("regDriverPin").value || "").trim();
@@ -4634,7 +4955,19 @@
           showToast(t("toastLoginFailed"));
           return;
         }
-        const exists = state.drivers.some(function (d) { return String(d.phone || "").trim() === phone; });
+        let exists = state.drivers.some(function (d) { return String(d.phone || "").trim() === phone; });
+        if (!exists && state.firebase.connected && state.firebase.db) {
+          try {
+            const dupSnap = await state.firebase.db
+              .collection("ziptoto_drivers")
+              .where("phone", "==", phone)
+              .limit(1)
+              .get();
+            if (!dupSnap.empty) exists = true;
+          } catch (err) {
+            handleFirebaseError(err);
+          }
+        }
         if (exists) {
           showToast(t("toastPhoneExists"));
           return;
@@ -4676,8 +5009,10 @@
         $("driverRegForm").reset();
         if ($("regSelfiePreview")) $("regSelfiePreview").classList.add("hidden");
         if ($("regIdPhotoPreview")) $("regIdPhotoPreview").classList.add("hidden");
+        state.firebase.selfDriverDoc = newDrv;
         persistAllLocal();
         syncDocToCloud("ziptoto_drivers", newDrv.id, newDrv);
+        attachLoggedDriverDocListener();
         renderCurrentRole();
         showToast(t("toastDriverRegistered"));
       });
@@ -4693,6 +5028,7 @@
         }
         stopNewRideAlert(true);
         destroyDriverNavMap();
+        detachLoggedDriverDocListener();
         state.loggedDriverId = "";
         state.driverAuthTab = "login";
         persistAllLocal();
@@ -4713,6 +5049,31 @@
         drv.online = !drv.online;
         if (drv.online) {
           unlockDriverAudioAndNotifications();
+          // Immediately fetch high-accuracy GPS when driver goes online
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+              function (pos) {
+                drv.lat = Number(pos.coords.latitude.toFixed(5));
+                drv.lng = Number(pos.coords.longitude.toFixed(5));
+                if (typeof pos.coords.heading === "number" && !isNaN(pos.coords.heading)) {
+                  drv.heading = Math.round(pos.coords.heading);
+                }
+                state.gpsTracker.lastSyncAt = Date.now();
+                state.gpsTracker.lastSyncedLat = drv.lat;
+                state.gpsTracker.lastSyncedLng = drv.lng;
+                persistAllLocal();
+                syncDocToCloud("ziptoto_drivers", drv.id, drv);
+                renderCurrentRole();
+                showToast(t("toastGpsDetected"));
+              },
+              function () {
+                showToast(t("toastGpsEnablePrompt"));
+              },
+              { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+            );
+          } else {
+            showToast(t("toastGpsEnablePrompt"));
+          }
         } else {
           stopNewRideAlert(true);
         }
@@ -4749,6 +5110,9 @@
         detectUserGps(function (lat, lng) {
           drv.lat = Number(lat.toFixed(5));
           drv.lng = Number(lng.toFixed(5));
+          state.gpsTracker.lastSyncAt = Date.now();
+          state.gpsTracker.lastSyncedLat = drv.lat;
+          state.gpsTracker.lastSyncedLng = drv.lng;
           persistAllLocal();
           syncDocToCloud("ziptoto_drivers", drv.id, drv);
           renderCurrentRole();
@@ -4872,7 +5236,7 @@
     setInterval(function () {
       const hasPending = state.rides.some(function (r) { return r.status === "pending"; });
       if (hasPending) renderDriverView();
-    }, 5000);
+    }, 2000);
   }
 
   function bindAdminEvents() {

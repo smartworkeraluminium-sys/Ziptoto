@@ -1848,3 +1848,90 @@ body {
   gap: 6px;
   flex-shrink: 0;
 }
+
+/* v1.8: Matte Searching Radar UI (Zero Gradients) & Cloud Error Sync Badge */
+.sync-badge.error {
+  background-color: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+@keyframes ztRadarRipple {
+  0% { transform: scale(0.75); opacity: 0.75; }
+  70% { transform: scale(2.1); opacity: 0; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.searching-radar-card {
+  margin-top: 8px;
+  padding: 12px 13px;
+  border-radius: var(--radius-md);
+  background-color: var(--emerald-soft);
+  border: 1.5px solid var(--emerald-border);
+}
+
+.radar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.radar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.radar-pulse-wrap {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.radar-ring {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--emerald);
+  animation: ztRadarRipple 1.6s ease-out infinite;
+}
+
+.radar-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--emerald);
+  display: inline-block;
+}
+
+.radar-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #065F46;
+  line-height: 1.25;
+}
+
+.radar-stage-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.radar-timer-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background-color: var(--charcoal);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}

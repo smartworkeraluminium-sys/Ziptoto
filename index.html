@@ -16,7 +16,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=17" />
+  <link rel="stylesheet" href="style.css?v=19" />
 </head>
 <body data-app-role="passenger">
   <!-- Top Sticky Header (Customer App Only — Zero Driver/Admin Tabs) -->
@@ -25,7 +25,7 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">ZT</div>
         <div class="brand-text">
-          <div class="brand-title">ZipToto <span class="version-pill">v1.7</span></div>
+          <div class="brand-title">ZipToto <span class="version-pill">v1.9</span></div>
           <div class="brand-sub" data-i18n="brandSubtitle">Local Door-to-Door Rides</div>
         </div>
       </div>
@@ -107,8 +107,21 @@
           <a id="pCallDriverBtn" href="tel:" class="btn btn-emerald btn-sm" data-i18n="callDriver">Call Driver</a>
         </div>
 
-        <div id="pWaitingDriverNotice" class="info-banner" data-i18n="waitingDriverMsg">
-          Waiting for a nearby verified driver to accept your ride...
+        <!-- Live Searching Radar UI (Pending State Only — Calm Matte, Zero Gradients) -->
+        <div id="pWaitingDriverNotice" class="searching-radar-card">
+          <div class="radar-head">
+            <div class="radar-left">
+              <span class="radar-pulse-wrap" aria-hidden="true">
+                <span class="radar-ring"></span>
+                <span class="radar-core"></span>
+              </span>
+              <div>
+                <div class="radar-title" data-i18n="radarSearchingTitle">Searching for nearby drivers...</div>
+                <div id="pRadarStageText" class="radar-stage-text" data-i18n="radarStage1">Searching nearest drivers (within 2 km)...</div>
+              </div>
+            </div>
+            <span id="pRadarTimerBadge" class="radar-timer-pill">00:00</span>
+          </div>
         </div>
 
         <!-- Driver Cancelled Reason Banner -->
@@ -400,11 +413,11 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=19"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=17").catch(function () {});
+        navigator.serviceWorker.register("./sw.js?v=19").catch(function () {});
       });
     }
   </script>
