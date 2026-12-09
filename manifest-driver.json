@@ -1,7 +1,7 @@
 {
-  "name": "ZipToto Captain — Driver",
-  "short_name": "ZipToto Captain",
-  "description": "0% Commission Driver Partner app for ZipToto with live navigation, KYC, and instant ride alerts.",
+  "name": "ZipToto Rider",
+  "short_name": "ZipToto Rider",
+  "description": "0% Commission Rider Partner app for ZipToto with live navigation, KYC, and instant ride alerts.",
   "start_url": "./driver.html",
   "scope": "./",
   "display": "standalone",

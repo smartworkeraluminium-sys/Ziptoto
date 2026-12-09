@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=20" />
+  <link rel="stylesheet" href="style.css?v=25" />
 </head>
 <body data-app-role="admin">
   <!-- Top Sticky Header (Owner Office / Admin Portal Only) -->
@@ -24,7 +24,7 @@
         <div class="brand-mark charcoal-mark" aria-hidden="true">ZT</div>
         <div class="brand-text">
           <div class="brand-title">ZipToto <span class="role-badge-pill" data-i18n="adminAppTag">Admin Office</span></div>
-          <div class="brand-sub" data-i18n="adminDashboardSub">Manage fares, drivers, UTR approvals &amp; cloud sync</div>
+          <div class="brand-sub" data-i18n="adminDashboardSub">Manage fares, riders, UTR approvals &amp; cloud sync</div>
         </div>
       </div>
       <div class="header-right">
@@ -44,7 +44,7 @@
       <!-- Admin PIN Lock Screen -->
       <div id="adminLockCard" class="card lock-card">
         <h2 class="card-title" data-i18n="adminLockTitle">Admin Panel Locked</h2>
-        <p class="helper-text" data-i18n="adminLockHint">Enter Admin PIN to manage fares, dispatch radius, drivers, UTRs, local stops, Google Maps key, and Firebase sync (Default: 1234).</p>
+        <p class="helper-text" data-i18n="adminLockHint">Enter Admin PIN to manage fares, dispatch radius, riders, UTRs, local stops, Google Maps key, and Firebase sync (Default: 1234).</p>
         <form id="adminPinForm" class="pin-form">
           <input type="password" id="adminPinInput" class="input otp-input" maxlength="8" inputmode="numeric" placeholder="1234" required />
           <button type="submit" class="btn btn-charcoal" data-i18n="unlockBtn">Unlock</button>
@@ -57,7 +57,7 @@
           <div class="card-header-row">
             <div>
               <h2 class="card-title mb-0" data-i18n="adminDashboardTitle">ZipToto Admin Control</h2>
-              <div class="driver-meta" data-i18n="adminDashboardSub">Manage fares, drivers, UTR approvals &amp; cloud sync</div>
+              <div class="driver-meta" data-i18n="adminDashboardSub">Manage fares, riders, UTR approvals &amp; cloud sync</div>
             </div>
             <div class="inline-actions">
               <button type="button" id="adminQrStickerBtn" class="btn btn-emerald btn-xs" data-i18n="downloadQrStickerBtn">Download Toto QR Sticker (PNG)</button>
@@ -76,7 +76,7 @@
               <strong id="adminKpiActive">0</strong>
             </div>
             <div class="stat-tile">
-              <span class="stat-label" data-i18n="kpiDrivers">Drivers</span>
+              <span class="stat-label" data-i18n="kpiDrivers">Riders</span>
               <strong id="adminKpiDrivers">0</strong>
             </div>
             <div class="stat-tile">
@@ -88,7 +88,7 @@
           <!-- Admin Sub-Tabs -->
           <div class="sub-tabs mt-12" role="tablist">
             <button type="button" class="sub-tab active" data-admin-tab="rides" data-i18n="adminTabRides">Rides</button>
-            <button type="button" class="sub-tab" data-admin-tab="drivers" data-i18n="adminTabDrivers">Drivers</button>
+            <button type="button" class="sub-tab" data-admin-tab="drivers" data-i18n="adminTabDrivers">Riders</button>
             <button type="button" class="sub-tab" data-admin-tab="recharges" data-i18n="adminTabRecharges">UTR Approvals</button>
             <button type="button" class="sub-tab" data-admin-tab="stops" data-i18n="adminTabStops">Local Stops</button>
             <button type="button" class="sub-tab" data-admin-tab="fares" data-i18n="adminTabFares">Fares &amp; Dispatch</button>
@@ -104,7 +104,7 @@
 
         <!-- Admin Tab: Drivers -->
         <div id="adminPaneDrivers" class="card admin-pane hidden">
-          <h3 class="sub-title" data-i18n="manageDriversTitle">Manage Drivers</h3>
+          <h3 class="sub-title" data-i18n="manageDriversTitle">Manage Riders</h3>
           <div id="adminDriversList" class="stack-list"></div>
         </div>
 
@@ -160,7 +160,20 @@
             <button type="submit" class="btn btn-emerald btn-block" data-i18n="addLocalStopBtn">+ Add Local Village / Stand</button>
           </form>
 
-          <div id="adminLocalStopsList" class="stack-list mt-12"></div>
+          <!-- Pending Community Submissions (Places & Recorded Village Roads) -->
+          <div id="adminPendingCommunitySection" class="community-pending-box mt-14">
+            <div class="card-header-row">
+              <h4 class="sub-title mb-0" data-i18n="pendingCommunityTitle">Pending Community Submissions</h4>
+              <span id="adminPendingCommunityBadge" class="count-badge">0</span>
+            </div>
+            <div id="adminPendingCommunityList" class="stack-list mt-8"></div>
+          </div>
+
+          <h4 class="sub-title mt-14" data-i18n="approvedStopsHeading">Approved Local Stops &amp; Places</h4>
+          <div id="adminLocalStopsList" class="stack-list mt-8"></div>
+
+          <h4 class="sub-title mt-14" data-i18n="approvedRoadsHeading">Approved Village Roads</h4>
+          <div id="adminApprovedRoadsList" class="stack-list mt-8"></div>
         </div>
 
         <!-- Admin Tab: Fares, Nearby Dispatch & Pass Settings -->
@@ -336,13 +349,13 @@
             </div>
 
             <div class="settings-section">
-              <div class="settings-heading" data-i18n="driverPassSettingsHeading">Driver Pass, Wallet &amp; Admin UPI</div>
+              <div class="settings-heading" data-i18n="driverPassSettingsHeading">Rider Pass, Wallet &amp; Admin UPI</div>
               <div class="row-2col">
                 <div class="field-group">
-                  <label for="cfgBillingMode" class="field-label" data-i18n="billingModeLabel">Driver Billing Mode</label>
+                  <label for="cfgBillingMode" class="field-label" data-i18n="billingModeLabel">Rider Billing Mode</label>
                   <select id="cfgBillingMode" class="input">
                     <option value="pass" data-i18n="modePass">0% Commission Pass (Daily/Weekly)</option>
-                    <option value="wallet" data-i18n="modeWallet">Pay-Per-Ride Driver Wallet</option>
+                    <option value="wallet" data-i18n="modeWallet">Pay-Per-Ride Rider Wallet</option>
                   </select>
                 </div>
                 <div class="field-group">
@@ -379,9 +392,9 @@
         <!-- Admin Tab: Firebase Cloud Sync + Optional Driver-Only Google Maps API Key -->
         <div id="adminPaneFirebase" class="card admin-pane hidden">
           <div class="settings-section">
-            <h3 class="sub-title" data-i18n="driverGoogleMapsTitle">Driver-Only Google Maps API Key (Optional)</h3>
+            <h3 class="sub-title" data-i18n="driverGoogleMapsTitle">Rider-Only Google Maps API Key (Optional)</h3>
             <p class="helper-text" data-i18n="driverGoogleMapsHint">
-              Loaded ONLY in driver.html AFTER a driver accepts a ride (never on index.html) to save quota. Leave blank to use free Leaflet + OSRM turn-by-turn navigation &amp; Free Google Maps Embed.
+              Loaded ONLY in driver.html AFTER a rider accepts a ride (never on index.html) to save quota. Leave blank to use free Leaflet + OSRM turn-by-turn navigation &amp; Free Google Maps Embed.
             </p>
             <div class="input-with-btn">
               <input type="text" id="cfgGoogleMapsKey" class="input" placeholder="AIzaSy... (Optional)" />
@@ -444,11 +457,11 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=25"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=20").catch(function () {});
+        navigator.serviceWorker.register("./sw.js?v=25").catch(function () {});
       });
     }
   </script>

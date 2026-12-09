@@ -16,7 +16,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=20" />
+  <link rel="stylesheet" href="style.css?v=25" />
 </head>
 <body data-app-role="passenger">
   <!-- Top Sticky Header (Customer App Only — Zero Driver/Admin Tabs) -->
@@ -25,7 +25,7 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">ZT</div>
         <div class="brand-text">
-          <div class="brand-title">ZipToto <span class="version-pill">v2.0</span></div>
+          <div class="brand-title">ZipToto <span class="version-pill">v2.5</span></div>
           <div class="brand-sub" data-i18n="brandSubtitle">Local Door-to-Door Rides</div>
         </div>
       </div>
@@ -62,7 +62,7 @@
       <div id="passengerActiveRideCard" class="card active-ride-card hidden">
         <div class="card-header-row">
           <div>
-            <span id="pRideStatusBadge" class="status-pill pending">Searching Driver</span>
+            <span id="pRideStatusBadge" class="status-pill pending">Searching Rider</span>
             <h2 class="card-title mt-4" id="pRideHeading" data-i18n="activeRideTitle">Your Active Ride</h2>
           </div>
           <div class="otp-box">
@@ -91,20 +91,24 @@
           </div>
         </div>
 
-        <!-- Assigned Driver Profile Card -->
+        <!-- Assigned Rider Profile Card -->
         <div id="pAssignedDriverBox" class="driver-verified-box hidden">
           <div class="driver-verified-left">
-            <div class="driver-avatar" id="pDriverAvatar">D</div>
+            <div class="driver-avatar" id="pDriverAvatar">R</div>
             <div>
               <div class="driver-name-row">
                 <span id="pDriverName" class="driver-name">—</span>
                 <span class="verified-chip" data-i18n="verifiedDriver">Admin Verified</span>
               </div>
               <div id="pDriverVehicle" class="driver-meta">—</div>
+              <div id="pDriverLiveEtaBadge" class="live-eta-badge mt-6">🛵 —</div>
               <div id="pDriverLiveTrackHint" class="live-track-hint" data-i18n="liveArrowTrackingHint">Live vehicle arrow active on map below</div>
             </div>
           </div>
-          <a id="pCallDriverBtn" href="tel:" class="btn btn-emerald btn-sm" data-i18n="callDriver">Call Driver</a>
+          <div class="driver-verified-actions">
+            <button type="button" id="pTrackDriverBtn" class="btn btn-charcoal btn-sm" data-i18n="trackRiderBtn">📍 Track Rider</button>
+            <a id="pCallDriverBtn" href="tel:" class="btn btn-emerald btn-sm" data-i18n="callDriver">Call Rider</a>
+          </div>
         </div>
 
         <!-- Live Searching Radar UI (Pending State Only — Calm Matte, Zero Gradients) -->
@@ -116,8 +120,8 @@
                 <span class="radar-core"></span>
               </span>
               <div>
-                <div class="radar-title" data-i18n="radarSearchingTitle">Searching for nearby drivers...</div>
-                <div id="pRadarStageText" class="radar-stage-text" data-i18n="radarStage1">Searching nearest drivers (within 2 km)...</div>
+                <div class="radar-title" data-i18n="radarSearchingTitle">Searching for nearby riders...</div>
+                <div id="pRadarStageText" class="radar-stage-text" data-i18n="radarStage1">Searching nearest riders (within 2 km)...</div>
               </div>
             </div>
             <span id="pRadarTimerBadge" class="radar-timer-pill">00:00</span>
@@ -127,10 +131,10 @@
         <!-- Driver Cancelled Reason Banner -->
         <div id="pCancelReasonBanner" class="cancel-reason-banner hidden"></div>
 
-        <!-- 1-Tap Quick Messages (Passenger -> Driver) -->
+        <!-- 1-Tap Quick Messages (Passenger -> Rider) -->
         <div id="passengerQuickMsgBox" class="quick-msg-box hidden">
           <div id="pLastQuickMsgBanner" class="quick-msg-banner hidden"></div>
-          <div class="quick-msg-label" data-i18n="quickMsgTitle">1-Tap Quick Message to Driver</div>
+          <div class="quick-msg-label" data-i18n="quickMsgTitle">1-Tap Quick Message to Rider</div>
           <div class="quick-msg-pills">
             <button type="button" class="qmsg-pill" data-p-qmsg="qmPassComing" data-i18n="qmPassComing">Coming in 2 mins</button>
             <button type="button" class="qmsg-pill" data-p-qmsg="qmPassMainRoad" data-i18n="qmPassMainRoad">Waiting near main road</button>
@@ -168,6 +172,7 @@
               <button type="button" id="mapModeDropBtn" class="chip-btn" data-i18n="tapSetDrop">Tap: Drop</button>
             </div>
             <div class="map-right-tools">
+              <button type="button" id="openAddPlaceBtn" class="btn btn-outline btn-xs" data-i18n="addMissingPlaceBtn">➕ Add Missing Place</button>
               <button type="button" id="mapLayerToggleBtn" class="btn btn-outline btn-xs" data-i18n="satelliteViewBtn">Satellite</button>
               <button type="button" id="detectGpsBtn" class="btn btn-emerald btn-xs" data-i18n="detectGps">Use GPS</button>
             </div>
@@ -273,7 +278,7 @@
 
           <div class="card-header-row mt-12">
             <h2 class="card-title mb-0" data-i18n="chooseVehicleTitle">Choose Vehicle</h2>
-            <span id="onlineDriversCountBadge" class="nearby-drivers-pill">0 Drivers within 3 km</span>
+            <span id="onlineDriversCountBadge" class="nearby-drivers-pill">0 Riders within 3 km</span>
           </div>
 
           <div id="vehicleGrid" class="vehicle-grid">
@@ -346,11 +351,11 @@
           <!-- Automatic Empty Pickup Distance Info (No Manual Demo Slider on Customer Screen) -->
           <div class="pickup-distance-box">
             <div class="pickup-distance-head">
-              <span class="field-label mb-0" data-i18n="emptyPickupLabel">Nearest Driver Pickup Distance</span>
+              <span class="field-label mb-0" data-i18n="emptyPickupLabel">Nearest Rider Pickup Distance</span>
               <strong id="emptyPickupKmLabel">0.8 km</strong>
             </div>
             <div class="pickup-distance-sub mb-0" id="emptyPickupHint" data-i18n="emptyPickupAutoHint">
-              Calculated automatically from nearest online driver (Free up to 1 km)
+              Calculated automatically from nearest online rider (Free up to 1 km)
             </div>
           </div>
         </div>
@@ -388,7 +393,7 @@
           </div>
 
           <div class="payment-mode-row">
-            <span class="field-label mb-0" data-i18n="paymentMethodLabel">Pay Driver Directly</span>
+            <span class="field-label mb-0" data-i18n="paymentMethodLabel">Pay Rider Directly</span>
             <div class="segmented">
               <button type="button" id="payCashBtn" class="seg-btn active" data-pay="cash" data-i18n="payCash">Cash</button>
               <button type="button" id="payUpiBtn" class="seg-btn" data-pay="upi" data-i18n="payUpi">UPI</button>
@@ -409,15 +414,47 @@
     </section>
   </main>
 
+
+  <!-- Community Map Contribution: Add Missing Place / Shop Modal -->
+  <div id="addPlaceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="addPlaceModalTitle">
+    <div class="modal-card">
+      <div class="card-header-row">
+        <h3 id="addPlaceModalTitle" class="card-title mb-0" data-i18n="addMissingPlaceTitle">Add Missing Place / Shop</h3>
+        <button type="button" id="closeAddPlaceModalBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+      </div>
+      <div class="coords-preview-row mt-10">
+        <span id="addPlaceCoordsText" class="muted-pill">📍 0.00000, 0.00000</span>
+        <button type="button" id="addPlaceUseGpsBtn" class="btn btn-outline btn-xs" data-i18n="detectGps">Use GPS</button>
+      </div>
+      <form id="addPlaceForm" class="mt-12">
+        <div class="field-group">
+          <label for="addPlaceNameInput" class="field-label" data-i18n="placeNameLabel">Place / Shop / Para Name</label>
+          <input type="text" id="addPlaceNameInput" class="input" required data-i18n-placeholder="placeNamePlaceholder" placeholder="e.g. Ghosh Medical, Purba Para, New Market" />
+        </div>
+        <div class="field-group">
+          <label for="addPlaceCategorySelect" class="field-label" data-i18n="placeCategoryLabel">Category</label>
+          <select id="addPlaceCategorySelect" class="input">
+            <option value="Market" data-i18n="catMarket">Market</option>
+            <option value="Shop" data-i18n="catShop">Shop</option>
+            <option value="Para / Village" data-i18n="catPara">Para / Village</option>
+            <option value="Stand" data-i18n="catStand">Stand</option>
+            <option value="Landmark" data-i18n="catLandmark">Landmark</option>
+          </select>
+        </div>
+        <button type="submit" id="submitAddPlaceBtn" class="btn btn-emerald btn-block" data-i18n="submitPlaceBtn">Submit Place for Approval</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=25"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=20").catch(function () {});
+        navigator.serviceWorker.register("./sw.js?v=25").catch(function () {});
       });
     }
   </script>

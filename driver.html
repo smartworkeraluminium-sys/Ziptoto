@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ZipToto Captain — Secure Driver App</title>
+  <title>ZipToto Captain — Secure Rider App</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,7 +16,7 @@
   <link rel="manifest" href="./manifest-driver.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect x='6' y='6' width='180' height='180' rx='38' fill='%2318181B' stroke='%23059669' stroke-width='12'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='82' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect x='6' y='6' width='180' height='180' rx='38' fill='%2318181B' stroke='%23059669' stroke-width='12'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='82' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=20" />
+  <link rel="stylesheet" href="style.css?v=25" />
 </head>
 <body data-app-role="driver">
   <!-- Top Sticky Header (Driver / Captain App Only) -->
@@ -26,7 +26,7 @@
         <div class="brand-mark charcoal-mark" aria-hidden="true">ZT</div>
         <div class="brand-text">
           <div class="brand-title">ZipToto <span class="role-badge-pill" data-i18n="driverAppTag">Captain</span></div>
-          <div class="brand-sub" data-i18n="driverAppSubtitle">0% Commission Driver Partner</div>
+          <div class="brand-sub" data-i18n="driverAppSubtitle">0% Commission Rider Partner</div>
         </div>
       </div>
       <div class="header-right">
@@ -61,7 +61,7 @@
       <!-- ==================== SECURE DRIVER LOGIN / REGISTER + KYC GATE ==================== -->
       <div id="driverAuthCard" class="card auth-card">
         <div class="auth-tabs" role="tablist">
-          <button type="button" id="authTabLogin" class="auth-tab active" data-auth-tab="login" data-i18n="driverLoginTab">Driver Login</button>
+          <button type="button" id="authTabLogin" class="auth-tab active" data-auth-tab="login" data-i18n="driverLoginTab">Rider Login</button>
           <button type="button" id="authTabRegister" class="auth-tab" data-auth-tab="register" data-i18n="driverRegisterTab">New Captain + KYC</button>
         </div>
 
@@ -89,7 +89,7 @@
 
           <div class="row-2col">
             <div class="field-group">
-              <label for="regDriverName" class="field-label" data-i18n="driverNameLabel">Driver Full Name</label>
+              <label for="regDriverName" class="field-label" data-i18n="driverNameLabel">Rider Full Name</label>
               <input type="text" id="regDriverName" class="input" required data-i18n-placeholder="driverNamePlaceholder" placeholder="e.g. Subhajit Das" />
             </div>
             <div class="field-group">
@@ -131,7 +131,7 @@
             <div class="settings-heading" data-i18n="basicKycHeading">Basic KYC Verification</div>
             <div class="row-2col">
               <div class="field-group">
-                <label for="regDriverSelfieInput" class="field-label" data-i18n="kycSelfieLabel">Driver Selfie / Profile Photo</label>
+                <label for="regDriverSelfieInput" class="field-label" data-i18n="kycSelfieLabel">Rider Selfie / Profile Photo</label>
                 <input type="file" id="regDriverSelfieInput" class="input file-input" accept="image/*" capture="user" />
                 <img id="regSelfiePreview" class="kyc-preview-thumb hidden" alt="Driver Selfie Preview" />
               </div>
@@ -226,6 +226,8 @@
             <div class="inline-actions mt-10">
               <button type="button" id="driverAlertToggleBtn" class="btn btn-emerald btn-xs" data-i18n="soundAlertsOn">Sound &amp; Alerts: ON</button>
               <button type="button" id="driverUpdateGpsBtn" class="btn btn-outline btn-xs" data-i18n="updateDriverGps">Update My GPS</button>
+              <button type="button" id="openAddPlaceBtn" class="btn btn-outline btn-xs" data-i18n="addMissingPlaceBtn">➕ Add Missing Place</button>
+              <button type="button" id="driverRecordRoadBtn" class="btn btn-outline btn-xs" data-i18n="recordRoadBtn">🛣️ Record Road</button>
               <button type="button" id="driverToggleRechargeBtn" class="btn btn-outline btn-xs" data-i18n="passRechargeBtn">Pass &amp; Recharge</button>
               <button type="button" id="driverQrStickerBtn" class="btn btn-emerald btn-xs" data-i18n="downloadQrStickerBtn">Download Toto QR Sticker (PNG)</button>
             </div>
@@ -241,11 +243,12 @@
 
           <div id="dRideCapacityPill" class="capacity-summary-pill mt-10">👥 1 Passenger • Toto Reserve (5 Seats)</div>
 
-          <!-- Driver Live Navigation Map -->
+          <!-- Rider Live Navigation Map -->
           <div id="driverNavMapWrap" class="driver-nav-wrap mt-10">
             <div class="driver-nav-header">
               <span id="driverNavPhaseBadge" class="status-pill accepted">Phase 1: To Pickup</span>
               <div class="inline-actions">
+                <button type="button" id="driverNavFullscreenBtn" class="btn btn-emerald btn-xs" data-i18n="fullScreenBtn">⛶ Full Screen</button>
                 <button type="button" id="driverNavSatToggleBtn" class="btn btn-outline btn-xs" data-i18n="satelliteViewBtn">Satellite</button>
                 <button type="button" id="driverGoogleEmbedToggleBtn" class="btn btn-charcoal btn-xs" data-i18n="googleEmbedFreeBtn">Google Map (Free View)</button>
                 <span id="driverNavEngineBadge" class="muted-pill">OSRM Free Nav</span>
@@ -255,8 +258,29 @@
               <span id="driverNextTurnIcon" class="turn-icon">↑</span>
               <span id="driverNextTurnText" data-i18n="calculatingRouteMsg">Calculating fastest route...</span>
             </div>
-            <div id="driverNavMap" class="driver-nav-map" aria-label="Driver Live Navigation Map"></div>
+
+            <!-- Floating Top Bar (Full-Screen Mode Only) -->
+            <div id="driverFsTopBar" class="fs-nav-top-bar hidden">
+              <div class="fs-turn-row">
+                <span id="driverFsTurnIcon" class="fs-turn-icon">↑</span>
+                <div class="fs-turn-meta">
+                  <div id="driverFsTurnText" class="fs-turn-text">Calculating fastest route...</div>
+                  <div id="driverFsEtaText" class="fs-eta-text">-- km • -- min</div>
+                </div>
+                <button type="button" id="driverFsExitBtn" class="btn btn-outline btn-xs fs-exit-btn" data-i18n="exitFullscreenBtn">✕ Exit</button>
+              </div>
+            </div>
+
+            <div id="driverNavMap" class="driver-nav-map" aria-label="Rider Live Navigation Map"></div>
             <iframe id="driverGoogleEmbedFrame" class="driver-google-iframe hidden" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps Free View"></iframe>
+
+            <!-- Floating Bottom 1-Thumb Action Bar (Full-Screen Mode Only) -->
+            <div id="driverFsBottomBar" class="fs-nav-bottom-bar hidden">
+              <button type="button" id="driverFsRerouteBtn" class="btn btn-charcoal btn-xs fs-action-btn" data-i18n="rerouteBtn">Re-route</button>
+              <button type="button" id="driverFsSwitchRouteBtn" class="btn btn-outline btn-xs fs-action-btn" data-i18n="switchRouteBtn">Switch Route</button>
+              <a id="driverFsGmapsBtn" href="#" target="_blank" rel="noopener" class="btn btn-emerald btn-xs fs-action-btn" data-i18n="googleMapsShortBtn">Google Maps</a>
+              <a id="driverFsCallBtn" href="tel:" class="btn btn-outline btn-xs fs-action-btn" data-i18n="callShortBtn">Call</a>
+            </div>
           </div>
 
           <div class="ride-route-summary mt-10">
@@ -401,16 +425,48 @@
     </div>
   </div>
 
+
+  <!-- Community Map Contribution: Add Missing Place / Shop Modal -->
+  <div id="addPlaceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="addPlaceModalTitle">
+    <div class="modal-card">
+      <div class="card-header-row">
+        <h3 id="addPlaceModalTitle" class="card-title mb-0" data-i18n="addMissingPlaceTitle">Add Missing Place / Shop</h3>
+        <button type="button" id="closeAddPlaceModalBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+      </div>
+      <div class="coords-preview-row mt-10">
+        <span id="addPlaceCoordsText" class="muted-pill">📍 0.00000, 0.00000</span>
+        <button type="button" id="addPlaceUseGpsBtn" class="btn btn-outline btn-xs" data-i18n="detectGps">Use GPS</button>
+      </div>
+      <form id="addPlaceForm" class="mt-12">
+        <div class="field-group">
+          <label for="addPlaceNameInput" class="field-label" data-i18n="placeNameLabel">Place / Shop / Para Name</label>
+          <input type="text" id="addPlaceNameInput" class="input" required data-i18n-placeholder="placeNamePlaceholder" placeholder="e.g. Ghosh Medical, Purba Para, New Market" />
+        </div>
+        <div class="field-group">
+          <label for="addPlaceCategorySelect" class="field-label" data-i18n="placeCategoryLabel">Category</label>
+          <select id="addPlaceCategorySelect" class="input">
+            <option value="Market" data-i18n="catMarket">Market</option>
+            <option value="Shop" data-i18n="catShop">Shop</option>
+            <option value="Para / Village" data-i18n="catPara">Para / Village</option>
+            <option value="Stand" data-i18n="catStand">Stand</option>
+            <option value="Landmark" data-i18n="catLandmark">Landmark</option>
+          </select>
+        </div>
+        <button type="submit" id="submitAddPlaceBtn" class="btn btn-emerald btn-block" data-i18n="submitPlaceBtn">Submit Place for Approval</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=25"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=20").catch(function () {});
+        navigator.serviceWorker.register("./sw.js?v=25").catch(function () {});
       });
     }
   </script>
