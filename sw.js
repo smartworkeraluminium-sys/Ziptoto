@@ -1,14 +1,14 @@
-/* ZipToto v1.7 Service Worker — Network-First App Shell + Strict Live API Bypass */
+/* ZipToto v2.0 Service Worker — Network-First App Shell + Strict Live API Bypass */
 "use strict";
 
-const CACHE_NAME = "ziptoto-pwa-v19";
+const CACHE_NAME = "ziptoto-cache-v2.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./driver.html",
   "./admin.html",
-  "./style.css?v=19",
-  "./app.js?v=19",
+  "./style.css?v=20",
+  "./app.js?v=20",
   "./manifest.json",
   "./manifest-driver.json"
 ];
@@ -87,5 +87,22 @@ self.addEventListener("fetch", function (event) {
           return new Response("Offline", { status: 503, statusText: "Offline" });
         });
       })
+  );
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (clientList) {
+      for (let i = 0; i < clientList.length; i++) {
+        const client = clientList[i];
+        if (client.url && client.url.indexOf("driver.html") !== -1 && "focus" in client) {
+          return client.focus();
+        }
+      }
+      if (clients.openWindow) {
+        return clients.openWindow("./driver.html");
+      }
+    })
   );
 });

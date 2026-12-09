@@ -256,6 +256,10 @@
       newRideAlertTitle: "🔔 NEW RIDE REQUEST!",
       muteStopRingBtn: "Mute / Stop Ring",
       notifNewRideTitle: "New ZipToto Ride!",
+      pendingDebugDistNote: "{n} pending ride found ({km} km away — tap Update GPS if your location is wrong)",
+      pendingDebugDistNotePlural: "{n} pending rides found ({km} km away — tap Update GPS if your location is wrong)",
+      pendingDebugVehNote: "{n} pending ride found for another vehicle or seat count ({km} km away)",
+      pendingDebugVehNotePlural: "{n} pending rides found for another vehicle or seat count ({km} km away)",
       toastAlertsMuted: "Ringtone muted.",
       editBtn: "Edit",
       saveProfileBtn: "Save Profile (One-Time)",
@@ -582,6 +586,10 @@
       newRideAlertTitle: "🔔 নতুন রাইড রিকোয়েস্ট!",
       muteStopRingBtn: "মিউট / রিং বন্ধ",
       notifNewRideTitle: "নতুন ZipToto রাইড!",
+      pendingDebugDistNote: "{n}টি পেন্ডিং রাইড পাওয়া গেছে ({km} km দূরে — লোকেশন ভুল হলে Update GPS ট্যাপ করুন)",
+      pendingDebugDistNotePlural: "{n}টি পেন্ডিং রাইড পাওয়া গেছে ({km} km দূরে — লোকেশন ভুল হলে Update GPS ট্যাপ করুন)",
+      pendingDebugVehNote: "{n}টি পেন্ডিং রাইড অন্য গাড়ি বা সিটের জন্য পাওয়া গেছে ({km} km দূরে)",
+      pendingDebugVehNotePlural: "{n}টি পেন্ডিং রাইড অন্য গাড়ি বা সিটের জন্য পাওয়া গেছে ({km} km দূরে)",
       toastAlertsMuted: "রিংটোন বন্ধ করা হয়েছে।",
       editBtn: "এডিট",
       saveProfileBtn: "প্রোফাইল সেভ করুন (একবারই)",
@@ -908,6 +916,10 @@
       newRideAlertTitle: "🔔 नई राइड रिक्वेस्ट!",
       muteStopRingBtn: "म्यूट / रिंग बंद",
       notifNewRideTitle: "नई ZipToto राइड!",
+      pendingDebugDistNote: "{n} पेंडिंग राइड मिली ({km} km दूर — लोकेशन गलत हो तो Update GPS टैप करें)",
+      pendingDebugDistNotePlural: "{n} पेंडिंग राइड मिलीं ({km} km दूर — लोकेशन गलत हो तो Update GPS टैप करें)",
+      pendingDebugVehNote: "{n} पेंडिंग राइड दूसरे वाहन या सीट के लिए मिली ({km} km दूर)",
+      pendingDebugVehNotePlural: "{n} पेंडिंग राइड दूसरे वाहन या सीट के लिए मिलीं ({km} km दूर)",
       toastAlertsMuted: "रिंगटोन बंद कर दी गई।",
       editBtn: "एडिट",
       saveProfileBtn: "प्रोफ़ाइल सेव करें (एक बार)",
@@ -1174,6 +1186,7 @@
     pendingKycIdPhoto: "",
     passenger: loadJSON(STORAGE_KEYS.PASSENGER, { name: "", phone: "" }),
     editingPassengerProfile: false,
+    customerEditedPickup: false,
     dismissedCancelledRideId: null,
     skippedRideIds: loadJSON(STORAGE_KEYS.SKIPPED_RIDES, {}),
     rechargePanelOpen: false,
@@ -2892,7 +2905,7 @@
     } catch (_) {}
   }
 
-  function playRapidoDualToneChime() {
+  function playZipTotoDualToneChime() {
     if (!state.alertEngine.enabled) return;
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -2901,25 +2914,33 @@
       const ctx = state.alertEngine.audioCtx;
       if (ctx.state === "suspended") ctx.resume();
 
-      const now = ctx.currentTime;
-      const notes = [
-        { freq: 880, start: 0, dur: 0.14 },
-        { freq: 1174.66, start: 0.16, dur: 0.16 },
-        { freq: 1396.91, start: 0.35, dur: 0.24 }
-      ];
-      notes.forEach(function (n) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(n.freq, now + n.start);
-        gain.gain.setValueAtTime(0.001, now + n.start);
-        gain.gain.exponentialRampToValueAtTime(0.28, now + n.start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + n.start + n.dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + n.start);
-        osc.stop(now + n.start + n.dur + 0.02);
-      });
+      const scheduleNotes = function () {
+        const now = ctx.currentTime + 0.02;
+        const notes = [
+          { freq: 880, start: 0, dur: 0.14 },
+          { freq: 1174.66, start: 0.16, dur: 0.16 },
+          { freq: 1396.91, start: 0.35, dur: 0.24 }
+        ];
+        notes.forEach(function (n) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(n.freq, now + n.start);
+          gain.gain.setValueAtTime(0.001, now + n.start);
+          gain.gain.exponentialRampToValueAtTime(0.28, now + n.start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.start + n.dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.start);
+          osc.stop(now + n.start + n.dur + 0.02);
+        });
+      };
+
+      if (ctx.state === "suspended") {
+        ctx.resume().then(scheduleNotes).catch(scheduleNotes);
+      } else {
+        scheduleNotes();
+      }
     } catch (_) {}
 
     try {
@@ -2962,9 +2983,9 @@
     state.alertEngine.ringingRideId = r.id;
 
     if (state.alertEngine.enabled) {
-      playRapidoDualToneChime();
+      playZipTotoDualToneChime();
       state.alertEngine.ringInterval = setInterval(function () {
-        playRapidoDualToneChime();
+        playZipTotoDualToneChime();
       }, 2500);
 
       // Stop repeating ring after 25s timeout
@@ -2972,9 +2993,19 @@
         stopNewRideAlert(false);
       }, 25000);
 
-      // Browser Popup Notification
+      // Android PWA / Chrome Service Worker System Notification first, with desktop fallback
       try {
-        if ("Notification" in window && window.Notification && window.Notification.permission === "granted") {
+        if ("serviceWorker" in navigator && "Notification" in window && Notification.permission === "granted") {
+          navigator.serviceWorker.ready.then(function (reg) {
+            reg.showNotification(t("notifNewRideTitle"), {
+              body: summaryText,
+              vibrate: [300, 150, 300, 150, 400],
+              tag: "ziptoto-ride-" + r.id,
+              renotify: true,
+              requireInteraction: true
+            });
+          }).catch(function () {});
+        } else if ("Notification" in window && window.Notification && window.Notification.permission === "granted") {
           new window.Notification(t("notifNewRideTitle"), {
             body: summaryText
           });
@@ -3874,8 +3905,40 @@
       if (!drv.online) {
         reqList.innerHTML = '<div class="empty-state">' + escapeHtml(t("goOnlineToSee")) + "</div>";
       } else if (!nearbyRequests.length) {
+        const dLat = typeof drv.lat === "number" ? drv.lat : DEFAULT_CENTER.lat;
+        const dLng = typeof drv.lng === "number" ? drv.lng : DEFAULT_CENTER.lng;
+        const drvSeats = getDriverSeatCapacity(drv);
+        const unmatchedPending = state.rides.filter(function (r) {
+          return r.status === "pending" && !state.skippedRideIds[drv.id + "::" + r.id];
+        });
+        let debugHtml = "";
+        if (unmatchedPending.length > 0) {
+          const vehMatched = unmatchedPending.filter(function (r) {
+            return rideVehicleToDriverCategory(r.vehicle) === drv.vehicleType && drvSeats >= (Number(r.passengers) || 1);
+          });
+          const pool = vehMatched.length > 0 ? vehMatched : unmatchedPending;
+          let minDist = Infinity;
+          pool.forEach(function (r) {
+            if (r.pickup && typeof r.pickup.lat === "number" && typeof r.pickup.lng === "number") {
+              const dk = haversineKm(dLat, dLng, r.pickup.lat, r.pickup.lng);
+              if (dk < minDist) minDist = dk;
+            }
+          });
+          const kmText = isFinite(minDist) ? (Math.round(minDist * 10) / 10).toFixed(1) : "--";
+          const count = pool.length;
+          const noteKey = vehMatched.length > 0
+            ? (count === 1 ? "pendingDebugDistNote" : "pendingDebugDistNotePlural")
+            : (count === 1 ? "pendingDebugVehNote" : "pendingDebugVehNotePlural");
+          debugHtml =
+            '<div class="helper-text mt-4">' +
+            escapeHtml(t(noteKey, { n: count, km: kmText })) +
+            "</div>";
+        }
         reqList.innerHTML =
-          '<div class="empty-state">' + escapeHtml(t("noRequestsOnline", { km: radiusKm })) + "</div>";
+          '<div class="empty-state">' +
+          escapeHtml(t("noRequestsOnline", { km: radiusKm })) +
+          debugHtml +
+          "</div>";
       } else {
         reqList.innerHTML = nearbyRequests
           .map(function (entry) {
@@ -4723,7 +4786,7 @@
     }
 
     if ($("pickupInput")) {
-      $("pickupInput").addEventListener("input", function (e) { scheduleSearch(e.target.value, "pickup"); });
+      $("pickupInput").addEventListener("input", function (e) { state.customerEditedPickup = true; scheduleSearch(e.target.value, "pickup"); });
       $("pickupInput").addEventListener("keydown", function (e) {
         if (e.key === "Enter") {
           e.preventDefault();
@@ -5523,6 +5586,32 @@
       bindPassengerEvents();
       renderCurrentRole();
       initPassengerMap();
+
+      // Auto-detect customer's real GPS once on page load (if permitted) so pickup starts near them
+      if (navigator.geolocation && !getActivePassengerRide()) {
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            if (state.customerEditedPickup || getActivePassengerRide()) return;
+            const lat = Number(pos.coords.latitude.toFixed(5));
+            const lng = Number(pos.coords.longitude.toFixed(5));
+            const distToDrop = haversineKm(lat, lng, state.booking.drop.lat, state.booking.drop.lng);
+            if (isNaN(distToDrop) || distToDrop > 25) {
+              const nearDropLat = Number((lat + 0.005).toFixed(5));
+              const nearDropLng = Number((lng + 0.003).toFixed(5));
+              state.booking.drop = { lat: nearDropLat, lng: nearDropLng, label: nearDropLat + ", " + nearDropLng };
+              if ($("dropInput")) $("dropInput").value = state.booking.drop.label;
+              if (state.dropMarker) state.dropMarker.setLatLng([nearDropLat, nearDropLng]);
+            }
+            setLocationPoint("pickup", lat, lng, null);
+            if (state.map) state.map.setView([lat, lng], 15);
+            reverseGeocode(lat, lng, "pickup");
+          },
+          function () {
+            // Silent fallback to default center if GPS permission is denied or unavailable
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+        );
+      }
     } else if (state.role === "driver") {
       bindDriverEvents();
       renderCurrentRole();
