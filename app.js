@@ -4800,7 +4800,11 @@
         activeCard.classList.add("hidden");
         updateSearchingRadarUI(null);
         if ($("bookingBottomSheet")) $("bookingBottomSheet").classList.remove("hidden");
-        if ($("bookingStep2Panel")) $("bookingStep2Panel").classList.toggle("hidden", !state.dropSelected);
+        const hasValidPickup = Boolean(state.booking.pickup && typeof state.booking.pickup.lat === "number" && typeof state.booking.pickup.lng === "number");
+        const hasValidDrop = Boolean(state.booking.drop && typeof state.booking.drop.lat === "number" && typeof state.booking.drop.lng === "number");
+        const hasDropText = Boolean($("dropInput") && $("dropInput").value.trim().length > 0);
+        const showStep2 = Boolean(state.dropSelected || (hasValidPickup && hasValidDrop && hasDropText));
+        if ($("bookingStep2Panel")) $("bookingStep2Panel").classList.toggle("hidden", !showStep2);
         if ($("passengerHistoryCard")) $("passengerHistoryCard").classList.remove("hidden");
       }
     }
@@ -5977,6 +5981,58 @@
   }
 
   function bindPassengerEvents() {
+    document.querySelectorAll("[data-sched-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.booking.isScheduled = btn.dataset.schedMode === "later";
+        if (state.booking.isScheduled) {
+          initScheduleDefaults();
+        }
+        syncScheduleSelectorUI();
+      });
+    });
+
+    document.querySelectorAll("[data-sched-day]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const day = btn.dataset.schedDay;
+        state.booking.scheduleDay = day;
+        const now = new Date();
+        if (day === "today") {
+          state.booking.scheduledDateStr = toLocalDateStr(now);
+          if ($("schedDateInput")) $("schedDateInput").value = state.booking.scheduledDateStr;
+        } else if (day === "tomorrow") {
+          state.booking.scheduledDateStr = toLocalDateStr(new Date(now.getTime() + 86400000));
+          if ($("schedDateInput")) $("schedDateInput").value = state.booking.scheduledDateStr;
+        } else if ($("schedDateInput")) {
+          $("schedDateInput").focus();
+          if (typeof $("schedDateInput").showPicker === "function") {
+            try { $("schedDateInput").showPicker(); } catch (_) {}
+          }
+        }
+        syncScheduleSelectorUI();
+      });
+    });
+
+    if ($("schedDateInput")) {
+      $("schedDateInput").addEventListener("change", function () {
+        const val = $("schedDateInput").value;
+        state.booking.scheduledDateStr = val;
+        const now = new Date();
+        const todayStr = toLocalDateStr(now);
+        const tomStr = toLocalDateStr(new Date(now.getTime() + 86400000));
+        state.booking.scheduleDay = val === todayStr ? "today" : (val === tomStr ? "tomorrow" : "custom");
+        syncScheduleSelectorUI();
+      });
+    }
+
+    if ($("schedTimeInput")) {
+      $("schedTimeInput").addEventListener("change", function () {
+        state.booking.scheduledTimeStr = $("schedTimeInput").value;
+        syncScheduleSelectorUI();
+      });
+    }
+
+    initScheduleDefaults();
+
     if ($("mapModePickupBtn")) {
       $("mapModePickupBtn").addEventListener("click", function () {
         state.mapMode = "pickup";
@@ -6182,6 +6238,8 @@
         });
         if (!activeRide) return;
         activeRide.status = "cancelled";
+        activeRide.cancelledAt = Date.now();
+        activeRide.cancelledBy = "passenger";
         persistAllLocal();
         syncDocToCloud("ziptoto_rides", activeRide.id, activeRide);
         renderCurrentRole();
@@ -6635,58 +6693,6 @@
         showToast(t("toastDriverArrived"));
       });
     }
-
-    document.querySelectorAll("[data-sched-mode]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        state.booking.isScheduled = btn.dataset.schedMode === "later";
-        if (state.booking.isScheduled) {
-          initScheduleDefaults();
-        }
-        syncScheduleSelectorUI();
-      });
-    });
-
-    document.querySelectorAll("[data-sched-day]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const day = btn.dataset.schedDay;
-        state.booking.scheduleDay = day;
-        const now = new Date();
-        if (day === "today") {
-          state.booking.scheduledDateStr = toLocalDateStr(now);
-          if ($("schedDateInput")) $("schedDateInput").value = state.booking.scheduledDateStr;
-        } else if (day === "tomorrow") {
-          state.booking.scheduledDateStr = toLocalDateStr(new Date(now.getTime() + 86400000));
-          if ($("schedDateInput")) $("schedDateInput").value = state.booking.scheduledDateStr;
-        } else if ($("schedDateInput")) {
-          $("schedDateInput").focus();
-          if (typeof $("schedDateInput").showPicker === "function") {
-            try { $("schedDateInput").showPicker(); } catch (_) {}
-          }
-        }
-        syncScheduleSelectorUI();
-      });
-    });
-
-    if ($("schedDateInput")) {
-      $("schedDateInput").addEventListener("change", function () {
-        const val = $("schedDateInput").value;
-        state.booking.scheduledDateStr = val;
-        const now = new Date();
-        const todayStr = toLocalDateStr(now);
-        const tomStr = toLocalDateStr(new Date(now.getTime() + 86400000));
-        state.booking.scheduleDay = val === todayStr ? "today" : (val === tomStr ? "tomorrow" : "custom");
-        syncScheduleSelectorUI();
-      });
-    }
-
-    if ($("schedTimeInput")) {
-      $("schedTimeInput").addEventListener("change", function () {
-        state.booking.scheduledTimeStr = $("schedTimeInput").value;
-        syncScheduleSelectorUI();
-      });
-    }
-
-    initScheduleDefaults();
 
     if ($("driverChangePwBtn")) {
       $("driverChangePwBtn").addEventListener("click", function () {

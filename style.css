@@ -66,9 +66,10 @@ body {
   margin: 0 auto;
   padding: 10px 14px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px 10px;
 }
 
 .brand {
@@ -2572,4 +2573,35 @@ body {
 
 .forgot-pw-row {
   text-align: center;
+}
+
+/* ===================== v3.5 MOBILE HEADER WRAP FIX (MATTE UI) ===================== */
+.brand {
+  flex: 0 0 auto;
+}
+
+.header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 560px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .header-right {
+    justify-content: flex-end;
+  }
+  .cust-header-chip {
+    order: 3;
+    max-width: 100%;
+    padding: 4px 10px;
+    font-size: 0.76rem;
+  }
 }
