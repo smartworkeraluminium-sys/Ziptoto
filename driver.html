@@ -14,9 +14,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="ZipToto Captain" />
   <link rel="manifest" href="./manifest-driver.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect x='6' y='6' width='180' height='180' rx='38' fill='%2318181B' stroke='%23059669' stroke-width='12'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='82' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect x='6' y='6' width='180' height='180' rx='38' fill='%2318181B' stroke='%23059669' stroke-width='12'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='82' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=36" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-driver-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-driver-192.png" />
+  <link rel="stylesheet" href="style.css?v=41" />
 </head>
 <body data-app-role="driver">
   <!-- Top Sticky Header (Driver / Captain App Only) -->
@@ -54,7 +54,7 @@
       </div>
       <div class="pwa-banner-actions">
         <button type="button" id="pwaInstallNowBtn" class="btn btn-emerald btn-xs" data-i18n="installNowBtn">Install Now</button>
-        <button type="button" id="pwaInstallDismissBtn" class="btn btn-ghost btn-xs" aria-label="Dismiss">✕</button>
+        <button type="button" id="pwaInstallDismissBtn" class="btn btn-ghost btn-xs" aria-label="Dismiss"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
     </div>
     <section id="viewDriver" class="role-view active">
@@ -77,12 +77,12 @@
             <label for="loginDriverPin" class="field-label" data-i18n="driverPasswordLabel">Password</label>
             <div class="password-input-wrap">
               <input type="password" id="loginDriverPin" class="input" maxlength="20" required autocomplete="current-password" data-i18n-placeholder="passwordPlaceholder" placeholder="Enter password (6-20 chars)" />
-              <button type="button" class="pw-eye-btn" data-toggle-pw="loginDriverPin" aria-label="Show or hide password">👁️</button>
+              <button type="button" class="pw-eye-btn" data-toggle-pw="loginDriverPin" aria-label="Show or hide password"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
             </div>
           </div>
           <button type="submit" class="btn btn-emerald btn-block btn-lg" data-i18n="driverLoginBtn">Login to Rider App</button>
           <div class="forgot-pw-row mt-10">
-            <a href="tel:9239413517" class="btn btn-outline btn-sm btn-block" data-i18n="callAdminResetBtn">📞 Forgot Password? Call Admin (9239413517)</a>
+            <a href="tel:9239413517" class="btn btn-outline btn-sm btn-block" data-i18n="callAdminResetBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Forgot Password? Call Admin (9239413517)</a>
           </div>
         </form>
 
@@ -106,7 +106,7 @@
               <label for="regDriverPin" class="field-label" data-i18n="createPasswordLabel">Create Password (6-20 chars)</label>
               <div class="password-input-wrap">
                 <input type="password" id="regDriverPin" class="input" minlength="6" maxlength="20" required autocomplete="new-password" data-i18n-placeholder="newPasswordPlaceholder" placeholder="Letters &amp; numbers (6-20 chars)" />
-                <button type="button" class="pw-eye-btn" data-toggle-pw="regDriverPin" aria-label="Show or hide password">👁️</button>
+                <button type="button" class="pw-eye-btn" data-toggle-pw="regDriverPin" aria-label="Show or hide password"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
               </div>
             </div>
             <div class="field-group">
@@ -169,7 +169,7 @@
         <!-- Prominent Flashing New Ride Request Banner -->
         <div id="driverNewRideBanner" class="new-ride-banner hidden" role="alert" aria-live="assertive">
           <div class="new-ride-banner-left">
-            <div class="new-ride-banner-title" data-i18n="newRideAlertTitle">🔔 NEW RIDE REQUEST!</div>
+            <div class="new-ride-banner-title" data-i18n="newRideAlertTitle"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg> NEW RIDE REQUEST!</div>
             <div id="driverNewRideBannerDetail" class="new-ride-banner-detail">—</div>
           </div>
           <button type="button" id="driverMuteRingBtn" class="btn btn-charcoal btn-xs" data-i18n="muteStopRingBtn">Mute / Stop Ring</button>
@@ -239,10 +239,10 @@
             <div class="inline-actions mt-10">
               <button type="button" id="driverAlertToggleBtn" class="btn btn-emerald btn-xs" data-i18n="soundAlertsOn">Sound &amp; Alerts: ON</button>
               <button type="button" id="driverUpdateGpsBtn" class="btn btn-outline btn-xs" data-i18n="updateDriverGps">Update My GPS</button>
-              <button type="button" id="openAddPlaceBtn" class="btn btn-outline btn-xs" data-i18n="addMissingPlaceBtn">➕ Add Missing Place</button>
-              <button type="button" id="driverRecordRoadBtn" class="btn btn-outline btn-xs" data-i18n="recordRoadBtn">🛣️ Record Road</button>
+              <button type="button" id="openAddPlaceBtn" class="btn btn-outline btn-xs" data-i18n="addMissingPlaceBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add Missing Place</button>
+              <button type="button" id="driverRecordRoadBtn" class="btn btn-outline btn-xs" data-i18n="recordRoadBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20L9 4M18 20L15 4M12 6v2M12 11v2M12 16v3"/></svg> Record Road</button>
               <button type="button" id="driverToggleRechargeBtn" class="btn btn-outline btn-xs" data-i18n="passRechargeBtn">Pass &amp; Recharge</button>
-              <button type="button" id="driverChangePwBtn" class="btn btn-outline btn-xs" data-i18n="changePasswordBtn">🔑 Change Password</button>
+              <button type="button" id="driverChangePwBtn" class="btn btn-outline btn-xs" data-i18n="changePasswordBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l9-9M17 5l2 2M14.5 7.5l2 2"/></svg> Change Password</button>
               <button type="button" id="driverQrStickerBtn" class="btn btn-emerald btn-xs" data-i18n="downloadQrStickerBtn">Download Toto QR Sticker (PNG)</button>
             </div>
           </div>
@@ -255,15 +255,15 @@
             <span id="dRideStatusBadge" class="status-pill accepted">Accepted</span>
           </div>
 
-          <div id="dRideCapacityPill" class="capacity-summary-pill mt-10">👥 1 Passenger • Toto Reserve (5 Seats)</div>
-          <div id="dScheduledRideBanner" class="sched-ride-banner hidden mt-8">📅 Scheduled: —</div>
+          <div id="dRideCapacityPill" class="capacity-summary-pill mt-10"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 19h5.5a4.5 4.5 0 0 0-3.5-4.3"/></svg> 1 Passenger • Toto Reserve (5 Seats)</div>
+          <div id="dScheduledRideBanner" class="sched-ride-banner hidden mt-8"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg> Scheduled: —</div>
 
           <!-- Rider Live Navigation Map -->
           <div id="driverNavMapWrap" class="driver-nav-wrap mt-10">
             <div class="driver-nav-header">
               <span id="driverNavPhaseBadge" class="status-pill accepted">Phase 1: To Pickup</span>
               <div class="inline-actions">
-                <button type="button" id="driverNavFullscreenBtn" class="btn btn-emerald btn-xs" data-i18n="fullScreenBtn">⛶ Full Screen</button>
+                <button type="button" id="driverNavFullscreenBtn" class="btn btn-emerald btn-xs" data-i18n="fullScreenBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Full Screen</button>
                 <button type="button" id="driverNavSatToggleBtn" class="btn btn-outline btn-xs" data-i18n="satelliteViewBtn">Satellite</button>
                 <button type="button" id="driverGoogleEmbedToggleBtn" class="btn btn-charcoal btn-xs" data-i18n="googleEmbedFreeBtn">Google Map (Free View)</button>
                 <span id="driverNavEngineBadge" class="muted-pill">OSRM Free Nav</span>
@@ -282,7 +282,7 @@
                   <div id="driverFsTurnText" class="fs-turn-text">Calculating fastest route...</div>
                   <div id="driverFsEtaText" class="fs-eta-text">-- km • -- min</div>
                 </div>
-                <button type="button" id="driverFsExitBtn" class="btn btn-outline btn-xs fs-exit-btn" data-i18n="exitFullscreenBtn">✕ Exit</button>
+                <button type="button" id="driverFsExitBtn" class="btn btn-outline btn-xs fs-exit-btn" data-i18n="exitFullscreenBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg> Exit</button>
               </div>
             </div>
 
@@ -321,7 +321,7 @@
               <div id="dRidePassengerName" class="driver-name">—</div>
               <div id="dRideFareMeta" class="driver-meta">—</div>
             </div>
-            <span class="muted-pill" data-i18n="phoneHiddenBadge">🔒 Phone Hidden</span>
+            <span class="muted-pill" data-i18n="phoneHiddenBadge"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Phone Hidden</span>
           </div>
 
           <div class="row-2col mt-10">
@@ -331,7 +331,7 @@
 
                     <!-- Scheduled Ride Arrival Gate (Reveals OTP once Rider arrives) -->
           <div id="dArrivedAtPickupBox" class="mt-12 hidden">
-            <button type="button" id="dArrivedAtPickupBtn" class="btn btn-emerald btn-block btn-lg" data-i18n="arrivedAtPickupBtn">📍 I've Arrived at Pickup</button>
+            <button type="button" id="dArrivedAtPickupBtn" class="btn btn-emerald btn-block btn-lg" data-i18n="arrivedAtPickupBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> I've Arrived at Pickup</button>
           </div>
 
           <!-- OTP Verification Box -->
@@ -389,7 +389,7 @@
         <div id="driverRechargeCard" class="card hidden">
           <div class="card-header-row">
             <h2 class="card-title mb-0" data-i18n="rechargePassTitle">Recharge Daily / Weekly Pass or Wallet</h2>
-            <button type="button" id="closeDriverRechargeBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+            <button type="button" id="closeDriverRechargeBtn" class="btn btn-ghost btn-xs" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
           </div>
           <p class="helper-text mt-4" data-i18n="rechargeSubtitle">Pay Admin UPI ID and submit your 12-digit UTR / Transaction ID for 1-tap approval.</p>
 
@@ -440,7 +440,7 @@
     <div class="modal-card">
       <div class="card-header-row">
         <h3 id="qrModalTitle" class="card-title mb-0" data-i18n="qrModalTitle">Printable Toto QR Sticker</h3>
-        <button type="button" id="closeQrModalBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+        <button type="button" id="closeQrModalBtn" class="btn btn-ghost btn-xs" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="qr-preview-wrap">
         <canvas id="qrStickerCanvas" width="900" height="1180"></canvas>
@@ -457,10 +457,10 @@
     <div class="modal-card">
       <div class="card-header-row">
         <h3 id="addPlaceModalTitle" class="card-title mb-0" data-i18n="addMissingPlaceTitle">Add Missing Place / Shop</h3>
-        <button type="button" id="closeAddPlaceModalBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+        <button type="button" id="closeAddPlaceModalBtn" class="btn btn-ghost btn-xs" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="coords-preview-row mt-10">
-        <span id="addPlaceCoordsText" class="muted-pill">📍 0.00000, 0.00000</span>
+        <span id="addPlaceCoordsText" class="muted-pill"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> 0.00000, 0.00000</span>
         <button type="button" id="addPlaceUseGpsBtn" class="btn btn-outline btn-xs" data-i18n="detectGps">Use GPS</button>
       </div>
       <div id="addPlaceGpsStatus" class="helper-text mt-6" data-i18n="detectingLiveGps">Detecting live GPS...</div>
@@ -494,7 +494,7 @@
     <div class="modal-card modal-card-lg">
       <div class="card-header-row">
         <h3 id="privacyModalTitle" class="card-title mb-0" data-i18n="privacyModalTitle">ZipToto Privacy Policy &amp; Terms</h3>
-        <button type="button" id="closePrivacyModalBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+        <button type="button" id="closePrivacyModalBtn" class="btn btn-ghost btn-xs" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div id="privacyModalBody" class="legal-modal-scroll mt-10"></div>
       <div class="inline-actions mt-12">
@@ -510,7 +510,7 @@
     <div class="modal-card">
       <div class="card-header-row">
         <h3 id="changePwModalTitle" class="card-title mb-0" data-i18n="changePasswordTitle">Change Password</h3>
-        <button type="button" id="closeChangePwBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+        <button type="button" id="closeChangePwBtn" class="btn btn-ghost btn-xs" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div id="drvForcePwBanner" class="sched-ride-banner hidden mt-8" data-i18n="mustChangePwBanner">Admin reset your password. Please set your own new password (6-20 chars) before going online.</div>
       <form id="driverChangePwForm" class="mt-12">
@@ -518,21 +518,21 @@
           <label for="drvCurPwInput" class="field-label" data-i18n="currentPasswordLabel">Current Password</label>
           <div class="password-input-wrap">
             <input type="password" id="drvCurPwInput" class="input" maxlength="20" autocomplete="current-password" />
-            <button type="button" class="pw-eye-btn" data-toggle-pw="drvCurPwInput" aria-label="Show or hide password">👁️</button>
+            <button type="button" class="pw-eye-btn" data-toggle-pw="drvCurPwInput" aria-label="Show or hide password"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
           </div>
         </div>
         <div class="field-group">
           <label for="drvNewPwInput" class="field-label" data-i18n="newPasswordLabel">New Password (6-20 chars)</label>
           <div class="password-input-wrap">
             <input type="password" id="drvNewPwInput" class="input" minlength="6" maxlength="20" required autocomplete="new-password" data-i18n-placeholder="newPasswordPlaceholder" placeholder="Letters &amp; numbers (6-20 chars)" />
-            <button type="button" class="pw-eye-btn" data-toggle-pw="drvNewPwInput" aria-label="Show or hide password">👁️</button>
+            <button type="button" class="pw-eye-btn" data-toggle-pw="drvNewPwInput" aria-label="Show or hide password"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
           </div>
         </div>
         <div class="field-group">
           <label for="drvConfirmPwInput" class="field-label" data-i18n="confirmPasswordLabel">Confirm New Password</label>
           <div class="password-input-wrap">
             <input type="password" id="drvConfirmPwInput" class="input" minlength="6" maxlength="20" required autocomplete="new-password" data-i18n-placeholder="confirmPasswordPlaceholder" placeholder="Re-enter new password" />
-            <button type="button" class="pw-eye-btn" data-toggle-pw="drvConfirmPwInput" aria-label="Show or hide password">👁️</button>
+            <button type="button" class="pw-eye-btn" data-toggle-pw="drvConfirmPwInput" aria-label="Show or hide password"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
           </div>
         </div>
         <button type="submit" class="btn btn-emerald btn-block btn-lg" data-i18n="saveNewPasswordBtn">Save New Password</button>
@@ -544,11 +544,11 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="app.js?v=36"></script>
+  <script src="app.js?v=41"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=36").catch(function () {});
+        navigator.serviceWorker.register("./sw.js?v=41").catch(function () {});
       });
     }
   </script>

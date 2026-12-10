@@ -14,9 +14,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="ZipToto" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=36" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <link rel="stylesheet" href="style.css?v=41" />
 </head>
 <body data-app-role="passenger">
   <!-- Top Sticky Header -->
@@ -31,7 +31,7 @@
       </div>
       <div class="header-right">
         <button type="button" id="customerHeaderChip" class="cust-header-chip hidden" title="Switch or Edit Account">
-          <span id="customerHeaderName">👤 —</span>
+          <span id="customerHeaderName"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg> —</span>
           <span class="cust-chip-sep">•</span>
           <span data-i18n="switchLogoutShort">Switch</span>
         </button>
@@ -59,7 +59,7 @@
       </div>
       <div class="pwa-banner-actions">
         <button type="button" id="pwaInstallNowBtn" class="btn btn-emerald btn-xs" data-i18n="installNowBtn">Install Now</button>
-        <button type="button" id="pwaInstallDismissBtn" class="btn btn-ghost btn-xs" aria-label="Dismiss">✕</button>
+        <button type="button" id="pwaInstallDismissBtn" class="btn btn-ghost btn-xs" aria-label="Dismiss"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
     </div>
 
@@ -109,9 +109,9 @@
           </div>
         </div>
 
-        <div id="pRideCapacityPill" class="capacity-summary-pill">👥 1 Passenger • Toto Reserve (5 Seats)</div>
+        <div id="pRideCapacityPill" class="capacity-summary-pill"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 19h5.5a4.5 4.5 0 0 0-3.5-4.3"/></svg> 1 Passenger • Toto Reserve (5 Seats)</div>
 
-        <div id="pScheduledRideBanner" class="sched-ride-banner hidden">📅 Scheduled: —</div>
+        <div id="pScheduledRideBanner" class="sched-ride-banner hidden"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg> Scheduled: —</div>
 
         <div class="ride-route-summary">
           <div class="route-point">
@@ -141,12 +141,12 @@
                 <span class="verified-chip" data-i18n="verifiedDriver">Admin Verified</span>
               </div>
               <div id="pDriverVehicle" class="driver-meta">—</div>
-              <div id="pDriverLiveEtaBadge" class="live-eta-badge mt-6">🛵 —</div>
+              <div id="pDriverLiveEtaBadge" class="live-eta-badge mt-6"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="17" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/><path d="M9 17h5l2-6h3M15 6h3l1 5M5 14h6l2-4"/></svg> —</div>
               <div id="pDriverLiveTrackHint" class="live-track-hint" data-i18n="liveArrowTrackingHint">Live vehicle arrow active on map below</div>
             </div>
           </div>
           <div class="driver-verified-actions">
-            <button type="button" id="pTrackDriverBtn" class="btn btn-charcoal btn-sm" data-i18n="trackRiderBtn">📍 Track Rider</button>
+            <button type="button" id="pTrackDriverBtn" class="btn btn-charcoal btn-sm" data-i18n="trackRiderBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> Track Rider</button>
             <a id="pCallDriverBtn" href="tel:" class="btn btn-emerald btn-sm" data-i18n="callDriver">Call Rider</a>
           </div>
         </div>
@@ -219,7 +219,7 @@
               <button type="button" id="mapModeDropBtn" class="chip-btn" data-i18n="tapSetDrop">Tap: Drop</button>
             </div>
             <div class="map-right-tools">
-              <button type="button" id="openAddPlaceBtn" class="btn btn-outline btn-xs" data-i18n="addMissingPlaceBtn">➕ Add Missing Place</button>
+              <button type="button" id="openAddPlaceBtn" class="btn btn-outline btn-xs" data-i18n="addMissingPlaceBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add Missing Place</button>
               <button type="button" id="mapLayerToggleBtn" class="btn btn-outline btn-xs" data-i18n="satelliteViewBtn">Satellite</button>
               <button type="button" id="detectGpsBtn" class="btn btn-emerald btn-xs" data-i18n="detectGps">Use GPS</button>
             </div>
@@ -252,10 +252,10 @@
           <!-- Dismissible GPS Off / Denied Prompt Banner -->
           <div id="gpsOffPromptBanner" class="gps-prompt-banner hidden" role="alert">
             <div class="gps-prompt-top">
-              <span class="gps-prompt-text" data-i18n="gpsOffBannerText">📍 Turn on Phone GPS to auto-detect your pickup</span>
-              <button type="button" id="gpsBannerDismissBtn" class="btn btn-ghost btn-xs" aria-label="Dismiss">✕</button>
+              <span class="gps-prompt-text" data-i18n="gpsOffBannerText"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> Turn on Phone GPS to auto-detect your pickup</span>
+              <button type="button" id="gpsBannerDismissBtn" class="btn btn-ghost btn-xs" aria-label="Dismiss"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             </div>
-            <button type="button" id="gpsRetryDetectBtn" class="btn btn-emerald btn-sm btn-block mt-8" data-i18n="detectMyLocationBtn">📍 Detect My Location</button>
+            <button type="button" id="gpsRetryDetectBtn" class="btn btn-emerald btn-sm btn-block mt-8" data-i18n="detectMyLocationBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> Detect My Location</button>
           </div>
 
           <div class="field-group autocomplete-wrap mb-10">
@@ -267,14 +267,14 @@
               <input type="text" id="pickupInput" class="input" data-i18n-placeholder="pickupPlaceholder" placeholder="Search village, para, station or tap map..." autocomplete="off" />
               <button type="button" id="searchPickupBtn" class="btn btn-outline btn-xs" data-i18n="searchBtn">Search</button>
             </div>
-            <div id="pickupGpsStatus" class="gps-detecting-status hidden" data-i18n="detectingLocationStatus">📍 Detecting your location...</div>
+            <div id="pickupGpsStatus" class="gps-detecting-status hidden" data-i18n="detectingLocationStatus"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> Detecting your location...</div>
             <div id="pickupSuggestions" class="suggestions-list hidden"></div>
           </div>
 
           <!-- Saved Places Quick Chips (Home / Shop) -->
           <div class="saved-places-row">
-            <button type="button" id="savedPlaceHomeBtn" class="saved-place-chip" data-saved-slot="home">🏠 <span data-i18n="savedHomeLabel">Home</span></button>
-            <button type="button" id="savedPlaceShopBtn" class="saved-place-chip" data-saved-slot="shop">🏪 <span data-i18n="savedShopLabel">Shop</span></button>
+            <button type="button" id="savedPlaceHomeBtn" class="saved-place-chip" data-saved-slot="home"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg> <span data-i18n="savedHomeLabel">Home</span></button>
+            <button type="button" id="savedPlaceShopBtn" class="saved-place-chip" data-saved-slot="shop"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg> <span data-i18n="savedShopLabel">Shop</span></button>
             <button type="button" id="saveCurrentHomeBtn" class="saved-place-set-btn" data-i18n="setHomeShort">+ Set Home</button>
             <button type="button" id="saveCurrentShopBtn" class="saved-place-set-btn" data-i18n="setShopShort">+ Set Shop</button>
           </div>
@@ -300,7 +300,7 @@
 
           <!-- Hidden compatibility profile bar/form (kept intact for profile edits) -->
           <div id="passengerSavedProfileBar" class="saved-profile-bar hidden mt-10">
-            <span id="passengerSavedProfileText" class="saved-profile-text">👤 —</span>
+            <span id="passengerSavedProfileText" class="saved-profile-text"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg> —</span>
             <button type="button" id="editPassengerProfileBtn" class="btn btn-outline btn-xs" data-i18n="editBtn">Edit</button>
           </div>
           <div id="passengerProfileFormBox" class="hidden mt-10">
@@ -325,7 +325,7 @@
             <div class="pax-selector-box">
               <div class="pax-selector-head">
                 <span class="pax-title" data-i18n="howManyPaxLabel">How many passengers?</span>
-                <span id="paxCountSelectedPill" class="muted-pill">👥 1 Passenger</span>
+                <span id="paxCountSelectedPill" class="muted-pill"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 19h5.5a4.5 4.5 0 0 0-3.5-4.3"/></svg> 1 Passenger</span>
               </div>
               <div id="paxPillRow" class="pax-pill-row" role="group" aria-label="Passenger Count">
                 <button type="button" class="pax-pill active" data-pax="1">1</button>
@@ -346,7 +346,7 @@
               <button type="button" class="vehicle-card" data-vehicle="bike">
                 <div class="vehicle-top">
                   <span class="vehicle-name-wrap">
-                    <span class="vehicle-name" data-i18n="vBike">Bike</span>
+                    <svg class="ui-icon vehicle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h4l3-6h2.5M14 7h3l1 4M6 14.5l4-3.5h4"/></svg><span class="vehicle-name" data-i18n="vBike">Bike</span>
                     <span id="bestBadgeBike" class="best-value-badge hidden" data-i18n="bestValueBadge">Best Value</span>
                   </span>
                   <span class="vehicle-price" id="priceBike">₹15</span>
@@ -361,7 +361,8 @@
               <button type="button" class="vehicle-card" data-vehicle="toto_shared">
                 <div class="vehicle-top">
                   <span class="vehicle-name-wrap">
-                    <span class="vehicle-name" data-i18n="vTotoShared">Toto Shared</span>
+                    <svg class="ui-icon vehicle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15V8a2 2 0 0 1 2-2h11l3 5v4"/><path d="M4 15h16M11 6v5M4 11h16"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></svg><span class="vehicle-name" data-i18n="vTotoShared">Toto Shared</span>
+                    <span class="min-pax-hint-badge" data-i18n="min2PaxHint">Min 2 Pax</span>
                     <span id="bestBadgeTotoShared" class="best-value-badge hidden" data-i18n="bestValueBadge">Best Value</span>
                   </span>
                   <span class="vehicle-price" id="priceTotoShared">₹15</span>
@@ -376,8 +377,7 @@
               <button type="button" class="vehicle-card active" data-vehicle="toto_reserve">
                 <div class="vehicle-top">
                   <span class="vehicle-name-wrap">
-                    <span class="vehicle-name" data-i18n="vTotoReserve">Toto Reserve</span>
-                    <span class="min-pax-hint-badge" data-i18n="min2PaxHint">Min 2 pax</span>
+                    <svg class="ui-icon vehicle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15V8a2 2 0 0 1 2-2h11l3 5v4"/><path d="M4 15h16M11 6v5M4 11h16"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></svg><span class="vehicle-name" data-i18n="vTotoReserve">Toto Reserve</span>
                     <span id="bestBadgeTotoReserve" class="best-value-badge hidden" data-i18n="bestValueBadge">Best Value</span>
                   </span>
                   <span class="vehicle-price" id="priceTotoReserve">₹30</span>
@@ -392,7 +392,7 @@
               <button type="button" class="vehicle-card" data-vehicle="auto">
                 <div class="vehicle-top">
                   <span class="vehicle-name-wrap">
-                    <span class="vehicle-name" data-i18n="vAuto">Auto</span>
+                    <svg class="ui-icon vehicle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15V9a3 3 0 0 1 3-3h9l4 5v4"/><path d="M4 15h16M13 6v5M4 11h16"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg><span class="vehicle-name" data-i18n="vAuto">Auto</span>
                     <span id="bestBadgeAuto" class="best-value-badge hidden" data-i18n="bestValueBadge">Best Value</span>
                   </span>
                   <span class="vehicle-price" id="priceAuto">₹40</span>
@@ -407,7 +407,7 @@
               <button type="button" class="vehicle-card" data-vehicle="car">
                 <div class="vehicle-top">
                   <span class="vehicle-name-wrap">
-                    <span class="vehicle-name" id="nameCarCard" data-i18n="vCar">Car</span>
+                    <svg class="ui-icon vehicle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l1.5-5A2 2 0 0 1 6.4 8.5h11.2a2 2 0 0 1 1.9 1.5L21 15v3h-2M5 18H3v-3h18"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></svg><span class="vehicle-name" id="nameCarCard" data-i18n="vCar">Car</span>
                     <span id="bestBadgeCar" class="best-value-badge hidden" data-i18n="bestValueBadge">Best Value</span>
                   </span>
                   <span class="vehicle-price" id="priceCar">₹80</span>
@@ -471,10 +471,13 @@
           <div class="card fare-card">
             <div class="card-header-row">
               <h2 class="card-title mb-0" data-i18n="fareBreakdownTitle">Transparent Fare Breakdown</h2>
-              <span id="nightChargeBadge" class="night-badge hidden" data-i18n="nightActiveBadge">Night Charge Active</span>
+              <div class="inline-actions">
+                <button type="button" id="openRateCardBtn" class="btn btn-outline btn-xs" data-i18n="viewRateCardBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"/></svg> Rate Card</button>
+                <span id="nightChargeBadge" class="night-badge hidden" data-i18n="nightActiveBadge">Night Charge Active</span>
+              </div>
             </div>
 
-            <div id="fbCapacitySummary" class="capacity-summary-pill mt-10">👥 1 Passenger • Toto Reserve (5 Seats)</div>
+            <div id="fbCapacitySummary" class="capacity-summary-pill mt-10"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 19h5.5a4.5 4.5 0 0 0-3.5-4.3"/></svg> 1 Passenger • Toto Reserve (5 Seats)</div>
 
             <div class="fare-rows">
               <div class="fare-row">
@@ -510,8 +513,8 @@
                         <!-- Ride Now vs Schedule Later Selector -->
             <div id="scheduleSelectorWrap" class="schedule-selector-wrap">
               <div class="segmented schedule-mode-toggle">
-                <button type="button" id="schedModeNowBtn" class="seg-btn active" data-sched-mode="now" data-i18n="rideNowBtn">⚡ Ride Now</button>
-                <button type="button" id="schedModeLaterBtn" class="seg-btn" data-sched-mode="later" data-i18n="scheduleLaterBtn">📅 Schedule Later</button>
+                <button type="button" id="schedModeNowBtn" class="seg-btn active" data-sched-mode="now" data-i18n="rideNowBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/></svg> Ride Now</button>
+                <button type="button" id="schedModeLaterBtn" class="seg-btn" data-sched-mode="later" data-i18n="scheduleLaterBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg> Schedule Later</button>
               </div>
 
               <div id="schedulePickerBox" class="schedule-picker-box hidden">
@@ -530,7 +533,7 @@
                     <input type="time" id="schedTimeInput" class="input" />
                   </div>
                 </div>
-                <div id="schedPreviewBadge" class="sched-preview-badge mt-8">📅 Scheduled: —</div>
+                <div id="schedPreviewBadge" class="sched-preview-badge mt-8"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg> Scheduled: —</div>
               </div>
             </div>
 
@@ -560,10 +563,10 @@
     <div class="modal-card">
       <div class="card-header-row">
         <h3 id="addPlaceModalTitle" class="card-title mb-0" data-i18n="addMissingPlaceTitle">Add Missing Place / Shop</h3>
-        <button type="button" id="closeAddPlaceModalBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+        <button type="button" id="closeAddPlaceModalBtn" class="btn btn-ghost btn-xs" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="coords-preview-row mt-10">
-        <span id="addPlaceCoordsText" class="muted-pill">📍 0.00000, 0.00000</span>
+        <span id="addPlaceCoordsText" class="muted-pill"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> 0.00000, 0.00000</span>
         <button type="button" id="addPlaceUseGpsBtn" class="btn btn-outline btn-xs" data-i18n="detectGps">Use GPS</button>
       </div>
       <div id="addPlaceGpsStatus" class="helper-text mt-6" data-i18n="detectingLiveGps">Detecting live GPS...</div>
@@ -596,7 +599,7 @@
     <div class="modal-card modal-card-lg">
       <div class="card-header-row">
         <h3 id="privacyModalTitle" class="card-title mb-0" data-i18n="privacyModalTitle">ZipToto Privacy Policy &amp; Terms</h3>
-        <button type="button" id="closePrivacyModalBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+        <button type="button" id="closePrivacyModalBtn" class="btn btn-ghost btn-xs" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div id="privacyModalBody" class="legal-modal-scroll mt-10"></div>
       <div class="inline-actions mt-12">
@@ -607,14 +610,27 @@
   </div>
 
   <!-- Toast Notification -->
+    <!-- Live Rate Card Modal -->
+  <div id="rateCardModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="rateCardModalTitle">
+    <div class="modal-card">
+      <div class="card-header-row">
+        <h3 id="rateCardModalTitle" class="card-title mb-0" data-i18n="rateCardTitle"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"/></svg> ZipToto Live Rate Card</h3>
+        <button type="button" id="closeRateCardBtn" class="btn btn-ghost btn-xs" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <p class="helper-text mt-6" data-i18n="rateCardSub">Current transparent fares synced live from ZipToto Admin.</p>
+      <div id="rateCardBody" class="rate-card-list mt-10"></div>
+      <button type="button" id="closeRateCardBottomBtn" class="btn btn-charcoal btn-sm btn-block mt-12" data-i18n="closeBtn">Close</button>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=36"></script>
+  <script src="app.js?v=41"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=36").catch(function () {});
+        navigator.serviceWorker.register("./sw.js?v=41").catch(function () {});
       });
     }
   </script>

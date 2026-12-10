@@ -12,9 +12,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='84' font-weight='700' fill='%23FFFFFF' letter-spacing='2'%3EZT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=36" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <link rel="stylesheet" href="style.css?v=41" />
 </head>
 <body data-app-role="admin">
   <!-- Top Sticky Header (Owner Office / Admin Portal Only) -->
@@ -48,7 +48,7 @@
         <form id="adminPinForm" class="pin-form">
           <div class="password-input-wrap" style="flex:1;">
             <input type="password" id="adminPinInput" class="input" maxlength="20" autocomplete="current-password" data-i18n-placeholder="adminPasswordPlaceholder" placeholder="Enter Admin Password" required />
-            <button type="button" class="pw-eye-btn" data-toggle-pw="adminPinInput" aria-label="Show or hide password">👁️</button>
+            <button type="button" class="pw-eye-btn" data-toggle-pw="adminPinInput" aria-label="Show or hide password"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
           </div>
           <button type="submit" class="btn btn-charcoal" data-i18n="unlockBtn">Unlock</button>
         </form>
@@ -181,7 +181,10 @@
 
         <!-- Admin Tab: Fares, Nearby Dispatch & Pass Settings -->
         <div id="adminPaneFares" class="card admin-pane hidden">
-          <h3 class="sub-title" data-i18n="fareSettingsTitle">Door-to-Door Fare, Dispatch &amp; Pickup Charge Engine</h3>
+          <div class="card-header-row">
+            <h3 class="sub-title mb-0" data-i18n="fareSettingsTitle">Door-to-Door Fare, Dispatch &amp; Pickup Charge Engine</h3>
+            <button type="button" id="applyRecommendedFaresBtn" class="btn btn-charcoal btn-xs" data-i18n="applyRecommendedFaresBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/></svg> Apply Recommended Fares</button>
+          </div>
           <form id="adminFareForm" novalidate>
             <div class="settings-section">
               <div class="settings-heading" data-i18n="smartDispatchHeading">Nearby-Only Smart Ride Dispatch</div>
@@ -385,7 +388,7 @@
                   <label for="cfgAdminPin" class="field-label" data-i18n="adminPasswordLabel">New Admin Password (6-20 chars)</label>
                   <div class="password-input-wrap">
                     <input type="password" id="cfgAdminPin" class="input" maxlength="20" autocomplete="new-password" data-i18n-placeholder="adminNewPasswordPlaceholder" placeholder="Leave blank to keep current" />
-                    <button type="button" class="pw-eye-btn" data-toggle-pw="cfgAdminPin" aria-label="Show or hide password">👁️</button>
+                    <button type="button" class="pw-eye-btn" data-toggle-pw="cfgAdminPin" aria-label="Show or hide password"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
                   </div>
                 </div>
               </div>
@@ -438,7 +441,7 @@
     <div class="modal-card">
       <div class="card-header-row">
         <h3 id="qrModalTitle" class="card-title mb-0" data-i18n="qrModalTitle">Printable Toto QR Sticker</h3>
-        <button type="button" id="closeQrModalBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+        <button type="button" id="closeQrModalBtn" class="btn btn-ghost btn-xs" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="qr-preview-wrap">
         <canvas id="qrStickerCanvas" width="900" height="1180"></canvas>
@@ -454,7 +457,7 @@
     <div class="modal-card">
       <div class="card-header-row">
         <h3 id="kycZoomTitle" class="card-title mb-0" data-i18n="kycZoomTitle">KYC Document Preview</h3>
-        <button type="button" id="closeKycZoomBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+        <button type="button" id="closeKycZoomBtn" class="btn btn-ghost btn-xs" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="kyc-zoom-wrap mt-10">
         <img id="kycZoomImg" class="kyc-zoom-img" alt="KYC Document" />
@@ -468,7 +471,7 @@
     <div class="modal-card">
       <div class="card-header-row">
         <h3 id="adminResetPwTitle" class="card-title mb-0" data-i18n="adminResetPwTitle">Reset Rider Password</h3>
-        <button type="button" id="closeAdminResetPwBtn" class="btn btn-ghost btn-xs" aria-label="Close">✕</button>
+        <button type="button" id="closeAdminResetPwBtn" class="btn btn-ghost btn-xs" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div id="adminResetTargetInfo" class="driver-meta mt-8">—</div>
       <form id="adminResetPwForm" class="mt-12">
@@ -477,9 +480,9 @@
           <label for="adminTempPwInput" class="field-label" data-i18n="tempPasswordLabel">Temporary Password (6-20 chars)</label>
           <div class="password-input-wrap">
             <input type="password" id="adminTempPwInput" class="input" minlength="6" maxlength="20" required data-i18n-placeholder="tempPasswordPlaceholder" placeholder="Set temporary password" />
-            <button type="button" class="pw-eye-btn" data-toggle-pw="adminTempPwInput" aria-label="Show or hide password">👁️</button>
+            <button type="button" class="pw-eye-btn" data-toggle-pw="adminTempPwInput" aria-label="Show or hide password"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
           </div>
-          <button type="button" id="adminGenTempPwBtn" class="btn btn-outline btn-xs mt-8" data-i18n="genTempPwBtn">🎲 Generate Temp Password</button>
+          <button type="button" id="adminGenTempPwBtn" class="btn btn-outline btn-xs mt-8" data-i18n="genTempPwBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="12" cy="12" r="1"/></svg> Generate Temp Password</button>
         </div>
         <p class="helper-text" data-i18n="tempPasswordHint">The Rider will be required to change this temporary password immediately after signing in.</p>
         <button type="submit" class="btn btn-emerald btn-block mt-10" data-i18n="saveTempPwBtn">Set Temporary Password</button>
@@ -491,11 +494,11 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="app.js?v=36"></script>
+  <script src="app.js?v=41"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=36").catch(function () {});
+        navigator.serviceWorker.register("./sw.js?v=41").catch(function () {});
       });
     }
   </script>
