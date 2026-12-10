@@ -18,7 +18,7 @@
   const I18N = {
     en: {
       brandSubtitle: "Local Door-to-Door Rides",
-      driverAppTag: "Captain",
+      driverAppTag: "Rider",
       driverAppSubtitle: "0% Commission Rider Partner",
       adminAppTag: "Admin Office",
       activeRideTitle: "Your Active Ride",
@@ -100,6 +100,41 @@
       min2PaxNote: "Min 2 Pax",
       applyRecommendedFaresBtn: "[[bolt]] Apply Recommended Fares",
       toastRecommendedFaresApplied: "Recommended Fare Schedule applied & saved to Cloud!",
+      settingsYouBtn: "You",
+      settingsBtn: "Settings",
+      customerSettingsTitle: "[[settings]] You & Settings",
+      driverSettingsTitle: "[[settings]] Rider Settings",
+      settingsMyProfile: "My Profile",
+      settingsRiderProfile: "Rider & Vehicle Profile",
+      settingsEditSwitchBtn: "[[user]] Edit / Switch",
+      logoutBtn: "[[logout]] Logout",
+      settingsLanguage: "Language",
+      settingsSavedPlaces: "Saved Places",
+      clearBtn: "Clear",
+      settingsNotSaved: "Not saved",
+      settingsQuickLinks: "Quick Links & Safety",
+      settingsRecentRidesBtn: "[[history]] Recent Rides",
+      settingsHelplineBtn: "[[phone]] Helpline",
+      settingsSosBtn: "[[shield]] Emergency SOS (112)",
+      settingsPrivacyTermsBtn: "[[lock]] Privacy Policy & Terms",
+      settingsPassTrialTitle: "0% Pass / Trial Status",
+      settingsRechargeShortcutBtn: "[[history]] Recharge & History",
+      settingsSoundLangTitle: "Sound Alerts & Language",
+      settingsSoundOn: "[[volume]] Sound Alerts: ON",
+      settingsSoundOff: "[[volumeOff]] Sound Alerts: OFF",
+      settingsToolsSupport: "Tools & Support",
+      settingsQrStickerBtn: "[[qr]] My QR Sticker",
+      toastSavedPlaceCleared: "Saved place cleared.",
+      toastCustomerLoggedOut: "Logged out. Sign in with any phone number.",
+      requestCustomerCallBtn: "[[phone]] Request Customer Call",
+      toastCallRequestSent: "Call request sent to customer",
+      callRequestBannerText: "[[phone]] Your Rider wants to confirm pickup — Tap to Call Rider",
+      qmDrvAtPickup: "I'm at pickup",
+      qmDrvCantFind: "Can't find location, please call me",
+      qmDrv2Min: "Reaching in 2 mins",
+      settingsNotLoggedIn: "Not signed in",
+      kycApprovedShort: "KYC Verified",
+      kycPendingShort: "KYC Pending",
       nightActiveBadge: "Night Charge Active",
       rideFareLabel: "Ride Fare",
       homePickupChargeLabel: "Home Pickup Charge",
@@ -110,7 +145,7 @@
       payUpi: "UPI",
       confirmBookingBtn: "Book Ride Now",
       recentRidesTitle: "Recent Rides",
-      driverProfileTitle: "Rider (Captain) Account",
+      driverProfileTitle: "Rider Account",
       newDriverBtn: "+ New Rider",
       selectDriverLabel: "Switch Active Rider Profile",
       registerDriverTitle: "Register New Rider (30-Day Free Trial)",
@@ -430,12 +465,12 @@
       toastCancelledByDriver: "Ride cancelled ({reason}). You are free for new rides.",
       toastProfileSaved: "Profile saved! You won't need to re-type next time.",
       driverLoginTab: "Rider Login",
-      driverRegisterTab: "New Captain + KYC",
-      driverLoginTitle: "Captain Sign In",
+      driverRegisterTab: "New Rider + KYC",
+      driverLoginTitle: "Rider Sign In",
       driverLoginHint: "Enter your registered 10-digit mobile number and 4-digit secret PIN.",
       driverPinLabel: "4-Digit Secret PIN",
-      driverLoginBtn: "Login to Captain App",
-      demoDriverLoginHint: "Demo Captain Login: 9830011223 (Toto 5-Seat) or 9830077665 (SUV 6-Seat) • PIN: 1234",
+      driverLoginBtn: "Login to Rider App",
+      demoDriverLoginHint: "Demo Rider Login: 9830011223 (Toto 5-Seat) or 9830077665 (SUV 6-Seat) • PIN: 1234",
       createPinLabel: "Create 4-Digit Login PIN",
       vehicleAndSeatsLabel: "Vehicle Type & Seats",
       optToto5: "Toto (5-Seat)",
@@ -458,7 +493,7 @@
       rejectSuspendBtn: "Reject / Suspend",
       viewSelfieBtn: "Selfie",
       viewIdBtn: "ID / License",
-      toastLoginSuccess: "Welcome back, Captain!",
+      toastLoginSuccess: "Welcome back, Rider!",
       toastLoginFailed: "Invalid mobile number or 4-digit PIN.",
       toastPhoneExists: "This mobile number is already registered. Please Login instead.",
       toastLoggedOut: "Logged out safely.",
@@ -471,7 +506,7 @@
       extraPerKmLabel: "Extra ₹/km",
       installCustomerTitle: "Install ZipToto App",
       installCustomerSub: "1-tap home screen booking & faster village rides",
-      installDriverTitle: "Install Captain App",
+      installDriverTitle: "Install Rider App",
       installDriverSub: "Instant ride alerts, live GPS & 1-tap home screen access",
       installNowBtn: "Install Now",
       installManualGuide: "Tap Browser Menu (⋮) → Add to Home Screen / Install App",
@@ -490,7 +525,7 @@
     },
     bn: {
       brandSubtitle: "বাড়ি থেকে গন্তব্যে লোকাল রাইড",
-      driverAppTag: "ক্যাপ্টেন",
+      driverAppTag: "রাইডার",
       driverAppSubtitle: "0% কমিশন রাইডার পার্টনার",
       adminAppTag: "অ্যাডমিন অফিস",
       activeRideTitle: "আপনার বর্তমান রাইড",
@@ -572,6 +607,41 @@
       min2PaxNote: "কমপক্ষে 2 জন",
       applyRecommendedFaresBtn: "[[bolt]] রেকমেন্ডেড ভাড়া সেট করুন",
       toastRecommendedFaresApplied: "নতুন রেকমেন্ডেড ভাড়া ক্লাউডে সেভ হয়েছে!",
+      settingsYouBtn: "আপনি",
+      settingsBtn: "সেটিংস",
+      customerSettingsTitle: "[[settings]] আপনি ও সেটিংস",
+      driverSettingsTitle: "[[settings]] রাইডার সেটিংস",
+      settingsMyProfile: "আমার প্রোফাইল",
+      settingsRiderProfile: "রাইডার ও গাড়ির প্রোফাইল",
+      settingsEditSwitchBtn: "[[user]] এডিট / বদলান",
+      logoutBtn: "[[logout]] লগআউট",
+      settingsLanguage: "ভাষা",
+      settingsSavedPlaces: "সেভ করা জায়গা",
+      clearBtn: "মুছুন",
+      settingsNotSaved: "সেভ করা নেই",
+      settingsQuickLinks: "কুইক লিংক ও সুরক্ষা",
+      settingsRecentRidesBtn: "[[history]] সাম্প্রতিক রাইড",
+      settingsHelplineBtn: "[[phone]] হেল্পলাইন",
+      settingsSosBtn: "[[shield]] ইমার্জেন্সি SOS (112)",
+      settingsPrivacyTermsBtn: "[[lock]] প্রাইভেসি পলিসি ও শর্তাবলী",
+      settingsPassTrialTitle: "0% পাস / ট্রায়াল স্ট্যাটাস",
+      settingsRechargeShortcutBtn: "[[history]] রিচার্জ ও হিস্ট্রি",
+      settingsSoundLangTitle: "সাউন্ড অ্যালার্ট ও ভাষা",
+      settingsSoundOn: "[[volume]] সাউন্ড অ্যালার্ট: চালু",
+      settingsSoundOff: "[[volumeOff]] সাউন্ড অ্যালার্ট: বন্ধ",
+      settingsToolsSupport: "টুলস ও সাপোর্ট",
+      settingsQrStickerBtn: "[[qr]] আমার QR স্টিকার",
+      toastSavedPlaceCleared: "সেভ করা জায়গা মুছে ফেলা হয়েছে।",
+      toastCustomerLoggedOut: "লগআউট হয়েছে। নতুন নাম্বার দিয়ে লগইন করুন।",
+      requestCustomerCallBtn: "[[phone]] কাস্টমারকে কল রিকোয়েস্ট পাঠান",
+      toastCallRequestSent: "কাস্টমারকে কল রিকোয়েস্ট পাঠানো হয়েছে",
+      callRequestBannerText: "[[phone]] আপনার রাইডার পিকআপ কনফার্ম করতে চান — কল করতে ট্যাপ করুন",
+      qmDrvAtPickup: "আমি পিকআপে পৌঁছেছি",
+      qmDrvCantFind: "লোকেশন বুঝতে পারছি না, দয়া করে কল করুন",
+      qmDrv2Min: "2 মিনিটে পৌঁছাচ্ছি",
+      settingsNotLoggedIn: "লগইন করা নেই",
+      kycApprovedShort: "KYC ভেরিফাইড",
+      kycPendingShort: "KYC পেন্ডিং",
       nightActiveBadge: "নাইট চার্জ চালু",
       rideFareLabel: "রাইড ভাড়া",
       homePickupChargeLabel: "বাড়ি থেকে পিকআপ চার্জ",
@@ -582,7 +652,7 @@
       payUpi: "UPI",
       confirmBookingBtn: "এখনই রাইড বুক করুন",
       recentRidesTitle: "সাম্প্রতিক রাইড",
-      driverProfileTitle: "রাইডার (ক্যাপ্টেন) অ্যাকাউন্ট",
+      driverProfileTitle: "রাইডার অ্যাকাউন্ট",
       newDriverBtn: "+ নতুন রাইডার",
       selectDriverLabel: "রাইডার প্রোফাইল পরিবর্তন করুন",
       registerDriverTitle: "নতুন রাইডার রেজিস্ট্রেশন (30 দিন ফ্রি ট্রায়াল)",
@@ -902,12 +972,12 @@
       toastCancelledByDriver: "রাইড বাতিল ({reason})। আপনি নতুন রাইডের জন্য ফ্রি।",
       toastProfileSaved: "প্রোফাইল সেভ হয়েছে! পরের বার আর লিখতে হবে না।",
       driverLoginTab: "রাইডার লগইন",
-      driverRegisterTab: "নতুন ক্যাপ্টেন + KYC",
-      driverLoginTitle: "ক্যাপ্টেন সাইন ইন",
+      driverRegisterTab: "নতুন রাইডার + KYC",
+      driverLoginTitle: "রাইডার সাইন ইন",
       driverLoginHint: "আপনার রেজিস্টার্ড 10 সংখ্যার মোবাইল নম্বর ও 4 সংখ্যার গোপন PIN দিন।",
       driverPinLabel: "4-সংখ্যার গোপন PIN",
-      driverLoginBtn: "ক্যাপ্টেন অ্যাপে লগইন করুন",
-      demoDriverLoginHint: "ডেমো ক্যাপ্টেন লগইন: 9830011223 (টোটো 5-সিট) বা 9830077665 (SUV 6-সিট) • PIN: 1234",
+      driverLoginBtn: "রাইডার অ্যাপে লগইন করুন",
+      demoDriverLoginHint: "ডেমো রাইডার লগইন: 9830011223 (টোটো 5-সিট) বা 9830077665 (SUV 6-সিট) • PIN: 1234",
       createPinLabel: "4-সংখ্যার লগইন PIN তৈরি করুন",
       vehicleAndSeatsLabel: "গাড়ির ধরন ও সিট",
       optToto5: "টোটো (5-সিট)",
@@ -930,7 +1000,7 @@
       rejectSuspendBtn: "রিজেক্ট / সাসপেন্ড",
       viewSelfieBtn: "সেলফি",
       viewIdBtn: "ID / লাইসেন্স",
-      toastLoginSuccess: "স্বাগতম, ক্যাপ্টেন!",
+      toastLoginSuccess: "স্বাগতম, রাইডার!",
       toastLoginFailed: "ভুল মোবাইল নম্বর বা 4-সংখ্যার PIN।",
       toastPhoneExists: "এই মোবাইল নম্বর ইতিমধ্যে রেজিস্টার্ড। লগইন করুন।",
       toastLoggedOut: "সফলভাবে লগআউট হয়েছে।",
@@ -943,7 +1013,7 @@
       extraPerKmLabel: "অতিরিক্ত ₹/km",
       installCustomerTitle: "ZipToto অ্যাপ ইনস্টল করুন",
       installCustomerSub: "হোম স্ক্রিন থেকে 1-ট্যাপ বুকিং ও দ্রুত লোকাল রাইড",
-      installDriverTitle: "ক্যাপ্টেন অ্যাপ ইনস্টল করুন",
+      installDriverTitle: "রাইডার অ্যাপ ইনস্টল করুন",
       installDriverSub: "তাৎক্ষণিক রাইড অ্যালার্ট, লাইভ GPS ও 1-ট্যাপ অ্যাক্সেস",
       installNowBtn: "ইনস্টল করুন",
       installManualGuide: "ব্রাউজার মেনু (⋮) → Add to Home Screen / Install App ট্যাপ করুন",
@@ -962,7 +1032,7 @@
     },
     hi: {
       brandSubtitle: "घर से गंतव्य तक लोकल राइड",
-      driverAppTag: "कैप्टन",
+      driverAppTag: "राइडर",
       driverAppSubtitle: "0% कमीशन राइडर पार्टनर",
       adminAppTag: "एडमिन ऑफिस",
       activeRideTitle: "आपकी एक्टिव राइड",
@@ -1044,6 +1114,41 @@
       min2PaxNote: "कम से कम 2 यात्री",
       applyRecommendedFaresBtn: "[[bolt]] रेकमेंडेड किराया लागू करें",
       toastRecommendedFaresApplied: "रेकमेंडेड किराया क्लाउड में सेव हो गया!",
+      settingsYouBtn: "आप",
+      settingsBtn: "सेटिंग्स",
+      customerSettingsTitle: "[[settings]] आप और सेटिंग्स",
+      driverSettingsTitle: "[[settings]] राइडर सेटिंग्स",
+      settingsMyProfile: "मेरी प्रोफाइल",
+      settingsRiderProfile: "राइडर और वाहन प्रोफाइल",
+      settingsEditSwitchBtn: "[[user]] एडिट / बदलें",
+      logoutBtn: "[[logout]] लॉगआउट",
+      settingsLanguage: "भाषा",
+      settingsSavedPlaces: "सेव की गई जगहें",
+      clearBtn: "हटाएं",
+      settingsNotSaved: "सेव नहीं है",
+      settingsQuickLinks: "क्विक लिंक और सुरक्षा",
+      settingsRecentRidesBtn: "[[history]] हाल की राइड्स",
+      settingsHelplineBtn: "[[phone]] हेल्पलाइन",
+      settingsSosBtn: "[[shield]] इमरजेंसी SOS (112)",
+      settingsPrivacyTermsBtn: "[[lock]] प्राइवेसी पॉलिसी और शर्तें",
+      settingsPassTrialTitle: "0% पास / ट्रायल स्टेटस",
+      settingsRechargeShortcutBtn: "[[history]] रिचार्ज और हिस्ट्री",
+      settingsSoundLangTitle: "साउंड अलर्ट और भाषा",
+      settingsSoundOn: "[[volume]] साउंड अलर्ट: चालू",
+      settingsSoundOff: "[[volumeOff]] साउंड अलर्ट: बंद",
+      settingsToolsSupport: "टूल्स और सपोर्ट",
+      settingsQrStickerBtn: "[[qr]] मेरा QR स्टिकर",
+      toastSavedPlaceCleared: "सेव की गई जगह हटा दी गई।",
+      toastCustomerLoggedOut: "लॉगआउट हो गया। किसी भी नंबर से लॉगिन करें।",
+      requestCustomerCallBtn: "[[phone]] ग्राहक से कॉल रिक्वेस्ट करें",
+      toastCallRequestSent: "ग्राहक को कॉल रिक्वेस्ट भेज दी गई है",
+      callRequestBannerText: "[[phone]] आपके राइडर पिकअप कन्फर्म करना चाहते हैं — कॉल करने के लिए टैप करें",
+      qmDrvAtPickup: "मैं पिकअप पर हूँ",
+      qmDrvCantFind: "लोकेशन नहीं मिल रही, कृपया कॉल करें",
+      qmDrv2Min: "2 मिनट में पहुँच रहा हूँ",
+      settingsNotLoggedIn: "लॉगिन नहीं है",
+      kycApprovedShort: "KYC वेरिफाइड",
+      kycPendingShort: "KYC पेंडिंग",
       nightActiveBadge: "नाइट चार्ज लागू",
       rideFareLabel: "राइड किराया",
       homePickupChargeLabel: "होम पिकअप चार्ज",
@@ -1054,7 +1159,7 @@
       payUpi: "UPI",
       confirmBookingBtn: "अभी राइड बुक करें",
       recentRidesTitle: "हाल की राइड्स",
-      driverProfileTitle: "राइडर (कैप्टन) अकाउंट",
+      driverProfileTitle: "राइडर अकाउंट",
       newDriverBtn: "+ नया राइडर",
       selectDriverLabel: "एक्टिव राइडर प्रोफ़ाइल चुनें",
       registerDriverTitle: "नया राइडर रजिस्टर करें (30 दिन फ्री ट्रायल)",
@@ -1374,12 +1479,12 @@
       toastCancelledByDriver: "राइड रद्द ({reason})। अब आप नई राइड ले सकते हैं।",
       toastProfileSaved: "प्रोफ़ाइल सेव हो गई! अगली बार फिर से नहीं लिखना पड़ेगा।",
       driverLoginTab: "राइडर लॉगिन",
-      driverRegisterTab: "नया कैप्टन + KYC",
-      driverLoginTitle: "कैप्टन साइन इन",
+      driverRegisterTab: "नया राइडर + KYC",
+      driverLoginTitle: "राइडर साइन इन",
       driverLoginHint: "अपना रजिस्टर्ड 10 अंकों का मोबाइल नंबर और 4 अंकों का गुप्त PIN दर्ज करें।",
       driverPinLabel: "4-अंक का गुप्त PIN",
-      driverLoginBtn: "कैप्टन ऐप में लॉगिन करें",
-      demoDriverLoginHint: "डेमो कैप्टन लॉगिन: 9830011223 (टोटो 5-सीट) या 9830077665 (SUV 6-सीट) • PIN: 1234",
+      driverLoginBtn: "राइडर ऐप में लॉगिन करें",
+      demoDriverLoginHint: "डेमो राइडर लॉगिन: 9830011223 (टोटो 5-सीट) या 9830077665 (SUV 6-सीट) • PIN: 1234",
       createPinLabel: "4-अंक का लॉगिन PIN बनाएं",
       vehicleAndSeatsLabel: "वाहन का प्रकार व सीटें",
       optToto5: "टोटो (5-सीट)",
@@ -1402,7 +1507,7 @@
       rejectSuspendBtn: "रिजेक्ट / सस्पेंड",
       viewSelfieBtn: "सेल्फी",
       viewIdBtn: "ID / लाइसेंस",
-      toastLoginSuccess: "स्वागत है, कैप्टन!",
+      toastLoginSuccess: "स्वागत है, राइडर!",
       toastLoginFailed: "गलत मोबाइल नंबर या 4-अंक का PIN।",
       toastPhoneExists: "यह मोबाइल नंबर पहले से रजिस्टर्ड है। कृपया लॉगिन करें।",
       toastLoggedOut: "सफलतापूर्वक लॉगआउट हो गए।",
@@ -1415,7 +1520,7 @@
       extraPerKmLabel: "अतिरिक्त ₹/km",
       installCustomerTitle: "ZipToto ऐप इंस्टॉल करें",
       installCustomerSub: "होम स्क्रीन से 1-टैप बुकिंग और तेज़ लोकल राइड्स",
-      installDriverTitle: "कैप्टन ऐप इंस्टॉल करें",
+      installDriverTitle: "राइडर ऐप इंस्टॉल करें",
       installDriverSub: "तुरंत राइड अलर्ट, लाइव GPS और 1-टैप होम स्क्रीन एक्सेस",
       installNowBtn: "इंस्टॉल करें",
       installManualGuide: "ब्राउज़र मेन्यू (⋮) → Add to Home Screen / Install App टैप करें",
@@ -1862,6 +1967,13 @@
     toto: '<svg class="ui-icon vehicle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15V8a2 2 0 0 1 2-2h11l3 5v4"/><path d="M4 15h16M11 6v5M4 11h16"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></svg>',
     auto: '<svg class="ui-icon vehicle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15V9a3 3 0 0 1 3-3h9l4 5v4"/><path d="M4 15h16M13 6v5M4 11h16"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>',
     car: '<svg class="ui-icon vehicle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l1.5-5A2 2 0 0 1 6.4 8.5h11.2a2 2 0 0 1 1.9 1.5L21 15v3h-2M5 18H3v-3h18"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></svg>',
+    settings: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    shield: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>',
+    logout: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+    history: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+    qr: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg>',
+    volume: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>',
+    volumeOff: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
     bike: '<svg class="ui-icon vehicle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h4l3-6h2.5M14 7h3l1 4M6 14.5l4-3.5h4"/></svg>',
   };
 
@@ -2169,6 +2281,71 @@
     if ($("drvNewPwInput")) $("drvNewPwInput").value = "";
     if ($("drvConfirmPwInput")) $("drvConfirmPwInput").value = "";
     modal.classList.remove("hidden");
+  }
+
+
+  const callRequestAlertedAt = {};
+
+  function triggerCustomerCallRequestAlert(ride) {
+    if (!ride || !ride.callRequestedAt) return;
+    const prev = callRequestAlertedAt[ride.id] || 0;
+    if (ride.callRequestedAt <= prev) return;
+    callRequestAlertedAt[ride.id] = ride.callRequestedAt;
+    try {
+      const ctx = ensureAudioContext();
+      if (ctx) {
+        [0, 0.28, 0.56].forEach(function (offset) {
+          const now = ctx.currentTime + offset;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(1046.5, now);
+          osc.frequency.setValueAtTime(1318.5, now + 0.11);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.38, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        });
+      }
+    } catch (_) {}
+    try {
+      if (navigator.vibrate) navigator.vibrate([250, 120, 250, 120, 350]);
+    } catch (_) {}
+    showToast(t("callRequestBannerText"));
+  }
+
+  function renderCustomerSettingsModal() {
+    const p = state.passenger || {};
+    if ($("csProfileName")) $("csProfileName").textContent = p.name || t("settingsNotLoggedIn");
+    if ($("csProfilePhone")) $("csProfilePhone").textContent = p.phone ? "+91 " + p.phone : "—";
+    const sp = state.savedPlaces || { home: null, shop: null };
+    if ($("csSavedHomeText")) $("csSavedHomeText").textContent = (sp.home && sp.home.label) ? sp.home.label : t("settingsNotSaved");
+    if ($("csSavedShopText")) $("csSavedShopText").textContent = (sp.shop && sp.shop.label) ? sp.shop.label : t("settingsNotSaved");
+  }
+
+  function renderDriverSettingsModal() {
+    const drv = getActiveDriver();
+    if ($("dsProfileName")) $("dsProfileName").textContent = drv ? drv.name : t("settingsNotLoggedIn");
+    if ($("dsProfilePhone")) $("dsProfilePhone").textContent = drv ? "+91 " + drv.phone : "—";
+    if ($("dsProfileVehicle")) {
+      $("dsProfileVehicle").textContent = drv
+        ? getVehicleDisplayName(drv.vehicleType, getDriverSeatCapacity(drv)) + " • " + (drv.vehicleNo || "—") + " (" + getDriverSeatCapacity(drv) + " Seats)"
+        : "—";
+    }
+    if ($("dsProfileKyc")) {
+      $("dsProfileKyc").textContent = drv ? (drv.approved ? t("kycApprovedShort") : t("kycPendingShort")) : "—";
+    }
+    if ($("dsPassStatusText")) {
+      const statusEl = $("driverPassStatus");
+      $("dsPassStatusText").textContent = drv && statusEl ? statusEl.textContent : t("settingsNotLoggedIn");
+    }
+    if ($("dsSoundToggleBtn")) {
+      const enabled = Boolean(state.alertEngine && state.alertEngine.enabled);
+      $("dsSoundToggleBtn").innerHTML = renderWithIcons(enabled ? t("settingsSoundOn") : t("settingsSoundOff"));
+    }
   }
 
   const arrivedAlertedRideIds = {};
@@ -4569,6 +4746,8 @@
     document.querySelectorAll(".lang-btn").forEach(function (btn) {
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
     });
+    if ($("customerSettingsModal") && !$("customerSettingsModal").classList.contains("hidden")) renderCustomerSettingsModal();
+    if ($("driverSettingsModal") && !$("driverSettingsModal").classList.contains("hidden")) renderDriverSettingsModal();
     if ($("mapLayerToggleBtn")) {
       $("mapLayerToggleBtn").textContent =
         state.mapLayerMode === "satellite" ? t("mapViewBtn") : t("satelliteViewBtn");
@@ -4829,6 +5008,84 @@
       $("customerLoginGate").classList.toggle("hidden", !showGate);
       $("viewPassenger").classList.toggle("hidden", showGate);
     }
+
+    // Customer Settings Modal (v4.3)
+    if ($("openCustomerSettingsBtn") && $("customerSettingsModal")) {
+      $("openCustomerSettingsBtn").addEventListener("click", function () {
+        renderCustomerSettingsModal();
+        $("customerSettingsModal").classList.remove("hidden");
+      });
+    }
+    if ($("closeCustomerSettingsBtn") && $("customerSettingsModal")) {
+      $("closeCustomerSettingsBtn").addEventListener("click", function () {
+        $("customerSettingsModal").classList.add("hidden");
+      });
+    }
+    if ($("customerSettingsModal")) {
+      $("customerSettingsModal").addEventListener("click", function (e) {
+        if (e.target === $("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
+      });
+    }
+    if ($("csEditProfileBtn")) {
+      $("csEditProfileBtn").addEventListener("click", function () {
+        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
+        if ($("custGateNameInput")) $("custGateNameInput").value = state.passenger.name || "";
+        if ($("custGatePhoneInput")) $("custGatePhoneInput").value = state.passenger.phone || "";
+        state.editingPassengerProfile = true;
+        renderPassengerView();
+      });
+    }
+    if ($("csLogoutBtn")) {
+      $("csLogoutBtn").addEventListener("click", function () {
+        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
+        state.passenger = { name: "", phone: "" };
+        try { localStorage.removeItem(STORAGE_KEYS.PASSENGER); } catch (_) {}
+        try { document.cookie = "zt_cust_profile=; max-age=0; path=/; SameSite=Lax"; } catch (_) {}
+        state.editingPassengerProfile = true;
+        if ($("custGateNameInput")) $("custGateNameInput").value = "";
+        if ($("custGatePhoneInput")) $("custGatePhoneInput").value = "";
+        renderPassengerView();
+        showToast(t("toastCustomerLoggedOut"));
+      });
+    }
+    if ($("csClearHomeBtn")) {
+      $("csClearHomeBtn").addEventListener("click", function () {
+        if (!state.savedPlaces) state.savedPlaces = { home: null, shop: null };
+        state.savedPlaces.home = null;
+        saveJSON(STORAGE_KEYS.SAVED_PLACES, state.savedPlaces);
+        renderCustomerSettingsModal();
+        showToast(t("toastSavedPlaceCleared"));
+      });
+    }
+    if ($("csClearShopBtn")) {
+      $("csClearShopBtn").addEventListener("click", function () {
+        if (!state.savedPlaces) state.savedPlaces = { home: null, shop: null };
+        state.savedPlaces.shop = null;
+        saveJSON(STORAGE_KEYS.SAVED_PLACES, state.savedPlaces);
+        renderCustomerSettingsModal();
+        showToast(t("toastSavedPlaceCleared"));
+      });
+    }
+    if ($("csOpenRateCardBtn")) {
+      $("csOpenRateCardBtn").addEventListener("click", function () {
+        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
+        if ($("openRateCardBtn")) $("openRateCardBtn").click();
+      });
+    }
+    if ($("csRecentRidesBtn")) {
+      $("csRecentRidesBtn").addEventListener("click", function () {
+        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
+        const el = $("passengerHistoryList") || $("pHistoryCard");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    if ($("csOpenPrivacyBtn")) {
+      $("csOpenPrivacyBtn").addEventListener("click", function () {
+        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
+        openPrivacyModal();
+      });
+    }
+
     if ($("customerHeaderChip")) {
       $("customerHeaderChip").classList.toggle("hidden", showGate);
       if ($("customerHeaderName") && hasSavedProfile) {
@@ -4913,8 +5170,12 @@
               if ($("pDriverLiveEtaBadge")) $("pDriverLiveEtaBadge").innerHTML = renderWithIcons(t("riderArrivedShareOtp"));
               triggerCustomerArrivedSound(activeRide);
             }
+            const showCallReq = Boolean(activeRide.status === "accepted" && activeRide.callRequestedAt);
+            if ($("pCallRequestBanner")) $("pCallRequestBanner").classList.toggle("hidden", !showCallReq);
+            if (showCallReq) triggerCustomerCallRequestAlert(activeRide);
           }
         } else {
+          if ($("pCallRequestBanner")) $("pCallRequestBanner").classList.add("hidden");
           if ($("pAssignedDriverBox")) $("pAssignedDriverBox").classList.add("hidden");
           if ($("pWaitingDriverNotice")) $("pWaitingDriverNotice").classList.remove("hidden");
         }
@@ -5119,6 +5380,7 @@
         }
         const canTapArrived = Boolean(activeRide.status === "accepted" && !activeRide.driverArrived);
         const gateOtpForSched = Boolean(activeRide.isScheduled && activeRide.status === "accepted" && !activeRide.driverArrived);
+        if ($("dRequestCallBox")) $("dRequestCallBox").classList.toggle("hidden", activeRide.status !== "accepted");
         if ($("dArrivedAtPickupBox")) $("dArrivedAtPickupBox").classList.toggle("hidden", !canTapArrived);
         if ($("dOtpVerifyBox")) $("dOtpVerifyBox").classList.toggle("hidden", activeRide.status !== "accepted" || gateOtpForSched);
         if ($("dCancelRideWrap")) $("dCancelRideWrap").classList.toggle("hidden", activeRide.status !== "accepted");
@@ -6518,7 +6780,7 @@
   }
 
   function bindDriverEvents() {
-    // Auth Tabs (Login vs New Captain + KYC)
+    // Auth Tabs (Login vs New Rider + KYC)
     document.querySelectorAll("[data-auth-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.driverAuthTab = btn.dataset.authTab;
@@ -6602,7 +6864,7 @@
       });
     }
 
-    // New Captain Registration + Basic KYC
+    // New Rider Registration + Basic KYC
     if ($("driverRegForm")) {
       $("driverRegForm").addEventListener("submit", async function (e) {
         e.preventDefault();
@@ -6903,6 +7165,104 @@
         if (rejectBtn) {
           handleDriverRejectSkipRide(rejectBtn.dataset.id);
         }
+      });
+    }
+
+
+    // Rider Request Customer Call (v4.3 — keeps customer phone private)
+    if ($("dRequestCallBtn")) {
+      $("dRequestCallBtn").addEventListener("click", function () {
+        const drv = getActiveDriver();
+        if (!drv) return;
+        const activeRide = state.rides.find(function (r) {
+          return r.driverId === drv.id && r.status === "accepted";
+        });
+        if (!activeRide) return;
+        activeRide.callRequestedAt = Date.now();
+        persistAllLocal();
+        syncDocToCloud("ziptoto_rides", activeRide.id, activeRide);
+        showToast(t("toastCallRequestSent"));
+      });
+    }
+
+    // Rider Settings Modal (v4.3)
+    if ($("openDriverSettingsBtn") && $("driverSettingsModal")) {
+      $("openDriverSettingsBtn").addEventListener("click", function () {
+        renderDriverSettingsModal();
+        $("driverSettingsModal").classList.remove("hidden");
+      });
+    }
+    if ($("closeDriverSettingsBtn") && $("driverSettingsModal")) {
+      $("closeDriverSettingsBtn").addEventListener("click", function () {
+        $("driverSettingsModal").classList.add("hidden");
+      });
+    }
+    if ($("driverSettingsModal")) {
+      $("driverSettingsModal").addEventListener("click", function (e) {
+        if (e.target === $("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
+      });
+    }
+    if ($("dsChangePwBtn")) {
+      $("dsChangePwBtn").addEventListener("click", function () {
+        if ($("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
+        const drv = getActiveDriver();
+        if (drv) openDriverChangePasswordModal(Boolean(drv.mustChangePassword));
+      });
+    }
+    if ($("dsLogoutBtn")) {
+      $("dsLogoutBtn").addEventListener("click", function () {
+        if ($("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
+        if ($("driverLogoutBtn")) $("driverLogoutBtn").click();
+      });
+    }
+    if ($("dsRechargeShortcutBtn")) {
+      $("dsRechargeShortcutBtn").addEventListener("click", function () {
+        if ($("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
+        const modalBtn = $("driverOpenRechargeBtn");
+        if (modalBtn) {
+          modalBtn.click();
+        } else {
+          const hist = $("driverRechargeHistory") || $("driverRechargeCard");
+          if (hist) hist.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+    if ($("dsSoundToggleBtn")) {
+      $("dsSoundToggleBtn").addEventListener("click", function () {
+        state.alertEngine.enabled = !state.alertEngine.enabled;
+        localStorage.setItem(STORAGE_KEYS.DRIVER_ALERTS, String(state.alertEngine.enabled));
+        if (state.alertEngine.enabled) {
+          unlockDriverAudioAndNotifications();
+        } else {
+          stopNewRideAlert(true);
+        }
+        updateDriverAlertToggleUI();
+        renderDriverSettingsModal();
+      });
+    }
+    if ($("dsQrStickerBtn")) {
+      $("dsQrStickerBtn").addEventListener("click", function () {
+        if ($("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
+        const drv = getActiveDriver();
+        openQrStickerModal(drv ? drv.name : "", drv ? drv.vehicleNo : "");
+      });
+    }
+    if ($("dsAddPlaceBtn")) {
+      $("dsAddPlaceBtn").addEventListener("click", function () {
+        if ($("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
+        if ($("openAddPlaceBtn")) $("openAddPlaceBtn").click();
+      });
+    }
+    if ($("dsRecordRoadBtn")) {
+      $("dsRecordRoadBtn").addEventListener("click", function () {
+        if ($("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
+        if ($("driverRecordRoadBtn")) $("driverRecordRoadBtn").click();
+      });
+    }
+    if ($("dsOpenPrivacyBtn")) {
+      $("dsOpenPrivacyBtn").addEventListener("click", function () {
+        if ($("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
+        openPrivacyModal();
       });
     }
 

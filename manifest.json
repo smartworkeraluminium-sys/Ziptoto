@@ -4,7 +4,7 @@
   "short_name": "ZipToto",
   "description": "Fast, mobile-first local Door-to-Door Toto, Bike, Auto & Car ride booking for Indian towns and villages.",
   "start_url": "./index.html",
-  "scope": "./",
+  "scope": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F1F3F5",

@@ -4,7 +4,7 @@
   "short_name": "ZipToto Rider",
   "description": "0% Commission Rider Partner app for ZipToto with live navigation, KYC, and instant ride alerts.",
   "start_url": "./driver.html",
-  "scope": "./",
+  "scope": "./driver.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F1F3F5",

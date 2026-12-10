@@ -16,7 +16,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
-  <link rel="stylesheet" href="style.css?v=41" />
+  <link rel="stylesheet" href="style.css?v=43" />
 </head>
 <body data-app-role="passenger">
   <!-- Top Sticky Header -->
@@ -25,7 +25,7 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">ZT</div>
         <div class="brand-text">
-          <div class="brand-title">ZipToto <span class="version-pill">v3.0</span></div>
+          <div class="brand-title">ZipToto <span class="version-pill">v4.3</span></div>
           <div class="brand-sub" data-i18n="brandSubtitle">Local Door-to-Door Rides</div>
         </div>
       </div>
@@ -35,6 +35,7 @@
           <span class="cust-chip-sep">•</span>
           <span data-i18n="switchLogoutShort">Switch</span>
         </button>
+        <button type="button" id="openCustomerSettingsBtn" class="header-settings-btn" aria-label="Settings"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="settingsYouBtn">You</span></button>
         <span id="syncStatusBadge" class="sync-badge offline" title="Storage Mode">Local Demo</span>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
@@ -145,6 +146,7 @@
               <div id="pDriverLiveTrackHint" class="live-track-hint" data-i18n="liveArrowTrackingHint">Live vehicle arrow active on map below</div>
             </div>
           </div>
+          <div id="pCallRequestBanner" class="call-request-banner hidden" role="alert" data-i18n="callRequestBannerText"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Your Rider wants to confirm pickup — Tap to Call Rider</div>
           <div class="driver-verified-actions">
             <button type="button" id="pTrackDriverBtn" class="btn btn-charcoal btn-sm" data-i18n="trackRiderBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> Track Rider</button>
             <a id="pCallDriverBtn" href="tel:" class="btn btn-emerald btn-sm" data-i18n="callDriver">Call Rider</a>
@@ -626,13 +628,66 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=41"></script>
+  <script src="app.js?v=43"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=41").catch(function () {});
+        navigator.serviceWorker.register("./sw.js?v=43").catch(function () {});
       });
     }
   </script>
+
+  <!-- Customer Settings Modal (v4.3) -->
+  <div id="customerSettingsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="customerSettingsTitle">
+    <div class="modal-card">
+      <div class="section-head">
+        <h3 id="customerSettingsTitle" class="card-title mb-0" data-i18n="customerSettingsTitle"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> You &amp; Settings</h3>
+        <button type="button" id="closeCustomerSettingsBtn" class="btn btn-ghost btn-xs" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+
+      <div class="settings-section mt-10">
+        <div class="settings-section-title" data-i18n="settingsMyProfile">My Profile</div>
+        <div id="csProfileName" class="settings-profile-name">—</div>
+        <div id="csProfilePhone" class="settings-profile-sub">—</div>
+        <div class="row-2col mt-8">
+          <button type="button" id="csEditProfileBtn" class="btn btn-outline btn-xs" data-i18n="settingsEditSwitchBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg> Edit / Switch</button>
+          <button type="button" id="csLogoutBtn" class="btn btn-charcoal btn-xs" data-i18n="logoutBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title" data-i18n="settingsLanguage">Language</div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title" data-i18n="settingsSavedPlaces">Saved Places</div>
+        <div class="settings-saved-row">
+          <div class="settings-saved-text"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg> <strong data-i18n="savedHomeLabel">Home</strong>: <span id="csSavedHomeText">—</span></div>
+          <button type="button" id="csClearHomeBtn" class="btn btn-ghost btn-xs" data-i18n="clearBtn">Clear</button>
+        </div>
+        <div class="settings-saved-row">
+          <div class="settings-saved-text"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg> <strong data-i18n="savedShopLabel">Shop</strong>: <span id="csSavedShopText">—</span></div>
+          <button type="button" id="csClearShopBtn" class="btn btn-ghost btn-xs" data-i18n="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title" data-i18n="settingsQuickLinks">Quick Links &amp; Safety</div>
+        <div class="settings-links-grid">
+          <button type="button" id="csOpenRateCardBtn" class="btn btn-outline btn-xs" data-i18n="viewRateCardBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"/></svg> Rate Card</button>
+          <button type="button" id="csRecentRidesBtn" class="btn btn-outline btn-xs" data-i18n="settingsRecentRidesBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg> Recent Rides</button>
+          <a href="tel:9239413517" class="btn btn-emerald btn-xs" data-i18n="settingsHelplineBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Helpline</a>
+          <a href="tel:112" class="btn btn-sos-outline btn-xs" data-i18n="settingsSosBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg> Emergency SOS (112)</a>
+        </div>
+        <button type="button" id="csOpenPrivacyBtn" class="btn btn-ghost btn-xs btn-block mt-8" data-i18n="settingsPrivacyTermsBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Privacy Policy &amp; Terms</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>

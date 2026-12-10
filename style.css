@@ -2715,3 +2715,114 @@ button[aria-label="Dismiss"] .ui-icon {
   display: inline-flex;
   align-items: center;
 }
+
+/* ===================== v4.3 SETTINGS MODAL & REQUEST CALL BANNER (MATTE UI) ===================== */
+.header-settings-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #D4D4D8;
+  background: #FFFFFF;
+  color: #18181B;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.header-settings-btn:hover {
+  background: #F4F4F5;
+  border-color: #18181B;
+}
+.header-settings-btn .ui-icon {
+  margin-right: 0;
+  width: 15px;
+  height: 15px;
+}
+.settings-section {
+  border: 1px solid #E4E4E7;
+  border-radius: 12px;
+  padding: 12px;
+  background: #FAFAFA;
+  margin-bottom: 10px;
+}
+.settings-section-title {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #71717A;
+  margin-bottom: 8px;
+}
+.settings-profile-name {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #18181B;
+}
+.settings-profile-sub {
+  font-size: 0.82rem;
+  color: #52525B;
+  margin-top: 2px;
+}
+.settings-saved-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #E4E4E7;
+}
+.settings-saved-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.settings-saved-text {
+  font-size: 0.82rem;
+  color: #27272A;
+  word-break: break-word;
+}
+.settings-links-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.settings-links-grid .btn {
+  justify-content: center;
+  text-align: center;
+}
+.btn-sos-outline {
+  background: #FFFFFF;
+  color: #B91C1C;
+  border: 1.5px solid #DC2626;
+  font-weight: 800;
+}
+.btn-sos-outline:hover {
+  background: #FEF2F2;
+}
+.call-request-banner {
+  background: #18181B;
+  color: #FFFFFF;
+  border: 2px solid #059669;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  margin-bottom: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.35;
+}
+.call-request-banner .ui-icon {
+  color: #34D399;
+  width: 18px;
+  height: 18px;
+  margin-right: 2px;
+}
+.driver-action-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
