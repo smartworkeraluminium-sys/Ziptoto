@@ -2827,18 +2827,31 @@ button[aria-label="Dismiss"] .ui-icon {
   gap: 8px;
 }
 
-/* ===================== v4.4 SLEEK 1-ROW CUSTOMER HEADER ===================== */
+/* ===================== v4.5 SLEEK 1-ROW CUSTOMER & RIDER HEADER ===================== */
 body[data-app-role="passenger"] #customerHeaderChip,
 body[data-app-role="passenger"] .app-header .lang-switch,
-body[data-app-role="passenger"] .app-header #syncStatusBadge {
+body[data-app-role="passenger"] .app-header #syncStatusBadge,
+body[data-app-role="driver"] .app-header .lang-switch,
+body[data-app-role="driver"] .app-header #syncStatusBadge {
   display: none !important;
 }
-body[data-app-role="passenger"] .header-inner {
+body[data-app-role="passenger"] .header-inner,
+body[data-app-role="driver"] .header-inner {
   flex-wrap: nowrap;
   justify-content: space-between;
 }
-body[data-app-role="passenger"] .header-right {
+body[data-app-role="passenger"] .header-right,
+body[data-app-role="driver"] .header-right {
   width: auto;
   justify-content: flex-end;
   flex-shrink: 0;
+}
+.notice-banner.warning {
+  background: #FEF3C7;
+  border: 1px solid #F59E0B;
+  color: #92400E;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
 }

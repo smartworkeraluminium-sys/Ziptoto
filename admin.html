@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
-  <link rel="stylesheet" href="style.css?v=43" />
+  <link rel="stylesheet" href="style.css?v=45" />
 </head>
 <body data-app-role="admin">
   <!-- Top Sticky Header (Owner Office / Admin Portal Only) -->
@@ -69,6 +69,7 @@
           </div>
 
           <!-- KPI Row -->
+          <div id="adminDefaultPwReminder" class="notice-banner warning hidden mt-12" data-i18n="adminDefaultPwReminder">Security Notice: You are using the initial Admin password. Please set a new 6-20 char password in Fares &amp; Settings immediately.</div>
           <div class="kpi-grid mt-12">
             <div class="stat-tile">
               <span class="stat-label" data-i18n="kpiTotalRides">Total Rides</span>
@@ -382,7 +383,7 @@
               <div class="row-2col">
                 <div class="field-group">
                   <label for="cfgAdminUpi" class="field-label" data-i18n="adminUpiLabel">Admin UPI ID</label>
-                  <input type="text" id="cfgAdminUpi" class="input" placeholder="ziptoto@upi" />
+                  <input type="text" id="cfgAdminUpi" class="input" placeholder="Set UPI in Admin" />
                 </div>
                 <div class="field-group">
                   <label for="cfgAdminPin" class="field-label" data-i18n="adminPasswordLabel">New Admin Password (6-20 chars)</label>
@@ -494,11 +495,11 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="app.js?v=43"></script>
+  <script src="app.js?v=45"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js?v=43").catch(function () {});
+        navigator.serviceWorker.register("./sw.js?v=45").catch(function () {});
       });
     }
   </script>

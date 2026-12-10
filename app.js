@@ -135,6 +135,7 @@
       settingsNotLoggedIn: "Not signed in",
       kycApprovedShort: "KYC Verified",
       kycPendingShort: "KYC Pending",
+      adminDefaultPwReminder: "Security Notice: You are using the initial Admin password. Please set a new 6-20 char password in Fares & Settings immediately.",
       nightActiveBadge: "Night Charge Active",
       rideFareLabel: "Ride Fare",
       homePickupChargeLabel: "Home Pickup Charge",
@@ -470,7 +471,7 @@
       driverLoginHint: "Enter your registered 10-digit mobile number and 4-digit secret PIN.",
       driverPinLabel: "4-Digit Secret PIN",
       driverLoginBtn: "Login to Rider App",
-      demoDriverLoginHint: "Demo Rider Login: 9830011223 (Toto 5-Seat) or 9830077665 (SUV 6-Seat)",
+      demoDriverLoginHint: "Sign in with your registered 10-digit mobile number & password.",
       createPinLabel: "Create 4-Digit Login PIN",
       vehicleAndSeatsLabel: "Vehicle Type & Seats",
       optToto5: "Toto (5-Seat)",
@@ -642,6 +643,7 @@
       settingsNotLoggedIn: "লগইন করা নেই",
       kycApprovedShort: "KYC ভেরিফাইড",
       kycPendingShort: "KYC পেন্ডিং",
+      adminDefaultPwReminder: "সুরক্ষা সতর্কতা: আপনি প্রাথমিক অ্যাডমিন পাসওয়ার্ড ব্যবহার করছেন। অনুগ্রহ করে এখনই Fares & Settings-এ গিয়ে নতুন 6-20 অক্ষরের পাসওয়ার্ড সেট করুন।",
       nightActiveBadge: "নাইট চার্জ চালু",
       rideFareLabel: "রাইড ভাড়া",
       homePickupChargeLabel: "বাড়ি থেকে পিকআপ চার্জ",
@@ -977,7 +979,7 @@
       driverLoginHint: "আপনার রেজিস্টার্ড 10 সংখ্যার মোবাইল নম্বর ও 4 সংখ্যার গোপন PIN দিন।",
       driverPinLabel: "4-সংখ্যার গোপন PIN",
       driverLoginBtn: "রাইডার অ্যাপে লগইন করুন",
-      demoDriverLoginHint: "ডেমো রাইডার লগইন: 9830011223 (টোটো 5-সিট) বা 9830077665 (SUV 6-সিট)",
+      demoDriverLoginHint: "আপনার রেজিস্টার্ড 10-সংখ্যার মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে লগইন করুন।",
       createPinLabel: "4-সংখ্যার লগইন PIN তৈরি করুন",
       vehicleAndSeatsLabel: "গাড়ির ধরন ও সিট",
       optToto5: "টোটো (5-সিট)",
@@ -1149,6 +1151,7 @@
       settingsNotLoggedIn: "लॉगिन नहीं है",
       kycApprovedShort: "KYC वेरिफाइड",
       kycPendingShort: "KYC पेंडिंग",
+      adminDefaultPwReminder: "सुरक्षा सूचना: आप प्रारंभिक एडमिन पासवर्ड का उपयोग कर रहे हैं। कृपया तुरंत Fares & Settings में जाकर नया 6-20 अक्षरों का पासवर्ड सेट करें।",
       nightActiveBadge: "नाइट चार्ज लागू",
       rideFareLabel: "राइड किराया",
       homePickupChargeLabel: "होम पिकअप चार्ज",
@@ -1484,7 +1487,7 @@
       driverLoginHint: "अपना रजिस्टर्ड 10 अंकों का मोबाइल नंबर और 4 अंकों का गुप्त PIN दर्ज करें।",
       driverPinLabel: "4-अंक का गुप्त PIN",
       driverLoginBtn: "राइडर ऐप में लॉगिन करें",
-      demoDriverLoginHint: "डेमो राइडर लॉगिन: 9830011223 (टोटो 5-सीट) या 9830077665 (SUV 6-सीट)",
+      demoDriverLoginHint: "अपने रजिस्टर्ड 10-अंकों के मोबाइल नंबर और पासवर्ड से लॉगिन करें।",
       createPinLabel: "4-अंक का लॉगिन PIN बनाएं",
       vehicleAndSeatsLabel: "वाहन का प्रकार व सीटें",
       optToto5: "टोटो (5-सीट)",
@@ -1596,7 +1599,7 @@
       walletPerRideFee: 3,
       dailyPassPrice: 10,
       weeklyPassPrice: 60,
-      adminUpiId: "ziptoto@upi",
+      adminUpiId: "9239413517-1@nyes",
       supportContact: "Phone / WhatsApp: +91-9239413517 • Email: support@ziptoto.in",
       adminPin: "1234"
     };
@@ -1614,83 +1617,7 @@
   }
 
   function getSeedDrivers() {
-    return [
-      {
-        id: "drv_1",
-        name: "Ramesh Mondal",
-        phone: "9830011223",
-        vehicleType: "toto",
-        seatCapacity: 5,
-        vehicleNo: "WB-12-TT-2041",
-        pin: "1234",
-        stand: "Amta Bus Stand",
-        kycStatus: "approved",
-        idNumber: "WB12-4021",
-        selfieDataUrl: "",
-        idPhotoDataUrl: "",
-        approved: true,
-        online: true,
-        lat: 22.5785,
-        lng: 88.0148,
-        heading: 45,
-        trialEndAt: daysFromNowMs(28),
-        passExpiryAt: 0,
-        walletBalance: 50,
-        earnings: 420,
-        completedRides: 9,
-        createdAt: Date.now() - 2 * 86400000
-      },
-      {
-        id: "drv_2",
-        name: "Suman Ghosh",
-        phone: "9830099887",
-        vehicleType: "auto",
-        seatCapacity: 4,
-        vehicleNo: "WB-12-AU-8812",
-        pin: "1234",
-        stand: "Amta Main Bazaar",
-        kycStatus: "approved",
-        idNumber: "WB12-8812",
-        selfieDataUrl: "",
-        idPhotoDataUrl: "",
-        approved: true,
-        online: false,
-        lat: 22.5712,
-        lng: 88.0065,
-        heading: 180,
-        trialEndAt: Date.now() - 86400000,
-        passExpiryAt: 0,
-        walletBalance: 0,
-        earnings: 1280,
-        completedRides: 24,
-        createdAt: Date.now() - 32 * 86400000
-      },
-      {
-        id: "drv_3",
-        name: "Bikash Roy",
-        phone: "9830077665",
-        vehicleType: "car",
-        seatCapacity: 6,
-        vehicleNo: "WB-12-SUV-6090",
-        pin: "1234",
-        stand: "Amta Railway Station",
-        kycStatus: "approved",
-        idNumber: "WB12-6090",
-        selfieDataUrl: "",
-        idPhotoDataUrl: "",
-        approved: true,
-        online: true,
-        lat: 22.5798,
-        lng: 88.0101,
-        heading: 120,
-        trialEndAt: daysFromNowMs(25),
-        passExpiryAt: 0,
-        walletBalance: 100,
-        earnings: 960,
-        completedRides: 6,
-        createdAt: Date.now() - 5 * 86400000
-      }
-    ];
+    return [];
   }
 
   function getSeedLocalStops() {
@@ -2339,7 +2266,7 @@
       $("dsProfileKyc").textContent = drv ? (drv.approved ? t("kycApprovedShort") : t("kycPendingShort")) : "—";
     }
     if ($("dsPassStatusText")) {
-      const statusEl = $("driverPassStatus");
+      const statusEl = $("dPassStatusText");
       $("dsPassStatusText").textContent = drv && statusEl ? statusEl.textContent : t("settingsNotLoggedIn");
     }
     if ($("dsSoundToggleBtn")) {
@@ -5241,7 +5168,7 @@
       const showRecharge = state.rechargePanelOpen || !access.canAccept;
       $("driverRechargeCard").classList.toggle("hidden", !showRecharge);
     }
-    if ($("driverAdminUpiText")) $("driverAdminUpiText").textContent = state.config.adminUpiId;
+    if ($("driverAdminUpiText")) $("driverAdminUpiText").textContent = state.config.adminUpiId || "Set UPI in Admin";
     updateUpiPayLink();
 
     syncDriverLiveGpsSession();
@@ -5438,7 +5365,9 @@
     const link = $("payUpiAppBtn");
     if (!sel || !link) return;
     const amt = getPlanDetails(sel.value).amount;
-    const upi = encodeURIComponent(state.config.adminUpiId || "ziptoto@upi");
+    const rawUpi = (state.config.adminUpiId || "").trim();
+    if (!rawUpi) { link.href = "#"; return; }
+    const upi = encodeURIComponent(rawUpi);
     link.href = "upi://pay?pa=" + upi + "&pn=ZipToto&am=" + amt + "&cu=INR&tn=ZipToto%20Pass";
   }
 
@@ -5466,6 +5395,10 @@
     }).length;
     const pendingUtr = state.recharges.filter(function (rc) { return rc.status === "pending"; }).length;
 
+    if ($("adminDefaultPwReminder")) {
+      const usingDefaultPw = !state.config.adminPasswordHash && (!state.config.adminPin || state.config.adminPin === "1234");
+      $("adminDefaultPwReminder").classList.toggle("hidden", !usingDefaultPw);
+    }
     if ($("adminKpiRides")) $("adminKpiRides").textContent = String(state.rides.length);
     if ($("adminKpiActive")) $("adminKpiActive").textContent = String(activeCount);
     if ($("adminKpiDrivers")) $("adminKpiDrivers").textContent = String(state.drivers.length);
@@ -7218,7 +7151,7 @@
     if ($("dsRechargeShortcutBtn")) {
       $("dsRechargeShortcutBtn").addEventListener("click", function () {
         if ($("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
-        const modalBtn = $("driverOpenRechargeBtn");
+        const modalBtn = $("driverToggleRechargeBtn");
         if (modalBtn) {
           modalBtn.click();
         } else {
@@ -7338,7 +7271,8 @@
 
     if ($("copyUpiBtn")) {
       $("copyUpiBtn").addEventListener("click", function () {
-        const upi = state.config.adminUpiId || "ziptoto@upi";
+        const upi = (state.config.adminUpiId || "").trim();
+        if (!upi) { showToast("Set UPI in Admin"); return; }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(upi).then(function () { showToast(t("toastCopied")); });
         } else {
@@ -7717,7 +7651,7 @@
         state.config.walletPerRideFee = Number($("cfgWalletPerRide").value) || 0;
         state.config.dailyPassPrice = Number($("cfgDailyPass").value) || 0;
         state.config.weeklyPassPrice = Number($("cfgWeeklyPass").value) || 0;
-        state.config.adminUpiId = ($("cfgAdminUpi").value || "ziptoto@upi").trim();
+        state.config.adminUpiId = ($("cfgAdminUpi").value || "").trim();
         if ($("cfgSupportContact")) state.config.supportContact = ($("cfgSupportContact").value || "").trim();
         const newAdminPw = ($("cfgAdminPin").value || "").trim();
         if (newAdminPw) {
