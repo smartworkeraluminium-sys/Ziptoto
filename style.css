@@ -2706,10 +2706,10 @@ button[aria-label="Dismiss"] .ui-icon {
   vertical-align: middle;
 }
 .vehicle-icon {
-  width: 19px;
-  height: 19px;
+  width: 28px;
+  height: 20px;
   margin-right: 6px;
-  vertical-align: -3px;
+  vertical-align: -4px;
 }
 .vehicle-name-wrap {
   display: inline-flex;
@@ -2825,4 +2825,20 @@ button[aria-label="Dismiss"] .ui-icon {
   display: grid;
   grid-template-columns: 1fr;
   gap: 8px;
+}
+
+/* ===================== v4.4 SLEEK 1-ROW CUSTOMER HEADER ===================== */
+body[data-app-role="passenger"] #customerHeaderChip,
+body[data-app-role="passenger"] .app-header .lang-switch,
+body[data-app-role="passenger"] .app-header #syncStatusBadge {
+  display: none !important;
+}
+body[data-app-role="passenger"] .header-inner {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+body[data-app-role="passenger"] .header-right {
+  width: auto;
+  justify-content: flex-end;
+  flex-shrink: 0;
 }

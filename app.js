@@ -470,7 +470,7 @@
       driverLoginHint: "Enter your registered 10-digit mobile number and 4-digit secret PIN.",
       driverPinLabel: "4-Digit Secret PIN",
       driverLoginBtn: "Login to Rider App",
-      demoDriverLoginHint: "Demo Rider Login: 9830011223 (Toto 5-Seat) or 9830077665 (SUV 6-Seat) • PIN: 1234",
+      demoDriverLoginHint: "Demo Rider Login: 9830011223 (Toto 5-Seat) or 9830077665 (SUV 6-Seat)",
       createPinLabel: "Create 4-Digit Login PIN",
       vehicleAndSeatsLabel: "Vehicle Type & Seats",
       optToto5: "Toto (5-Seat)",
@@ -977,7 +977,7 @@
       driverLoginHint: "আপনার রেজিস্টার্ড 10 সংখ্যার মোবাইল নম্বর ও 4 সংখ্যার গোপন PIN দিন।",
       driverPinLabel: "4-সংখ্যার গোপন PIN",
       driverLoginBtn: "রাইডার অ্যাপে লগইন করুন",
-      demoDriverLoginHint: "ডেমো রাইডার লগইন: 9830011223 (টোটো 5-সিট) বা 9830077665 (SUV 6-সিট) • PIN: 1234",
+      demoDriverLoginHint: "ডেমো রাইডার লগইন: 9830011223 (টোটো 5-সিট) বা 9830077665 (SUV 6-সিট)",
       createPinLabel: "4-সংখ্যার লগইন PIN তৈরি করুন",
       vehicleAndSeatsLabel: "গাড়ির ধরন ও সিট",
       optToto5: "টোটো (5-সিট)",
@@ -1484,7 +1484,7 @@
       driverLoginHint: "अपना रजिस्टर्ड 10 अंकों का मोबाइल नंबर और 4 अंकों का गुप्त PIN दर्ज करें।",
       driverPinLabel: "4-अंक का गुप्त PIN",
       driverLoginBtn: "राइडर ऐप में लॉगिन करें",
-      demoDriverLoginHint: "डेमो राइडर लॉगिन: 9830011223 (टोटो 5-सीट) या 9830077665 (SUV 6-सीट) • PIN: 1234",
+      demoDriverLoginHint: "डेमो राइडर लॉगिन: 9830011223 (टोटो 5-सीट) या 9830077665 (SUV 6-सीट)",
       createPinLabel: "4-अंक का लॉगिन PIN बनाएं",
       vehicleAndSeatsLabel: "वाहन का प्रकार व सीटें",
       optToto5: "टोटो (5-सीट)",
@@ -1597,7 +1597,7 @@
       dailyPassPrice: 10,
       weeklyPassPrice: 60,
       adminUpiId: "ziptoto@upi",
-      supportContact: "Phone / WhatsApp: +91-00000-00000 • Email: support@ziptoto.in",
+      supportContact: "Phone / WhatsApp: +91-9239413517 • Email: support@ziptoto.in",
       adminPin: "1234"
     };
   }
@@ -5009,83 +5009,6 @@
       $("viewPassenger").classList.toggle("hidden", showGate);
     }
 
-    // Customer Settings Modal (v4.3)
-    if ($("openCustomerSettingsBtn") && $("customerSettingsModal")) {
-      $("openCustomerSettingsBtn").addEventListener("click", function () {
-        renderCustomerSettingsModal();
-        $("customerSettingsModal").classList.remove("hidden");
-      });
-    }
-    if ($("closeCustomerSettingsBtn") && $("customerSettingsModal")) {
-      $("closeCustomerSettingsBtn").addEventListener("click", function () {
-        $("customerSettingsModal").classList.add("hidden");
-      });
-    }
-    if ($("customerSettingsModal")) {
-      $("customerSettingsModal").addEventListener("click", function (e) {
-        if (e.target === $("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
-      });
-    }
-    if ($("csEditProfileBtn")) {
-      $("csEditProfileBtn").addEventListener("click", function () {
-        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
-        if ($("custGateNameInput")) $("custGateNameInput").value = state.passenger.name || "";
-        if ($("custGatePhoneInput")) $("custGatePhoneInput").value = state.passenger.phone || "";
-        state.editingPassengerProfile = true;
-        renderPassengerView();
-      });
-    }
-    if ($("csLogoutBtn")) {
-      $("csLogoutBtn").addEventListener("click", function () {
-        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
-        state.passenger = { name: "", phone: "" };
-        try { localStorage.removeItem(STORAGE_KEYS.PASSENGER); } catch (_) {}
-        try { document.cookie = "zt_cust_profile=; max-age=0; path=/; SameSite=Lax"; } catch (_) {}
-        state.editingPassengerProfile = true;
-        if ($("custGateNameInput")) $("custGateNameInput").value = "";
-        if ($("custGatePhoneInput")) $("custGatePhoneInput").value = "";
-        renderPassengerView();
-        showToast(t("toastCustomerLoggedOut"));
-      });
-    }
-    if ($("csClearHomeBtn")) {
-      $("csClearHomeBtn").addEventListener("click", function () {
-        if (!state.savedPlaces) state.savedPlaces = { home: null, shop: null };
-        state.savedPlaces.home = null;
-        saveJSON(STORAGE_KEYS.SAVED_PLACES, state.savedPlaces);
-        renderCustomerSettingsModal();
-        showToast(t("toastSavedPlaceCleared"));
-      });
-    }
-    if ($("csClearShopBtn")) {
-      $("csClearShopBtn").addEventListener("click", function () {
-        if (!state.savedPlaces) state.savedPlaces = { home: null, shop: null };
-        state.savedPlaces.shop = null;
-        saveJSON(STORAGE_KEYS.SAVED_PLACES, state.savedPlaces);
-        renderCustomerSettingsModal();
-        showToast(t("toastSavedPlaceCleared"));
-      });
-    }
-    if ($("csOpenRateCardBtn")) {
-      $("csOpenRateCardBtn").addEventListener("click", function () {
-        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
-        if ($("openRateCardBtn")) $("openRateCardBtn").click();
-      });
-    }
-    if ($("csRecentRidesBtn")) {
-      $("csRecentRidesBtn").addEventListener("click", function () {
-        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
-        const el = $("passengerHistoryList") || $("pHistoryCard");
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    }
-    if ($("csOpenPrivacyBtn")) {
-      $("csOpenPrivacyBtn").addEventListener("click", function () {
-        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
-        openPrivacyModal();
-      });
-    }
-
     if ($("customerHeaderChip")) {
       $("customerHeaderChip").classList.toggle("hidden", showGate);
       if ($("customerHeaderName") && hasSavedProfile) {
@@ -6655,6 +6578,83 @@
       });
     }
 
+    // Customer Settings Modal (v4.3)
+    if ($("openCustomerSettingsBtn") && $("customerSettingsModal")) {
+      $("openCustomerSettingsBtn").addEventListener("click", function () {
+        renderCustomerSettingsModal();
+        $("customerSettingsModal").classList.remove("hidden");
+      });
+    }
+    if ($("closeCustomerSettingsBtn") && $("customerSettingsModal")) {
+      $("closeCustomerSettingsBtn").addEventListener("click", function () {
+        $("customerSettingsModal").classList.add("hidden");
+      });
+    }
+    if ($("customerSettingsModal")) {
+      $("customerSettingsModal").addEventListener("click", function (e) {
+        if (e.target === $("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
+      });
+    }
+    if ($("csEditProfileBtn")) {
+      $("csEditProfileBtn").addEventListener("click", function () {
+        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
+        if ($("custGateNameInput")) $("custGateNameInput").value = state.passenger.name || "";
+        if ($("custGatePhoneInput")) $("custGatePhoneInput").value = state.passenger.phone || "";
+        state.editingPassengerProfile = true;
+        renderPassengerView();
+      });
+    }
+    if ($("csLogoutBtn")) {
+      $("csLogoutBtn").addEventListener("click", function () {
+        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
+        state.passenger = { name: "", phone: "" };
+        try { localStorage.removeItem(STORAGE_KEYS.PASSENGER); } catch (_) {}
+        try { document.cookie = "zt_cust_profile=; max-age=0; path=/; SameSite=Lax"; } catch (_) {}
+        state.editingPassengerProfile = true;
+        if ($("custGateNameInput")) $("custGateNameInput").value = "";
+        if ($("custGatePhoneInput")) $("custGatePhoneInput").value = "";
+        renderPassengerView();
+        showToast(t("toastCustomerLoggedOut"));
+      });
+    }
+    if ($("csClearHomeBtn")) {
+      $("csClearHomeBtn").addEventListener("click", function () {
+        if (!state.savedPlaces) state.savedPlaces = { home: null, shop: null };
+        state.savedPlaces.home = null;
+        saveJSON(STORAGE_KEYS.SAVED_PLACES, state.savedPlaces);
+        renderCustomerSettingsModal();
+        showToast(t("toastSavedPlaceCleared"));
+      });
+    }
+    if ($("csClearShopBtn")) {
+      $("csClearShopBtn").addEventListener("click", function () {
+        if (!state.savedPlaces) state.savedPlaces = { home: null, shop: null };
+        state.savedPlaces.shop = null;
+        saveJSON(STORAGE_KEYS.SAVED_PLACES, state.savedPlaces);
+        renderCustomerSettingsModal();
+        showToast(t("toastSavedPlaceCleared"));
+      });
+    }
+    if ($("csOpenRateCardBtn")) {
+      $("csOpenRateCardBtn").addEventListener("click", function () {
+        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
+        if ($("openRateCardBtn")) $("openRateCardBtn").click();
+      });
+    }
+    if ($("csRecentRidesBtn")) {
+      $("csRecentRidesBtn").addEventListener("click", function () {
+        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
+        const el = $("passengerHistoryList") || $("pHistoryCard");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    if ($("csOpenPrivacyBtn")) {
+      $("csOpenPrivacyBtn").addEventListener("click", function () {
+        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
+        openPrivacyModal();
+      });
+    }
+
     if ($("customerHeaderChip")) {
       $("customerHeaderChip").addEventListener("click", function () {
         if ($("custGateNameInput")) $("custGateNameInput").value = state.passenger.name || "";
@@ -8221,7 +8221,7 @@
     if (!bodyEl) return;
     const langKey = ZIPTOTO_LEGAL[state.lang] ? state.lang : "en";
     const doc = ZIPTOTO_LEGAL[langKey];
-    const contactVal = (state.config && state.config.supportContact) || "Phone / WhatsApp: +91-00000-00000 • Email: support@ziptoto.in";
+    const contactVal = (state.config && state.config.supportContact) || "Phone / WhatsApp: +91-9239413517 • Email: support@ziptoto.in";
     bodyEl.innerHTML =
       '<div class="helper-text mb-8">' + escapeHtml(doc.updated) + "</div>" +
       doc.sections

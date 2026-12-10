@@ -1,15 +1,15 @@
-/* ZipToto v4.3 Service Worker — Network-First App Shell + Strict Live API Bypass */
+/* ZipToto v4.4 Service Worker — Network-First App Shell + Strict Live API Bypass */
 "use strict";
 
-const CACHE_NAME = "ziptoto-cache-v4.3";
+const CACHE_NAME = "ziptoto-cache-v4.4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./driver.html",
   "./admin.html",
   "./privacy.html",
-  "./style.css?v=43",
-  "./app.js?v=43",
+  "./style.css?v=44",
+  "./app.js?v=44",
   "./manifest.json",
   "./manifest-driver.json",
   "./icon-192.png",
