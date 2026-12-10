@@ -100,6 +100,16 @@
       min2PaxNote: "Min 2 Pax",
       applyRecommendedFaresBtn: "[[bolt]] Apply Recommended Fares",
       toastRecommendedFaresApplied: "Recommended Fare Schedule applied & saved to Cloud!",
+      adminNavRides: "Rides",
+      adminNavRidersUtr: "Riders & UTR",
+      adminNavFares: "Fares",
+      adminSecurityUpiHeading: "Admin UPI, Password & Support",
+      saveAdminSecurityBtn: "Save UPI, Password & Contact",
+      navHome: "Home",
+      navRides: "Rides",
+      navPass: "Pass",
+      navSettings: "Settings",
+      backBtn: "Back",
       settingsYouBtn: "You",
       settingsBtn: "Settings",
       customerSettingsTitle: "[[settings]] You & Settings",
@@ -608,6 +618,16 @@
       min2PaxNote: "কমপক্ষে 2 জন",
       applyRecommendedFaresBtn: "[[bolt]] রেকমেন্ডেড ভাড়া সেট করুন",
       toastRecommendedFaresApplied: "নতুন রেকমেন্ডেড ভাড়া ক্লাউডে সেভ হয়েছে!",
+      adminNavRides: "রাইডস",
+      adminNavRidersUtr: "রাইডার ও UTR",
+      adminNavFares: "ভাড়া",
+      adminSecurityUpiHeading: "অ্যাডমিন UPI, পাসওয়ার্ড ও সাপোর্ট",
+      saveAdminSecurityBtn: "UPI, পাসওয়ার্ড ও কন্টাক্ট সেভ করুন",
+      navHome: "হোম",
+      navRides: "রাইডস",
+      navPass: "পাস",
+      navSettings: "সেটিংস",
+      backBtn: "ফিরুন",
       settingsYouBtn: "আপনি",
       settingsBtn: "সেটিংস",
       customerSettingsTitle: "[[settings]] আপনি ও সেটিংস",
@@ -1116,6 +1136,16 @@
       min2PaxNote: "कम से कम 2 यात्री",
       applyRecommendedFaresBtn: "[[bolt]] रेकमेंडेड किराया लागू करें",
       toastRecommendedFaresApplied: "रेकमेंडेड किराया क्लाउड में सेव हो गया!",
+      adminNavRides: "राइड्स",
+      adminNavRidersUtr: "राइडर और UTR",
+      adminNavFares: "किराया",
+      adminSecurityUpiHeading: "एडमिन UPI, पासवर्ड और सपोर्ट",
+      saveAdminSecurityBtn: "UPI, पासवर्ड और संपर्क सेव करें",
+      navHome: "होम",
+      navRides: "राइड्स",
+      navPass: "पास",
+      navSettings: "सेटिंग्स",
+      backBtn: "वापस",
       settingsYouBtn: "आप",
       settingsBtn: "सेटिंग्स",
       customerSettingsTitle: "[[settings]] आप और सेटिंग्स",
@@ -2242,6 +2272,80 @@
       if (navigator.vibrate) navigator.vibrate([250, 120, 250, 120, 350]);
     } catch (_) {}
     showToast(t("callRequestBannerText"));
+  }
+
+
+  function switchAppView(viewName, skipPush) {
+    const allowed =
+      state.role === "driver"
+        ? ["home", "pass", "settings"]
+        : state.role === "admin"
+        ? ["home", "settings"]
+        : ["home", "rides", "settings"];
+    const target = allowed.indexOf(viewName) !== -1 ? viewName : "home";
+    const prev = state.activeAppView || "home";
+    state.activeAppView = target;
+
+    const settingsEl =
+      state.role === "driver"
+        ? $("driverSettingsView")
+        : state.role === "admin"
+        ? $("adminSettingsView")
+        : $("customerSettingsView");
+    const mapViews = {
+      home: $("homeView"),
+      rides: $("customerRidesView"),
+      pass: $("driverPassView"),
+      settings: settingsEl
+    };
+    Object.keys(mapViews).forEach(function (k) {
+      if (mapViews[k]) mapViews[k].classList.toggle("hidden", k !== target);
+    });
+    if (document.body) {
+      document.body.classList.toggle("in-subview", target !== "home");
+    }
+
+    document.querySelectorAll(".bottom-nav-btn[data-nav-view]").forEach(function (btn) {
+      btn.classList.toggle("active", btn.dataset.navView === target);
+    });
+    if (state.role === "admin") {
+      document.querySelectorAll(".bottom-nav-btn[data-admin-nav]").forEach(function (btn) {
+        const navKey = btn.dataset.adminNav;
+        const isActive =
+          target === "settings"
+            ? navKey === "settings"
+            : navKey === state.adminTab || (navKey === "drivers" && (state.adminTab === "recharges" || state.adminTab === "stops"));
+        btn.classList.toggle("active", isActive);
+      });
+    }
+
+    if (target === "settings") {
+      if (state.role === "driver") renderDriverSettingsModal();
+      else renderCustomerSettingsModal();
+    }
+    if (target === "pass" && state.role === "driver") {
+      state.rechargePanelOpen = true;
+      renderDriverView();
+    }
+    if (target !== "home") {
+      window.scrollTo(0, 0);
+    } else {
+      setTimeout(function () {
+        if (state.map) state.map.invalidateSize();
+        if (state.driverMap) state.driverMap.invalidateSize();
+        if (state.driverNav && state.driverNav.lmap) state.driverNav.lmap.invalidateSize();
+      }, 120);
+    }
+
+    if (!skipPush && target !== prev) {
+      try {
+        if (target !== "home" && prev === "home") {
+          history.pushState({ appView: target }, "", "");
+        } else if (target !== "home" && prev !== "home") {
+          history.replaceState({ appView: target }, "", "");
+        }
+      } catch (_) {}
+    }
   }
 
   function renderCustomerSettingsModal() {
@@ -4673,8 +4777,8 @@
     document.querySelectorAll(".lang-btn").forEach(function (btn) {
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
     });
-    if ($("customerSettingsModal") && !$("customerSettingsModal").classList.contains("hidden")) renderCustomerSettingsModal();
-    if ($("driverSettingsModal") && !$("driverSettingsModal").classList.contains("hidden")) renderDriverSettingsModal();
+    if ($("customerSettingsView") && !$("customerSettingsView").classList.contains("hidden")) renderCustomerSettingsModal();
+    if ($("driverSettingsView") && !$("driverSettingsView").classList.contains("hidden")) renderDriverSettingsModal();
     if ($("mapLayerToggleBtn")) {
       $("mapLayerToggleBtn").textContent =
         state.mapLayerMode === "satellite" ? t("mapViewBtn") : t("satelliteViewBtn");
@@ -5165,7 +5269,7 @@
     if ($("dCompletedCountVal")) $("dCompletedCountVal").textContent = String(drv.completedRides || 0);
     if ($("dWalletVal")) $("dWalletVal").textContent = "₹" + (drv.walletBalance || 0);
     if ($("driverRechargeCard")) {
-      const showRecharge = state.rechargePanelOpen || !access.canAccept;
+      const showRecharge = state.activeAppView === "pass" || state.rechargePanelOpen || !access.canAccept;
       $("driverRechargeCard").classList.toggle("hidden", !showRecharge);
     }
     if ($("driverAdminUpiText")) $("driverAdminUpiText").textContent = state.config.adminUpiId || "Set UPI in Admin";
@@ -5407,14 +5511,21 @@
     document.querySelectorAll(".sub-tab").forEach(function (btn) {
       btn.classList.toggle("active", btn.dataset.adminTab === state.adminTab);
     });
+    document.querySelectorAll(".bottom-nav-btn[data-admin-nav]").forEach(function (btn) {
+      const navKey = btn.dataset.adminNav;
+      const isActive =
+        state.activeAppView === "settings"
+          ? navKey === "settings"
+          : navKey === state.adminTab || (navKey === "drivers" && (state.adminTab === "recharges" || state.adminTab === "stops"));
+      btn.classList.toggle("active", isActive);
+    });
 
     const panes = {
       rides: "adminPaneRides",
       drivers: "adminPaneDrivers",
       recharges: "adminPaneRecharges",
       stops: "adminPaneStops",
-      fares: "adminPaneFares",
-      firebase: "adminPaneFirebase"
+      fares: "adminPaneFares"
     };
     Object.keys(panes).forEach(function (k) {
       const el = $(panes[k]);
@@ -6511,26 +6622,15 @@
       });
     }
 
-    // Customer Settings Modal (v4.3)
-    if ($("openCustomerSettingsBtn") && $("customerSettingsModal")) {
+    // Customer Settings View (v4.6)
+    if ($("openCustomerSettingsBtn")) {
       $("openCustomerSettingsBtn").addEventListener("click", function () {
-        renderCustomerSettingsModal();
-        $("customerSettingsModal").classList.remove("hidden");
-      });
-    }
-    if ($("closeCustomerSettingsBtn") && $("customerSettingsModal")) {
-      $("closeCustomerSettingsBtn").addEventListener("click", function () {
-        $("customerSettingsModal").classList.add("hidden");
-      });
-    }
-    if ($("customerSettingsModal")) {
-      $("customerSettingsModal").addEventListener("click", function (e) {
-        if (e.target === $("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
+        switchAppView("settings");
       });
     }
     if ($("csEditProfileBtn")) {
       $("csEditProfileBtn").addEventListener("click", function () {
-        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
+        switchAppView("home");
         if ($("custGateNameInput")) $("custGateNameInput").value = state.passenger.name || "";
         if ($("custGatePhoneInput")) $("custGatePhoneInput").value = state.passenger.phone || "";
         state.editingPassengerProfile = true;
@@ -6539,7 +6639,7 @@
     }
     if ($("csLogoutBtn")) {
       $("csLogoutBtn").addEventListener("click", function () {
-        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
+        switchAppView("home");
         state.passenger = { name: "", phone: "" };
         try { localStorage.removeItem(STORAGE_KEYS.PASSENGER); } catch (_) {}
         try { document.cookie = "zt_cust_profile=; max-age=0; path=/; SameSite=Lax"; } catch (_) {}
@@ -6570,20 +6670,16 @@
     }
     if ($("csOpenRateCardBtn")) {
       $("csOpenRateCardBtn").addEventListener("click", function () {
-        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
         if ($("openRateCardBtn")) $("openRateCardBtn").click();
       });
     }
     if ($("csRecentRidesBtn")) {
       $("csRecentRidesBtn").addEventListener("click", function () {
-        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
-        const el = $("passengerHistoryList") || $("pHistoryCard");
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        switchAppView("rides");
       });
     }
     if ($("csOpenPrivacyBtn")) {
       $("csOpenPrivacyBtn").addEventListener("click", function () {
-        if ($("customerSettingsModal")) $("customerSettingsModal").classList.add("hidden");
         openPrivacyModal();
       });
     }
@@ -7057,15 +7153,14 @@
 
     if ($("driverToggleRechargeBtn")) {
       $("driverToggleRechargeBtn").addEventListener("click", function () {
-        state.rechargePanelOpen = !state.rechargePanelOpen;
-        renderDriverView();
+        switchAppView("pass");
       });
     }
 
     if ($("closeDriverRechargeBtn")) {
       $("closeDriverRechargeBtn").addEventListener("click", function () {
         state.rechargePanelOpen = false;
-        renderDriverView();
+        switchAppView("home");
       });
     }
 
@@ -7118,46 +7213,27 @@
       });
     }
 
-    // Rider Settings Modal (v4.3)
-    if ($("openDriverSettingsBtn") && $("driverSettingsModal")) {
+    // Rider Settings View (v4.6)
+    if ($("openDriverSettingsBtn")) {
       $("openDriverSettingsBtn").addEventListener("click", function () {
-        renderDriverSettingsModal();
-        $("driverSettingsModal").classList.remove("hidden");
-      });
-    }
-    if ($("closeDriverSettingsBtn") && $("driverSettingsModal")) {
-      $("closeDriverSettingsBtn").addEventListener("click", function () {
-        $("driverSettingsModal").classList.add("hidden");
-      });
-    }
-    if ($("driverSettingsModal")) {
-      $("driverSettingsModal").addEventListener("click", function (e) {
-        if (e.target === $("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
+        switchAppView("settings");
       });
     }
     if ($("dsChangePwBtn")) {
       $("dsChangePwBtn").addEventListener("click", function () {
-        if ($("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
         const drv = getActiveDriver();
         if (drv) openDriverChangePasswordModal(Boolean(drv.mustChangePassword));
       });
     }
     if ($("dsLogoutBtn")) {
       $("dsLogoutBtn").addEventListener("click", function () {
-        if ($("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
+        switchAppView("home");
         if ($("driverLogoutBtn")) $("driverLogoutBtn").click();
       });
     }
     if ($("dsRechargeShortcutBtn")) {
       $("dsRechargeShortcutBtn").addEventListener("click", function () {
-        if ($("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
-        const modalBtn = $("driverToggleRechargeBtn");
-        if (modalBtn) {
-          modalBtn.click();
-        } else {
-          const hist = $("driverRechargeHistory") || $("driverRechargeCard");
-          if (hist) hist.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        switchAppView("pass");
       });
     }
     if ($("dsSoundToggleBtn")) {
@@ -7175,26 +7251,24 @@
     }
     if ($("dsQrStickerBtn")) {
       $("dsQrStickerBtn").addEventListener("click", function () {
-        if ($("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
         const drv = getActiveDriver();
         openQrStickerModal(drv ? drv.name : "", drv ? drv.vehicleNo : "");
       });
     }
     if ($("dsAddPlaceBtn")) {
       $("dsAddPlaceBtn").addEventListener("click", function () {
-        if ($("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
+        switchAppView("home");
         if ($("openAddPlaceBtn")) $("openAddPlaceBtn").click();
       });
     }
     if ($("dsRecordRoadBtn")) {
       $("dsRecordRoadBtn").addEventListener("click", function () {
-        if ($("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
+        switchAppView("home");
         if ($("driverRecordRoadBtn")) $("driverRecordRoadBtn").click();
       });
     }
     if ($("dsOpenPrivacyBtn")) {
       $("dsOpenPrivacyBtn").addEventListener("click", function () {
-        if ($("driverSettingsModal")) $("driverSettingsModal").classList.add("hidden");
         openPrivacyModal();
       });
     }
@@ -7337,6 +7411,43 @@
         showToast(t("toastRecommendedFaresApplied"));
       });
     }
+
+    // Admin Header Settings, Save Security & Bottom Nav (v4.7)
+    if ($("openAdminSettingsBtn")) {
+      $("openAdminSettingsBtn").addEventListener("click", function () {
+        if (!state.adminUnlocked) {
+          showToast(t("adminLockTitle"));
+          return;
+        }
+        switchAppView("settings");
+      });
+    }
+    if ($("saveAdminSettingsBtn") && $("adminFareForm")) {
+      $("saveAdminSettingsBtn").addEventListener("click", function () {
+        if (typeof $("adminFareForm").requestSubmit === "function") {
+          $("adminFareForm").requestSubmit();
+        } else {
+          $("adminFareForm").dispatchEvent(new Event("submit", { cancelable: true }));
+        }
+      });
+    }
+    document.querySelectorAll(".bottom-nav-btn[data-admin-nav]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const nav = btn.dataset.adminNav;
+        if (nav === "settings") {
+          if (!state.adminUnlocked) {
+            showToast(t("adminLockTitle"));
+            return;
+          }
+          switchAppView("settings");
+          return;
+        }
+        state.adminTab = nav;
+        switchAppView("home");
+        renderAdminView();
+      });
+    });
+
     if ($("adminPinForm")) {
       $("adminPinForm").addEventListener("submit", async function (e) {
         e.preventDefault();
@@ -7745,7 +7856,32 @@
       if ($("passengerPhoneInput")) $("passengerPhoneInput").value = state.passenger.phone || "";
       state.booking.emptyPickupKm = estimateNearestOnlineDriverKm();
       
-      bindPassengerEvents();
+  
+    // Multi-view SPA bottom-nav, back buttons & Android hardware back (v4.6)
+    document.querySelectorAll(".bottom-nav-btn[data-nav-view]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        switchAppView(btn.dataset.navView);
+      });
+    });
+    document.querySelectorAll("[data-nav-back]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (state.activeAppView && state.activeAppView !== "home") {
+          try {
+            if (history.state && history.state.appView && history.state.appView !== "home") {
+              history.back();
+              return;
+            }
+          } catch (_) {}
+        }
+        switchAppView(btn.dataset.navBack || "home", true);
+      });
+    });
+    window.addEventListener("popstate", function (ev) {
+      const v = ev && ev.state && ev.state.appView ? ev.state.appView : "home";
+      switchAppView(v, true);
+    });
+
+    bindPassengerEvents();
       renderCurrentRole();
       initPassengerMap();
       state.bootComplete = true;
